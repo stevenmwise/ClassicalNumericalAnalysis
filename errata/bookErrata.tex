@@ -292,6 +292,43 @@ to
 	\end{verbatim}
 A similar change has been made in Listing 5.1. The code has been updated in the GitHub repo.
 
+\item Page 120, Listing 5.2. Several changes have been made to enhance the numerical stability of the code. In particular, Lines 27 to 30 have been changed from
+\begin{verbatim}
+27    nn = norm( R(k:m,k) );
+28    e = zeros(m-k+1,1);
+29    e(1) = 1;
+30    v = nn*e + R(k:m,k);
+\end{verbatim}
+to
+\begin{verbatim}
+27    x = R(k:m,k);
+28    nn = norm( x );
+29    e = zeros( size(x) );
+30    e(1) = 1;
+31    v = sign( x(1) )*nn*e + x;
+30    norm_v = norm( v );
+\end{verbatim}
+This now follows standard practice of using the reflector that is further away from the vector \texttt{x}. Notice that this changes the line numbering from what is presented in the text.
+
+In addition, there was a clear bug if the option \texttt{computeQ} is not zero. This is immediate upon an inspection of the source code presented in the text:
+\begin{verbatim}
+39    if computeQ > 0
+40        for t=1:m
+41            Q(k:m,1:m) = Q(k:m,1:m) - 2.0*(w*w')*Q(k:m,1:m);
+42        end
+43    end
+\end{verbatim}
+The counter \texttt{t} is never used! The new code is:
+\begin{verbatim}
+40    if computeQ > 0
+41        Q(k:m,1:m) = Q(k:m,1:m) - 2.0*(w*w')*Q(k:m,1:m);
+42    end
+\end{verbatim}
+The code has been updated in the GitHub repo.
+
+
+
+
 	
 	
 	\end{enumerate}
