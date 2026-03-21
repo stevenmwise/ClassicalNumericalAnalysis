@@ -24,12 +24,13 @@ function [Q, R, err] = QRFact( A, computeQ )
     return;
   end
   for k=1:n
-    nn = norm( R(k:m,k) );
-    e = zeros(m-k+1,1);
+    x = R(k:m,k);
+    nn = norm( x );
+    e = zeros( size(x) );
     e(1) = 1;
-    v = nn*e + R(k:m,k);
+    v = sign( x(1) )*nn*e + x;
     norm_v = norm( v );
-    if norm_v > eps( norm_v )
+    if norm_v > eps( norm_v ) 
       w = (1.0/norm_v)*v;
     else
       err = 1;
@@ -37,9 +38,7 @@ function [Q, R, err] = QRFact( A, computeQ )
     end
     R(k:m,k:n) = R(k:m,k:n) - 2.0*(w*w')*R(k:m,k:n);
     if computeQ > 0
-      for t=1:m
         Q(k:m,1:m) = Q(k:m,1:m) - 2.0*(w*w')*Q(k:m,1:m);
-      end
     end    
   end
   if computeQ > 0
