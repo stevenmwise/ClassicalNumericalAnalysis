@@ -475,6 +475,23 @@ Page 176, proof of Theorem 7.36. In the expansion of $\phi^2(\bfz)$, the term $2
 Page 200, statement of Theorem~8.2. The expression ``$\sigma(\msfA) \subset \bigcup_{i=1}^n D_i$" should be changed to ``$\sigma(\msfA) \subseteq \bigcup_{i=1}^n D_i$". It is possible to have set equality when the Gerschgorin radii are all zeros.
 
 	\item
+Page 205, Proposition 8.12, item 3. The statement ``if and only if'' is false as written, as the following counterexample clarly shows. Let
+\[
+  \msfA = \begin{bmatrix}
+            1 & 0 & 0\\0  & 2 & 0 \\0 & 0 & 3
+          \end{bmatrix}
+\]
+so that $2 \in \sigma(\msfA)$ with $\bfe_2$ as eigenvector. However,
+\[
+  \bfy = \frac1{\sqrt{2}}\left( \bfe_1 + \bfe_3 \right)
+\]
+satisfies
+\[
+  R(\bfy) = 2.
+\]
+Consequently, this item should simply read: ``If $\bfx$ is an eigenvector associated to $\lambda_k$, then $R(\bfx) = \lambda_k$''.
+
+	\item
 Page 209, statement of Theorem~8.19. The line
 	\[
 \lambda_r = \argmin_{j = 1}^n  |\lambda_j - \mu | , \quad \lambda_s = \argmin_{\substack{j = 1 \\ j\ne r}}^n |\lambda_j - \mu |
