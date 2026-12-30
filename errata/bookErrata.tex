@@ -45,6 +45,9 @@
 \usepackage{xspace}
 \usepackage{enumerate}
 \usepackage{hyperref}
+\definecolor{codelink}{RGB}{20,67,133}
+\hypersetup{colorlinks=true,urlcolor=codelink,linkcolor=black}
+\newcommand{\codefolder}[2]{\href{https://github.com/stevenmwise/ClassicalNumericalAnalysis/tree/main/codes/#1}{#2}}
 \usepackage{makeidx}
 \usepackage[refpage]{nomencl}
 %%%%%%%%%%%%%%%%%%%%
@@ -53,20 +56,52 @@
 
 	\title{Errata and Corrections for Classical Numerical Analysis}
 %%%%%%%%%%%%%%%%%%%% Document
-	\begin{document}
+	\author{}
+    \newcommand{\erratadate}{\today\par\vspace{2.5em}
+      \begin{minipage}{\textwidth}
+        \centering\normalsize
+        \textbf{Companion MATLAB code}\par\smallskip
+        The corrected MATLAB files are organized by chapter on GitHub.\par
+        \url{https://github.com/stevenmwise/ClassicalNumericalAnalysis/tree/main/codes}\par\medskip
+        Listing and line numbers in these errata refer to the printed first edition.
+      \end{minipage}}
+    \date{\erratadate}
+    \setlength{\emergencystretch}{2em}
+    \begin{document}
 
 
 	\maketitle
 
-	\chapter{Linear Operators and Matrices}
+    \chapter*{List of Symbols}
+    \markboth{List of Symbols}{List of Symbols}
+    \pdfbookmark[0]{List of Symbols}{symbols}
 
 	\begin{enumerate}
+
+% A006
+	\item\label{review:A006}
+Page xxi, List of Symbols. The description of $\|\cdot\|_{H_h^1}$ should read ``The discrete $H_h^1$-seminorm on $\mathcal V(\overline\Omega_h)$, a norm on $\mathcal V_0(\overline\Omega_h)$, page 686.''
+
+% A008
+	\item\label{review:A008}
+Page xxii, List of Symbols. In the entry for $\Space^{\bfp{},0}(\Triang_h)$, ``$\#\Triang_h=N$'' should read ``$\#\Triang_h=N+1$.'' The restriction to $I_i$ is a polynomial of degree at most $p_{i+1}$, as in Remark 25.20.
+
+% A012
+	\item\label{review:A012}
+Page xxiii, $H^1(\Omega)$. ``$\Omega\in\Real{}^d$'' should read ``$\Omega\subset\Real{}^d$.''
+
+	\end{enumerate}
+
+    \chapter{Linear Operators and Matrices}
+
+	\begin{enumerate}
+
 	\item 
 Page 5. The transpose operator for vectors acts as follows: (i) it converts column vectors into row vectors, $(\, \cdot \, )^\intercal: \Complex^{k\times 1} \to \Complex^{1\times k}$, and (ii) it converts row vectors into column vectors, $(\, \cdot \, )^\intercal: \Complex^{1\times k} \to \Complex^{k\times 1}$. Only one direction was specified in the text.
 
 	\item
 Page 8, proof of Theorem 1.21. Style consistency. Change the ``$\exists \bfy\in\Complex^m$" to ``there is some $\bfy\in\Complex^m$."
-	
+
 	\item
 Page 9. We should explicitly define a matrix norm and provide more properties. For example, we should point out that the objects defined are all matrix norms, and the induced norm of the identity is 1. Otherwise, students are missing some key concepts and are confused.
 
@@ -79,81 +114,145 @@ Page 11, Proposition 1.35. This result should be expanded to include both right 
 	\item
 Page 13, Proposition 1.43. The trace of a square matrix, denoted, ${\rm tr}(\msfA)$, is defined as the sum of the diagonal elements. Specifically, for $\msfA = [a_{i,j}]\in\Complex^{n\times n}$, ${\rm tr}(\msfA) = \sum_{i=1}^n a_{i,i}$. The symbol $\det(\msfA)$ stands for the determinant of $\msfA$. See the references.
 
+% A017
+	\item\label{review:A017}
+Page 13, proof of Theorem 1.45. In the last display, the formula for $\mathsf X\mathsf D$ should read $\mathsf X\mathsf D=[d_{1,1}\mathbf x_1,\ldots,d_{n,n}\mathbf x_n]$, where $\mathbf x_j$ is column $j$ of $\mathsf X$ and each $\lambda_k$ occurs $m_k$ times on the diagonal of $\mathsf D$.
+
 	\item
 Page 14, Proposition 1.47. This should be Theorem 1.47.
 
 	\item
 Page 16, Problem 1.5. $C_\msfA$ should just be ${\rm col}(\msfA)$, the previously introduced notation for the column space of $\msfA$.
 
-	\item
-Page 16, Problem 1.19. Change the problem to the following: Suppose that $(\polV, \nrm{\, \cdot \, }_{\polV})$ and $(\polW, \nrm{\, \cdot \, }_{\polW})$ are finite-dimensional complex normed vector spaces. Suppose that $\nrm{ \, \cdot \, }_{\mathfrak{L}(\polV,\polW)}: \mathfrak{L}(\polV,\polW) \to \Real$ is the induced norm. Then, $\nrm{ \, \cdot \, }_{\mathfrak{L}(\polV,\polW)}$ is a bona fide norm on the vector space $\mathfrak{L}(\polV,\polW)$ and
- 	\begin{align*}
-\nrm{A}_{\mathfrak{L}(\polV,\polW)} & = \sup \left\{ \nrm{Ax}_{\polW} \ \middle| \ x\in\polV, \ \nrm{x}_{\polV} = 1   \right\}
-	\\
-& = \sup \left\{ \nrm{Ax}_{\polW} \ \middle| \ x\in\polV, \ \nrm{x}_{\polV} \le 1   \right\}.
-	\end{align*}
-Furthermore, for the identity operator $I\in \mathfrak{L}(\polV)$, we have $\nrm{I}_{\mathfrak{L}(\polV)} =1$.
+% E003
+	\item\label{review:E003}
+Page 16, Problem 1.19. Let $\mathcal V$ and $\mathcal W$ be finite-dimensional complex normed vector spaces with $\dim\mathcal V\ge1$. Show that the induced norm is a norm on $\mathfrak L(\mathcal V,\mathcal W)$ and that 
+	\[
+\|A\|_{\mathfrak L(\mathcal V,\mathcal W)}=\sup_{\|x\|_{\mathcal V}=1}\|Ax\|_{\mathcal W}=\sup_{\|x\|_{\mathcal V}\le1}\|Ax\|_{\mathcal W}
+	.
+	\]
+ Show also that the identity on $\mathcal V$ satisfies $\|I\|_{\mathfrak L(\mathcal V)}=1$.
 
 	\item
-Page 17, Problem 1.24. This should come after Problem 1.29. Furthermore, we need the general result $\rho(\msfA)\le \nrm{\msfA}$, for any induced norm, for any square matrix. This, fact, however, does not appear until Chapter 4, specifically, Theorem 4.3. 
+Page 17, Problem 1.24. This should come after Problem 1.29. Furthermore, we need the general result $\rho(\msfA)\le \nrm{\msfA}$, for any induced norm, for any square matrix. This, fact, however, does not appear until Chapter 4, specifically, Theorem 4.3.
 
 	\item
 Page 17, Problem 1.26. The symbol ${\rm tr}\, \msfA$ should be ${\rm tr}(\msfA)$ for notational consistency. This problem needs $\nrm{\msfU\msfA} = \nrm{\msfA}$ and $\nrm{\msfA\msfV} = \nrm{\msfA}$ for the 2 and Frobenius norms, where $\msfU$ and $\msfV$ are unitary. Unfortunately, the results are only partially alluded to. See Proposition 1.35.
 
 	\item
 Page 17, Problem 1.29. The hint should refer to Problem 1.39 and Proposition/Theorem 1.47, specifically.
-	
+
 	\item
 Page 17, Problem 1.30. Add the following to the end of the problem: ``where
 	\[
 S^{n-1}_{\Complex^n} = \left\{x\in \Complex^n \ \middle| \ \nrm{x}_{\Complex^n} = 1 \right\}."
 	\]
-	
-	\item
-Page 18, Problem 1.32. The assumptions in parts (c) and should be corrected by adding ``for all $i\le i\le n$."
+
+% E005
+	\item\label{review:E005}
+Page 18, Problem 1.32. In part (c) assume that all the diagonal entries are nonzero. In part (e) assume that all the diagonal entries are positive real numbers. Both conditions apply for $1\le i\le n$.
 
 	\end{enumerate}
-	
-	\chapter{The Singular Value Decomposition}
-	
+
+    \chapter{The Singular Value Decomposition}
+
 	\begin{enumerate}
+
+% A019
+	\item\label{review:A019}
+Page 21, Definition 2.1. The sentence defining the singular values should read ``The $p$ diagonal entries $\sigma_1,\ldots,\sigma_p$ of $\Sigma$ are called the singular values of $\mathsf A$.''
+
 	\item
 Page 22, Theorem 2.3. Add a remark. The proof of existence of the SVD can be replaced by a more elementary one. See Problem 2.9, page 30.
 
+% A021
+	\item\label{review:A021}
+Pages 22--23, proof of Theorem 2.3. Before defining $\mathbf u_1$, consider the case $\mathsf A=0$ separately. Take $\mathsf U=\mathsf I_m$, $\mathsf V=\mathsf I_n$ and $\Sigma=0$. The same convention applies if the block $\mathsf B$ in the induction step is zero.
+
+% A024
+	\item\label{review:A024}
+Page 26, proof of Theorem 2.11. In the unitary diagonalization $\mathsf A=\mathsf Q\Lambda\mathsf Q^H$, order the eigenvalues so that $|\lambda_1|\ge\cdots\ge|\lambda_n|$. In the definition of $\mathsf V^H$, take the diagonal entries of $\operatorname{sgn}(\Lambda)$ to be $1$ for $\lambda_j\ge0$ and $-1$ for $\lambda_j<0$. This ensures that $\mathsf V$ is unitary even when $\mathsf A$ is singular.
+
+% A025
+	\item\label{review:A025}
+Page 28, proof of Theorem 2.15. Immediately before the estimate $\|\mathsf A\bfw{}\|_2<\sigma_{k+1}\|\bfw{}\|_2$, ``For any $\bfw{}\in W_1$'' should read ``For any nonzero $\bfw{}\in W_1$.''
+
 	\item
 Page 30, Problem 2.7. This problem is too difficult as stated, as it requires a lot of background developments not present in the text.
+
 	\end{enumerate}
-	
-	\chapter{Systems of Linear Equations}
-	
+
+    \chapter{Systems of Linear Equations}
+
 	\begin{enumerate}
+
+% A029
+	\item\label{review:A029}
+Pages 33--35, equations (3.3)--(3.8). For the Thomas algorithm assume $b_1\ne0$ and $a_k\alpha_{k-1}+b_k\ne0$ for $k=2,\ldots,n$. A nonsingular tridiagonal matrix may have a zero pivot. For the cyclic system assume that (3.5) and (3.6) can be solved with nonzero pivots and that $b_1+c_1v_2+a_1v_n\ne0$ in (3.8).
+
 	\item 
 Page 35, Theorem 3.5, part 2 of theorem hypotheses. Em dash or en dash? Check the style guide.
+
 	\item 
 Page 35, Theorem 3.5, part 6. $\msfT_k^{-1}$ should be $\msfT^{-1}$. The hypotheses should read as follows: If $\left[ \msfT \right]_{i,i} >0$, for all $i =1, \ldots , n$, then  $\left[ \msfT^{-1} \right]_{i,i} = \frac{1}{\left[ \msfT \right]_{i,i}} > 0$, for all $i =1, \ldots , n$.
 
-	\item
-Page 52, Proof of Theorem 3.24. In the proof of the second part, instead of 
+% A031
+	\item\label{review:A031}
+Page 42, Theorem 3.13. In the formula for $\mathsf L_k$, $\mu_{r,s}$ should read $\mu_{r,k}$.
+
+% A032
+	\item\label{review:A032}
+Page 43, proof of Proposition 3.15. The number of operations in the innermost update of Listing 3.3, summed over all the iterations, should read 
 	\[
-\frac{\nrm{\msfA\bfx}_\infty}{\nrm{\bfx}_\infty} \ge \delta, \quad \forall \, \bfx \in \Complex^n,
+\sum_{k=1}^{n-1}\sum_{j=k+1}^{n}\sum_{t=k}^{n}2=2\sum_{k=1}^{n-1}(n-k)(n-k+1)
+	.
 	\]
-the line should read
-	\[
-\frac{\nrm{\msfA\bfx}_\infty}{\nrm{\bfx}_\infty} \ge \delta, \quad \forall \, \bfx \in \Complex_\star^n.	
-	\]
-The subscript $\star$ was missing.
+ The leading term is $\frac23 n^3$.
+
+% A033
+	\item\label{review:A033}
+Page 46, Proposition 3.19. In the specification of the coefficients $\mu_{r,k}$, ``for $k=k+1,\ldots,n$'' should read ``for $r=k+1,\ldots,n$.''
+
+% A034
+	\item\label{review:A034}
+Page 49, proof of Theorem 3.22, last paragraph. ``A unit upper triangular matrix $\widetilde{\mathsf L}$'' should read ``a unit lower triangular matrix $\widetilde{\mathsf L}$.''
+
+% E009
+	\item\label{review:E009}
+Pages 51--52, Theorem 3.24. The upper bound should read $\|\mathsf A^{-1}\|_\infty\le1/\delta$. In the reverse triangle inequality in the proof, both occurrences of $|a_{j,k}|$ in the sums should read $|a_{k,j}|$. In the second part of the proof, the inequality should read $\|\mathsf A\bfx{}\|_\infty/\|\bfx{}\|_\infty\ge\delta$ for all $\bfx{}\in\mathbb C_\star^n$.
+
+% A038
+	\item\label{review:A038}
+Page 61, Theorem 3.40. The last sentence should read ``Then $\mathsf B$ is HPD and $b_{i,i}\le\widehat a_{i,i}$ for $i=1,\ldots,n-1$.'' Equality holds when $p_i=0$.
 
 	\item
 Page 66, Problem 3.15. Add hint: ``Use the Gershgorin Circle Theorem."
 
+% A040
+	\item\label{review:A040}
+Pages 67--68 and 71, Listings 3.1, 3.2, 3.5 and 3.6. A zero pivot can cause a routine to return before assigning a requested output. Initialize \texttt{x = [];} in Listings 3.1, 3.2 and 3.6 and \texttt{Afact = [];} in Listing 3.5 before the first pivot test. Discard the result if \texttt{err} is nonzero. See the \codefolder{Chapter03}{Chapter~3~folder}.
+
+% A041
+	\item\label{review:A041}
+Page 67, Listing 3.1. Lines 40--45 should be replaced by {\small\ttfamily x(n) = beta(n);}. The value of $\beta_n$ has already been computed. For $n=1$ the printed test refers to an array entry with index zero.
+
 	\item
 Page 68, Listing 3.2. The variable {\tt denominator} is spelled four different ways. The code has been corrected in the Github repo.
+
+% A042
+	\item\label{review:A042}
+Pages 70--71, Listing 3.5. The pivot comparison in line 21 should read {\small\ttfamily if abs(A(swaps(t),k)) > abs(A(swaps(i),k))} because the row interchanges are recorded in {\small\ttfamily swaps}. Line 28 should read {\small\ttfamily if abs(A(swaps(k),k)) <= eps(A(swaps(k),k))}.
+
+% A043
+	\item\label{review:A043}
+Page 72, Listing 3.7. Line 18 should read {\small\ttfamily sum = A(j,i);}. The formula for $R_{j,i}$ uses the $(j,i)$ entry of $\mathsf A=\mathsf R^H\mathsf R$.
+
 	\end{enumerate}
-	
-	\chapter{Norms and Matrix Conditioning}
-	
+
+    \chapter{Norms and Matrix Conditioning}
+
 	\begin{enumerate}
-	
+
 	\item
 Page 74, Proof of Theorem 4.3. The line 
 \[
@@ -165,38 +264,54 @@ should be replace by
 \]
 In other words, the last inequality should be an equality.
 
+% A044
+	\item\label{review:A044}
+Page 76, proof of Theorem 4.4. In the equality of sets, the right-hand side should read $\{\|\mathsf C\bfz{}\|_2\mid\|\bfz{}\|_2=1\}$.
+
+% A045
+	\item\label{review:A045}
+Page 76, proof of Theorem 4.4. The final estimate should read 
+	\[
+\|\mathsf A\|_\star\le\sqrt{\rho(\mathsf A)^2+K_1\delta}\le\rho(\mathsf A)+\sqrt{K_1\delta}
+	.
+	\]
+ Choose $0<\delta\le\min\{1,\varepsilon^2/K_1\}$. This estimate also holds when $\rho(\mathsf A)=0$.
+
 	\item
 Page 78, Corollary 4.9. Punctuation/grammatical error. The statement of the corollary should read as follows: ``Let $\msfM\in\Complex^{n\times n}$, and assume that, for some induced matrix norm $\nrm{\, \cdot \,} :\Complex^{n\times n} \to \Real$,
 \[
   \nrm{\msfM} < 1.
 \]
-Then, $\msfM$ is convergent to zero." 
+Then, $\msfM$ is convergent to zero."
 
 	\item
 Page 79, Corollary 4.12. The assumption about the norm is unnecessary. That is, one should delete/neglect the following assumption: ``Suppose that $\nrm{\, \cdot \, }:\Complex^{n\times n}\to \Real$ is an induced matrix norm."
-	
+
+% A046
+	\item\label{review:A046}
+Page 79, proof of Theorem 4.11. Before choosing $\varepsilon$, consider the case $\rho(\mathsf A)=0$. The Schur form of $\mathsf A$ is then strictly upper triangular, so $\mathsf A^n=0$ and $\lim_{k\to\infty}\|\mathsf A^k\|^{1/k}=0$.
+
 	\item
 Page 80, Remark 4.15. Here we refer to the term ``ill-conditioned," but it is not defined. We say a matrix is  ill-conditioned if it has a large condition number, that is, significantly larger than 1.
 
-	\item
-Page 86, Theorem 4.21. The assumption $\nrm{\msfA^{-1}\delta\msfA} < 1$ should be replaced by $\nrm{\msfA^{-1}} \cdot \nrm{\delta\msfA} < 1$. The proof should be modified accordingly. In particular, to conclude that the perturbed coefficient matrix $\msfA+\delta\msfA$ is invertible, use the inequality
-	\[
-\nrm{\msfM} = \nrm{ - \msfA^{-1}\delta\msfA} \le \nrm{\msfA^{-1}} \cdot \nrm{\delta\msfA} < 1.
-	\]
-Later in the proof, one can be assured that
-	\[
-\frac{1}{1-\nrm{\msfM}} \le \frac{1}{1-\nrm{\msfA^{-1}}\nrm{\delta\msfA}} = \frac{1}{1-\kappa(\msfA) \frac{\nrm{\delta\msfA}}{\nrm{\msfA}}},
-	\]
-an inequality that may fail if only $\nrm{\msfA^{-1}\delta\msfA} < 1$ is assumed.
+% E012
+	\item\label{review:E012}
+Pages 84--85, Theorems 4.21 and 4.22. Assume $\bff{}\ne\mathbf 0$ and replace the condition $\|\mathsf A^{-1}\delta\mathsf A\|<1$ by $\|\mathsf A^{-1}\|\|\delta\mathsf A\|<1$. With $\mathsf M=-\mathsf A^{-1}\delta\mathsf A$, use $\|\mathsf M\|\le\|\mathsf A^{-1}\|\|\delta\mathsf A\|<1$ to establish invertibility of $\mathsf A+\delta\mathsf A$. The estimate then follows using $1/(1-\|\mathsf M\|)\le 1/(1-\kappa(\mathsf A)\|\delta\mathsf A\|/\|\mathsf A\|)$.
 
-	\item
-Page 87, Theorem 4.22. Same correction as in the previous theorem.
+% A048
+	\item\label{review:A048}
+Page 86, Problem 4.5. The hint should read ``Show that $\mathsf B$ maps the $\lambda$-eigenspace of $\mathsf A$ into itself. Choose an eigenvector of the restriction of $\mathsf B$ to this eigenspace.'' The vector $\mathsf B\bfx{}$ may be zero.
+
+% A049
+	\item\label{review:A049}
+Page 87, Problems 4.16 and 4.17. The assumptions on the matrices should read $\mathsf Q\in\Complex{}^{n\times n}$ in Problem 4.16 and $\mathsf A\in\Complex{}^{n\times n}$ in Problem 4.17.
 
 	\end{enumerate}
-	
-	\chapter{Linear Least Squares Problem}
-	
+
+    \chapter{Linear Least Squares Problem}
+
 	\begin{enumerate}
+
 	\item 
 Page 90, proof of Lemma 5.4. The line 
 	\[
@@ -207,6 +322,7 @@ should read
 \left(\msfA^H\msfA\bfx,\bfx\right)_2 = \left(\msfA\bfx,\msfA\bfx\right)_2 = \nrm{\msfA\bfx}_2^2\ge 0 .
 	\]
 The exponent 2 is missing on the norm.
+
 	\item 
 Page 90, proof of Lemma 5.4. The sentence fragment ``to reach a contradiction, that $\rank(A) < n$" should be ``to reach a contradiction, that $\rank(\msfA) < n$". In other words the matrix should be written as $\msfA$ not $A$. Recall that the symbol $\msfA$ usually represents a matrix, while the symbol $A$ represents a linear operator.
 
@@ -220,7 +336,6 @@ Page 90, proof of Lemma 5.4. The sentence fragment ``to reach a contradiction, t
 %0= \left.\frac{d g}{d s}\right|_{s=0} = - 2 {\bfr}^\intercal\mathsf{A}{\bfy} 
 %	\end{displaymath}
 
-
 	\item
 Page 91, proof of Theorem 5.5. The line 
 	\[
@@ -232,26 +347,47 @@ should read
 	\]
 In other words, there is a missing ${}^\intercal$ on $\bfy$ in the term $- \bfy\msfA^\intercal\bfr$.
 
-	\item
-Page 95, Remark 5.19. The first statement is incorrect. If $S_1$ and $S_2$ are generic orthogonal subspaces of $\Complex^n$, it is not necessarily true that $S_1\oplus S_2 = \Complex^n$. In other words, $S_1$ and $S_2$ can be orthogonal and not complementary.
+% A051
+	\item\label{review:A051}
+Page 92, proof of Theorem 5.6, reverse implication. With $\bfr{}=\bff{}-\mathsf A\bfx{}$, the expansion should read 
+	\[
+\Phi(\bfx{}+\bfy{})=(\bfr{}-\mathsf A\bfy{})^H(\bfr{}-\mathsf A\bfy{})=\Phi(\bfx{})-\bfr{}^H\mathsf A\bfy{}-\bfy{}^H\mathsf A^H\bfr{}+\bfy{}^H\mathsf A^H\mathsf A\bfy{}
+	.
+	\]
 
+% A052
+	\item\label{review:A052}
+Pages 93 and 116, Remark 5.7 and Problem 5.5. The weighted inner product should be defined on $\Complex{}^m$, with $\mathsf B\in\Complex{}^{m\times m}$ HPD. In (5.7), $\bfz{}\in\Complex{}^n$ and $\bfr{}(\bfz{})\in\Complex{}^m$. The weighted normal equation is $\mathsf A^H\mathsf B\mathsf A\bfx{}=\mathsf A^H\mathsf B\bff{}$.
+
+% E013
+	\item\label{review:E013}
+Page 95, Remark 5.19. The first statement and the concluding notation should read ``If $S_1$ and $S_2$ are orthogonal subspaces of $\Complex{}^n$, then $S_1\cap S_2=\{\mathbf 0\}$. If $S_2=S_1^\perp$, then $\Complex{}^n=S_1\oplus^\perp S_2$.''
 
 	\item
 Page 96, Theorem 5.23. This should be listed as Corollary 5.23. Its proof follows directly from the Theorem 5.21.
 
+% A053
+	\item\label{review:A053}
+Pages 96--97, proof of Theorem 5.21, Remark 5.22 and proof of Theorem 5.25. Before assuming $k=\operatorname{rank}(\mathsf P)<n$, consider $\mathsf P=\mathsf I_n$ separately. This is an orthogonal projection of norm one. For Theorem 5.21 the zero projection is also orthogonal and Hermitian. The block argument then applies for $1\le k<n$.
+
+% A054
+	\item\label{review:A054}
+Page 98, proof of Theorem 5.25. In the chain of equivalences, restrict $\alpha$ to $\Complex{}\setminus\{0\}$ before multiplying by $\overline\alpha$. This is permissible since $\alpha=-\mathbf v_2^H\mathbf v_1/\|\mathbf v_2\|_2^2\ne0$.
+
 	\item
 Page 100, Proof of Theorem 5.26. In the ``($2 \Longrightarrow 1$)" part of the  proof, specifically, last line to establish $\Phi(\bfx_o +\bfw) \ge \Phi(\bfx_o)$, the  ``$\ge \Phi(\bfx_o)$" should be on a separate line to follow style guidelines.
 
-	\item
-Page 111, Proof of Lemma 5.47. The line
-	\[
-\nrm{\bfx}_2 = \nrm{\msfH_{\bfw}\bfx}_2 = |k|\nrm{\bfx}_2\nrm{\bfe_j}	
-	\]
-should read
-	\[
-\nrm{\bfx}_2 = \nrm{\msfH_{\bfw}\bfx}_2 = |k|\nrm{\bfx}_2\nrm{\bfe_j}_2.	
-	\]
-In other words, the term $\nrm{\bfe_j}$ is missing the subscript 2.
+% A056
+	\item\label{review:A056}
+Page 107, proof of Theorem 5.40. In the expansion of $\|\mathsf U^H\bff{}-\Sigma\bfw{}\|_2^2$, the second sum should read $\sum_{j=r+1}^m|(\mathsf U^H\bff{})_j|^2$.
+
+% A057
+	\item\label{review:A057}
+Page 109, proof of Theorem 5.43. The update should read $\mathbf v_j\gets\mathbf v_j-r_{i,j}\mathbf q_i$. The inner loop runs over $j=i+1,\ldots,n$, with $m$ fixed. Using $4m$ operations per update gives $\sum_{i=1}^n\sum_{j=i+1}^n4m=2mn(n-1)$.
+
+% E015
+	\item\label{review:E015}
+Pages 111--112, Lemma 5.47 and Remark 5.49. The conclusion $k=\pm e^{\mathfrak i\alpha_j}$ requires $x_j\ne0$. For $x_j=0$ the phase is arbitrary and only $|k|=1$ follows. In the proof the norm identity should read $\|\bfx{}\|_2=\|\mathsf H_{\bfw{}}\bfx{}\|_2=|k|\|\bfx{}\|_2\|\mathbf e_j\|_2$. In Remark 5.49 the real-coordinate condition should read ``$x_j=0$ or $\alpha_j\in\{0,\pi\}$.''
 
 	\item
 Pages 112--114, Lemma 5.50 and Definition 5.51. The symbol $\hat{\bfe}_1$ stands for the first canonical basis element. We have been inconsistent in this notation in the book. Be careful.
@@ -265,7 +401,23 @@ is incorrect. The subscript of the norm should be $\ell^2(\Complex^m)$ instead o
 	\[
   \bfa_1^{(0)} \ne  \pm e^{\mathfrak{i} \alpha_1}\nrm{\bfa_1^{(0)}}_{\ell^2(\Complex^m)}\widehat\bfe_1 .
 	\]
-	
+
+% A059
+	\item\label{review:A059}
+Page 113, Lemma 5.50. The representation of the reflector should read $\mathsf H=\mathsf I_m-2\bfz{}\bfz{}^H$, since $\bfz{}\in\Complex{}^m$.
+
+% A060
+	\item\label{review:A060}
+Page 114, Definition 5.51. The dimensions of the two upper right blocks should read $\mathsf B^{(k)}\in\Complex{}^{k\times(n-k)}$ and $\mathsf B^{(k+1)}\in\Complex{}^{(k+1)\times(n-k-1)}$.
+
+% A062
+	\item\label{review:A062}
+Page 116, Problem 5.3. The sentence immediately before the hint should read ``Find the minimum-norm least squares solution to each system and characterize its sensitivity to the perturbation $\varepsilon$.''
+
+% A063
+	\item\label{review:A063}
+Page 118, Problem 5.32. The range of $k$ should read $k\in\{0,\ldots,n-1\}$, where the empty product is the identity. This includes $n=1$.
+
 	\item
 Page 119, Listing 5.1. Lines 15 and 16 are incorrect. The lines should be changed from
 	\begin{verbatim}
@@ -278,6 +430,14 @@ to
 16    n = size(A,2);	
 	\end{verbatim}
 A similar change has been made in Listing A.1. The code has been updated in the GitHub repo.
+
+% A064
+	\item\label{review:A064}
+Page 119, Listing 5.1. In lines 9--10, $\mathsf Q$ has $n$ orthonormal columns of dimension $m$. Line 34 should read {\small\ttfamily R(i,j) = Q(:,i)'*V(:,j);} so that $r_{i,j}=\mathbf q_i^H\mathbf v_j$ for complex vectors.
+
+% A065
+	\item\label{review:A065}
+Page 120, Listing 5.2, lines 12--14. On successful completion, when {\small\ttfamily computeQ} is one, the factors in $\mathsf A=\mathsf Q\mathsf R$ are an $m\times m$ unitary matrix $\mathsf Q$ and an $m\times n$ upper triangular matrix $\mathsf R$. When {\small\ttfamily computeQ} is zero, the first output is $\mathsf I_m$.
 
 	\item
 Page 120, Listing 5.2. Lines 17 and 18 are incorrect. The lines should be changed from
@@ -292,50 +452,39 @@ to
 	\end{verbatim}
 A similar change has been made in Listing 5.1. The code has been updated in the GitHub repo.
 
-\item Page 120, Listing 5.2. Several changes have been made to enhance the numerical stability of the code. In particular, Lines 27 to 30 have been changed from
+% E017
+	\item\label{review:E017}
+Page 120, Listing 5.2. Lines 27--31 should read
 \begin{verbatim}
-27    nn = norm( R(k:m,k) );
-28    e = zeros(m-k+1,1);
-29    e(1) = 1;
-30    v = nn*e + R(k:m,k);
+    x = R(k:m,k);
+    nn = norm(x);
+    if nn == 0
+        err = 1;
+        return;
+    end
+    eta = 1;
+    if x(1) ~= 0
+        eta = x(1)/abs(x(1));
+    end
+    v = x;
+    v(1) = x(1) + eta*nn;
+    norm_v = norm(v);
 \end{verbatim}
-to
+When {\tt computeQ > 0}, apply the reflector once. The loop in lines 40--42 should be replaced by
 \begin{verbatim}
-27    x = R(k:m,k);
-28    nn = norm( x );
-29    e = zeros( size(x) );
-30    e(1) = 1;
-31    v = sign( x(1) )*nn*e + x;
-30    norm_v = norm( v );
+    Q(k:m,:) = Q(k:m,:) - 2*w*(w'*Q(k:m,:));
 \end{verbatim}
-This now follows standard practice of using the reflector that is further away from the vector \texttt{x}. Notice that this changes the line numbering from what is presented in the text.
 
-In addition, there was a clear bug if the option \texttt{computeQ} is not zero. This is immediate upon an inspection of the source code presented in the text:
-\begin{verbatim}
-39    if computeQ > 0
-40        for t=1:m
-41            Q(k:m,1:m) = Q(k:m,1:m) - 2.0*(w*w')*Q(k:m,1:m);
-42        end
-43    end
-\end{verbatim}
-The counter \texttt{t} is never used! The new code is:
-\begin{verbatim}
-40    if computeQ > 0
-41        Q(k:m,1:m) = Q(k:m,1:m) - 2.0*(w*w')*Q(k:m,1:m);
-42    end
-\end{verbatim}
-The code has been updated in the GitHub repo.
-
-
-
-
-	
-	
 	\end{enumerate}
-	
-	\chapter{Linear Iterative Methods}
-	
+
+    \chapter{Linear Iterative Methods}
+
 	\begin{enumerate}
+
+% A067
+	\item\label{review:A067}
+Pages 122 and 151, Definition 6.2, Proposition 6.3 and Problem 6.16. The consistency hypothesis used to derive (6.1) should hold for every right-hand side. For fixed $\mathsf A$, require $\varphi(\mathsf A,\mathsf A\bfw{},\bfw{})=\bfw{}$ for all $\bfw{}\in\Complex{}^n$. In Problem 6.16 require $J(w,Aw)=w$ for every $w\in X$.
+
 	\item
 Page 126. Notation. In this chapter we use the notation $[\bfx_k]_i = x_{i,k}$. But, it seems that we use the notation $[\bfx_k]_i = x_{k,i}$ in other places. Check the consistency.
 
@@ -361,6 +510,10 @@ should read
 	\]
 In other words, the typeface of the $\msfT_{\rm GS}$ is incorrect.
 
+% A068
+	\item\label{review:A068}
+Page 130, proof of Theorem 6.13. In the definition of the entrywise relation $\preceq$, take $\bfa{},\bfb{}\in\Real{}^n$ and $\mathsf A,\mathsf B\in\Real{}^{n\times n}$. The comparisons in the proof use real entries obtained by taking absolute values.
+
 	\item
 Page 134, proof of Theorem~6.15. Halfway down the page, the line
 	\[
@@ -372,25 +525,15 @@ should read
 	\]
 In other words, $\bfe_{k+1}$ should be $\bfe_k$.
 
-
- 	
  	\item
  Page 137, proof of Theorem 6.18. Top of the page, the proof that $\left(\msfB_\omega - \msfA\right)\bfy = \lambda\msfA\bfw$ can be significantly simplified.
- 
+
  	\item
  Page 138, proof of Theorem 6.19. In the first line, the sentence ``Another method of proof is demonstrated in the next section." should read instead ``Another method of proof is demonstrated in the Section 6.8."
 
-	\item
-Page 138, proof of Theorem 6.19. For the forward direction, a few more steps are required for the proof. The fact that $\bfw^\Ctransp\msfA\bfw >0$ for all eigenvectors $\bfw$ of $\msfT$ is not, on its own, enough to show that $\msfA$ is HPD. See Problem 6.6.
-
-	\item
-Page 138, proof of Theorem 6.19. Last line. The last line
-
-\hspace{0.25in}``every eigenvector $\bfw\in\Complex^n_\star$. This proves that $\msfA$ must be HPD."
-
-\noindent should be replaced by
-
-\hspace{0.25in}``every eigenvector $\bfw\in\Complex^n_\star$ of $\msfT$. However, this is not enough to prove that $\msfA$ is HPD. For this direction see Problem 6.6 and the proof of Theorem 6.26 for inspiration."
+% E019
+	\item\label{review:E019}
+Page 138, proof of Theorem 6.19. To conclude that $\mathsf A$ is HPD from convergence, set $\mathsf T=\mathsf I-\mathsf B^{-1}\mathsf A$, $\mathsf Q=\mathsf B+\mathsf B^H-\mathsf A$ and $\mathsf G=(\mathsf B^{-1}\mathsf A)^H\mathsf Q(\mathsf B^{-1}\mathsf A)$. Then $\mathsf G$ is HPD and $\mathsf A-\mathsf T^H\mathsf A\mathsf T=\mathsf G$. Since $\mathsf T^m\to0$, summation gives $\mathsf A=\sum_{j=0}^\infty(\mathsf T^j)^H\mathsf G\mathsf T^j$. The first term is HPD and all subsequent terms are positive semidefinite.
 
 	\item
 Page 141, proof of Theorem 6.25. After the words ``we obtain", the calculation should read
@@ -403,18 +546,29 @@ Page 141, proof of Theorem 6.25. After the words ``we obtain", the calculation s
 	\end{align*}
 In other words, the term $\mathfrak{i}\Im\left((\msfA\bfe_k,\bfe_{k+1})_2 \right)$ is missing in the text. After this point, the proof is correct.
 
-	\item
-Page 147, proof of Theorem 6.30 and preceding discussion. We tacitly assume that $\alpha_{k+1}$ is real.
+% A070
+	\item\label{review:A070}
+Pages 145--146, Theorem 6.29 and its proof. The stated parameters minimize the interval bound $\max_{\lambda\in[\lambda_1,\lambda_n]}|p(\lambda)|$ over polynomials of degree at most $m$ with $p(0)=1$. This bounds $\|\mathbf e_m\|_2/\|\mathbf e_0\|_2$ for $\mathbf e_0\ne0$. Other parameters may give a smaller error for a particular initial vector.
+
+% E020
+	\item\label{review:E020}
+Page 147, discussion preceding Theorem 6.30 and its proof. For $\alpha\in\Complex{}$ the quadratic should read 
+	\[
+\|\mathbf r_k-\alpha\mathsf A\mathbf r_k\|_2^2=\|\mathbf r_k\|_2^2+|\alpha|^2\|\mathsf A\mathbf r_k\|_2^2-2\operatorname{Re}(\alpha)(\mathsf A\mathbf r_k,\mathbf r_k)_2
+	.
+	\]
+ For $\mathbf r_k\ne\mathbf 0$ its minimizer is the stated real $\alpha_{k+1}$.
+
+% A071
+	\item\label{review:A071}
+Pages 147--148, Theorems 6.30 and 6.31. If $\mathbf r_k=0$, or equivalently $\mathbf w_k=0$ for the method of minimal corrections, terminate the iteration before computing $\alpha_{k+1}$ and take all subsequent iterates equal to $\mathbf x_k$.
+
+% A072
+	\item\label{review:A072}
+Page 147, sentence preceding Theorem 6.30. The last sentence should read ``The method of minimal residuals satisfies the same worst-case bound for the residual norm as Richardson's method with the optimal parameter.'' For $\mathsf A=c\mathsf I_n$, $c>0$, both methods solve the system in one step.
 
 	\item
 Page 148, proof of Theorem 6.31. We tacitly assume that $\alpha_{k+1}$ is real.
-
-	\item
-Page 148, proof of Theorem 6.31. Two lines below (6.8) should read
-\[
-	\| \bfw_{k+1} \|_{\msfS}^{2} = (\msfS \bfw_{k+1}, \bfw_{k+1} )_2 = \cdots
-\]
-In other words, the superscript must be replaced by a subscript inside the norm, and the second argument in the inner product must be $\bfw_{k+1}$, not $w_{k+1}$.
 
 	\item
 Page 148, proof of Theorem 6.31.  The calculations and identities 
@@ -431,76 +585,207 @@ are incorrect. The correct calculations and identities are
   \| \bfv_{k+1} \|_2^2 & = (\msfS\bfw_{k+1},\bfw_{k+1} )_2 = \| \msfA\bfe_{k+1} \|_{\msfS^{-1}}^2.
 \end{align*}
 
+% A073
+	\item\label{review:A073}
+Page 150, Problem 6.9(e). The eigenvalue ordering should read $\mu_1\ge\mu_2\ge\cdots\ge\mu_n$, with $\mu_k(\omega)=1-\omega+\omega\cos(k\pi/(n+1))$.
+
+% A074
+	\item\label{review:A074}
+Page 152, Problem 6.19(b). For real $\gamma\ne0$ the inclusion should read $\sigma(\mathsf T_\gamma)\subseteq\{\gamma\lambda+1-\gamma\mid a\le\lambda\le b\}$. For $\gamma<0$ the endpoints of the printed interval are reversed.
+
+% A075
+	\item\label{review:A075}
+Page 152, Problem 6.19(d)--(e). In (d), $\gamma^\star$ minimizes the upper bound in (c), and $\rho(\mathsf T_{\gamma^\star})\le1-|\gamma^\star|d$. In (e), $\rho(\mathsf T_\gamma)\le(M-m)/(M+m)$. Equality holds in each estimate when the given endpoints are the extreme eigenvalues.
+
+% A076
+	\item\label{review:A076}
+Page 152, Problem 6.20(b). With $\mathbf e_0=\bfx{}-\mathbf x_0$, the first equation should read $\bfx{}-\mathbf u_k=p(\mathsf T)\mathbf e_0$.
+
+% A077
+	\item\label{review:A077}
+Page 153, Problem 6.20(d). Add the assumptions $a<b$ and $1\notin[a,b]$ for the stated Chebyshev acceleration formula.
+
+% A078
+	\item\label{review:A078}
+Page 153, Problem 6.21. For $\mathbf w_k\ne0$ the formula should read 
+	\[
+\alpha_{k+1}=\frac{(\mathsf A\mathbf w_k,\mathbf w_k)_2}{(\mathsf S^{-1}\mathsf A\mathbf w_k,\mathsf A\mathbf w_k)_2}
+	.
+	\]
+ The denominator equals $\|\mathsf A\mathbf w_k\|_{\mathsf S^{-1}}^2$.
+
+% A079
+	\item\label{review:A079}
+Page 155, Listing 6.1. The output \texttt{its} should count completed updates. The test in line 29 precedes the update, so the return in line 30 reports one iteration too many. Test the initial guess at \texttt{its = 0} and test again after each update, including the last permitted one. See the corrected \href{https://github.com/stevenmwise/ClassicalNumericalAnalysis/blob/main/codes/Chapter06/MinRes.m}{\texttt{MinRes.m}}.
 
 	\end{enumerate}
-	
-	\chapter{Variational and Krylov Subspace Methods}
-	
+
+    \chapter{Variational and Krylov Subspace Methods}
+
 	\begin{enumerate}
+
+% A080
+	\item\label{review:A080}
+Page 157, proof of Theorem 7.1, part 3. The final sum in the upper bound should read $\lambda_n\sum_{i=1}^n|c_i|^2=\lambda_n\|\bfx{}\|_2^2$.
+
 	\item
 Page 159, Definition 7.3. The sentence fragment ``We say that $\msfB$ is self-adjoint positive definite with respect to the inner product ..." should read ``We say that $\msfB$ is \textbf{self-adjoint positive definite} with respect to the inner product ..." In other words, ``self-adjoint positive definite" should appear in bold letters.
+
+% A083
+	\item\label{review:A083}
+Pages 163--167, Definition 7.12 and Theorems 7.16 and 7.20. If $\mathbf r_k=0$, terminate the iteration and take all subsequent iterates equal to $\mathbf x_k$. Evaluate the quotients defining $\alpha_{k+1}$, $\gamma_k$ and $\beta_k$ only when $\mathbf r_k\ne0$.
+
+% A084
+	\item\label{review:A084}
+Page 163, Remark 7.13. The steepest descent method applied to (7.3) should use the $\mathsf B$-inner product $(\bfx{},\bfy{})_{\mathsf B}=\bfy{}^H\mathsf B\bfx{}$. The matrix $\mathsf B^{-1}\mathsf A$ is self-adjoint and positive definite in this inner product.
 
 	\item
 Page 164, Proof of Theorem 7.16. In the last line of the proof the sentence ``Combining (7.6) and(7.7), we get the desired result." should read ``Combining (7.6) and (7.7), we get the desired result." In other words, a space should be placed between ``and" and ``(7.7)".
 
-	\item
-Page 171, Theorem 7.31. The theorem statement should be modified to read as follows:
+% A086
+	\item\label{review:A086}
+Page 167, Example 7.1. The first line should read $\mathbf x_{i+1}=\mathbf x_i+\alpha_{i+1}\mathbf r_i$.
 
-\textbf{Theorem 7.31} (convergence). Let $\msfA\in\Complex^{n\times n}$ be HPD, $\bff\in \Complex^n_\star$, and $\bfx = \msfA^{-1}\bff$. Suppose that $\left\{ \bfx_k \right\}_{k = 1}^\infty$ is the sequence generated by the zero-start CG algorithm. Then, there is an $m_\star\in\{1,\ldots , n\}$ for which
-	\[
-\bfx_k\ne \bfx, \quad 1\le k \le m_\star-1, \quad \bfx_k = \bfx, \quad k\ge m_\star,
-	\] 
-and $\dim \calK_k(\msfA,\bff) = k$, for $k = 1, \ldots, m_\star$.
-
-	\item
-Page 172, proof of Theorem 7.31. The line ``... and notice that, since $\bff\ne 0$, ..." should read ``... and notice that, since $\bff\ne {\bf 0}$, ...".
-
-	\item
-Page 172, proof of Theorem 7.31. The line ``Assume now that, for all $m = 1, \ldots, k$ with $k < n-1$ we have $\dim \calK_k = k$ and $\bfx_k \neq \bfx$." should be replaced by ``Assume now that, for all $m = 1, \ldots, k$, with $k < n-1$, we have $\dim \calK_m = m$ and $\bfx_m \neq \bfx$."
+% E024
+	\item\label{review:E024}
+Pages 171--172, Theorem 7.31 and its proof. Let $\mathsf A\in\Complex{}^{n\times n}$ be HPD, $\bff{}\ne\mathbf 0$ and $\bfx{}=\mathsf A^{-1}\bff{}$. For zero-start CG there is an $m_\star\in\{1,\ldots,n\}$ such that $\mathbf x_k\ne\bfx{}$ for $1\le k<m_\star$, $\mathbf x_k=\bfx{}$ for $k\ge m_\star$, and $\dim\mathcal K_k(\mathsf A,\bff{})=k$ for $1\le k\le m_\star$. In the proof, $\dim\mathcal K_1=1$ since $\bff{}\ne\mathbf 0$. Suppose $1\le k<n$, $\dim\mathcal K_k=k$ and $\mathbf x_k\ne\bfx{}$. Then $\mathbf 0\ne\mathbf r_k\in\mathcal K_{k+1}\cap\mathcal K_k^\perp$, so $\dim\mathcal K_{k+1}=k+1$. At dimension $n$ the Galerkin solution is exact. Nestedness preserves exactness once attained.
 
 	\item
 Page 175, statement of Theorem 7.36. The line ``...for all $j = 1, \ldots, n$, with the orthogonality relations..." should read ``...for all $j = 1, \ldots, m$, with the orthogonality relations...". In other words, the $n$ should be an $m$.
 
-
 	\item
 Page 176, proof of Theorem 7.36. In the expansion of $\phi^2(\bfz)$, the term $2\bfw^H\msfA\bfe_j$ should be replaced by $2\Re\left(\bfw^H\msfA\bfe_j\right)$, and the term $2\bfw^H\bfr_j$ should be replaced by $2\Re\left(\bfw^H\bfr_j\right)$, since the computation is done over the complex field.
 
+% A088
+	\item\label{review:A088}
+Page 176, proof of Theorem 7.36. The expansion of $\bfw{}$ in the residual basis should read $\bfw{}=\sum_{i=0}^{j-1}\alpha_i\mathbf r_i$.
+
+% A089
+	\item\label{review:A089}
+Page 179, proof of Theorem 7.39. Treat $\lambda_1=\lambda_n$ separately, since CG then gives the exact solution in one step and $\rho=0$. For the real inverse hyperbolic cosine use $T_k(t)=\cosh(k\operatorname{arcosh}t)$ for $t>1$ and $T_k(t)=(-1)^k\cosh(k\operatorname{arcosh}(-t))$ for $t<-1$.
+
+% A090
+	\item\label{review:A090}
+Pages 179--180 and 188, Definition 7.40, Proposition 7.41 and Definition 7.53. If $\mathbf r_0=0$, take $\mathbf x_k=\mathbf x_0$ for all $k$ and terminate before constructing the Krylov subspace. In Proposition 7.41 all the corrections are then zero.
+
+% A091
+	\item\label{review:A091}
+Page 182, Corollary 7.46, step 3. The search direction update should read $\mathbf p_{k+1}=\mathsf B^{-1}\mathbf r_{k+1}+\nu_{k+1}\mathbf p_k$.
+
+% A093
+	\item\label{review:A093}
+Pages 183--184, Section 7.5. The parameters $\alpha_{k+1}$ and $\tau_{k+1}$ are chosen to minimize $\|\mathbf v_{k+1}\|_2=\|\mathbf e_{k+1}\|_{\mathsf A}$. In the comparison with Chebyshev iteration, the latter minimizes an interval bound on the error after $m$ steps.
+
+% A094
+	\item\label{review:A094}
+Page 186, first display. For $m\ge1$ the identity should read 
+	\[
+\mathsf C\mathbf v_m=\frac{\mathbf v_m}{\tau_{m+1}}-\frac{\mathbf v_{m+1}-(1-\alpha_{m+1})\mathbf v_{m-1}}{\alpha_{m+1}\tau_{m+1}}
+	.
+	\]
+ For $m=0$ use $\mathsf C\mathbf v_0=(\mathbf v_0-\mathbf v_1)/\tau_1$.
+
+% A095
+	\item\label{review:A095}
+Page 187, Corollaries 7.50 and 7.52. In both error estimates the last factor on the right-hand side should read $\|\mathbf e_0\|_2$. In Corollary 7.52 take $\mathbf x_0=\mathsf A^H\mathbf y_0$.
+
+% A096
+	\item\label{review:A096}
+Page 188, paragraph preceding (7.23). When $[\mathsf H]_{j+1,j}=0$ in the Arnoldi algorithm, the inclusion should read $\bfx{}-\mathbf x_0\in\mathcal K_j$.
+
+% A097
+	\item\label{review:A097}
+Page 189, first display. The left-hand side of the minimization over $\mathcal K_k$ should be $\mathbf x_k-\mathbf x_0$. In the sentence preceding (7.24), ``finding $\mathbf x_k\in\mathcal K_k$'' should read ``finding $\mathbf x_k\in\mathbf x_0+\mathcal K_k$.''
+
+% A098
+	\item\label{review:A098}
+Pages 190--191, Corollary 7.56. Let $d$ be the distance from the center of the ellipse to either focus. For $d>0$, the residual estimate should read 
+	\[
+\|\mathbf r_k\|_2\le\kappa_2(\mathsf V)\,\frac{C_k(a/d)}{\left|C_k(c/D)\right|}\,\|\mathbf r_0\|_2,
+	\]
+ where $D=d$ for a horizontal major axis and $D=\mathfrak i d$ for a vertical major axis. For a disk ($d=0$), replace the quotient by $(a/|c|)^k$.
+
+% A099
+	\item\label{review:A099}
+Page 191, Problem 7.8. For the complex HPD system the minimization defining $\alpha_{k+1}$ should be over $\alpha\in\Complex{}$. This allows each coordinate step to make the corresponding Gauss--Seidel update.
+
+% A100
+	\item\label{review:A100}
+Page 192, Problem 7.25(c). The second equation for the eigenvalues should read $\lambda_{k+n}=1+\sqrt{\mu_k}$, $k=1,\ldots,n$.
+
+% A101
+	\item\label{review:A101}
+Page 194, Problem 7.32. The affine space in the minimization should read $\mathbf x_0+\mathcal K_k(\mathsf A^H\mathsf A,\mathsf A^H(\bff{}-\mathsf A\mathbf x_0))$.
+
+% A102
+	\item\label{review:A102}
+Page 195, Listing 7.1. After line 28 set {\small\ttfamily rho = real(r'*z);}. Line 37 should read {\small\ttfamily theta = rho/denom;}. After updating {\small\ttfamily r} and {\small\ttfamily z} in lines 39--40, replace line 41 by {\small\ttfamily rho\_new = real(r'*z); nu = rho\_new/rho; rho = rho\_new;}. Keep the direction update in line 42.
+
+% A103
+	\item\label{review:A103}
+Page 195, Listing 7.1. If the initial residual is zero, return {\small\ttfamily x0} with {\small\ttfamily its = 0} and {\small\ttfamily err = 0}. In lines 32--36 use {\small\ttfamily denom = real(p'*Ap);} and signal a breakdown with {\small\ttfamily err = 1} if {\small\ttfamily denom <= 0}. For a nonzero initial residual, use the relative residual test in line 43 to determine convergence.
+
+% A104
+	\item\label{review:A104}
+Page 196, Listing 7.2. The subspace in line 4 should be $\mathcal K_m(\mathsf A,\bfr{})$. On successful completion, the identity for the full output arrays in line 20 should read $\mathsf A\mathsf Q_{m-1}=\mathsf Q_m\mathsf H$. For $1\le k<m-1$, use $\mathsf A\mathsf Q_k=\mathsf Q_{k+1}\mathsf H_k$, where $\mathsf H_k$ is the leading $(k+1)\times k$ block of $\mathsf H$.
 
 	\end{enumerate}
-	
-	\chapter{Eigenvalue Problems}
-	
+
+    \chapter{Eigenvalue Problems}
+
 	\begin{enumerate}
+
+% A106
+	\item\label{review:A106}
+Page 198, Example 8.1. In the second minor in the determinant expansion, the subdiagonal entries should be $2,3,\ldots,9$. The last row should end in $9,20$.
+
 	\item
 Page 200, statement of Theorem~8.2. The expression ``$\sigma(\msfA) \subset \bigcup_{i=1}^n D_i$" should be changed to ``$\sigma(\msfA) \subseteq \bigcup_{i=1}^n D_i$". It is possible to have set equality when the Gerschgorin radii are all zeros.
 
-	\item
-Page 205, Proposition 8.12, item 3. The statement ``if and only if'' is false as written, as the following counterexample clarly shows. Let
-\[
-  \msfA = \begin{bmatrix}
-            1 & 0 & 0\\0  & 2 & 0 \\0 & 0 & 3
-          \end{bmatrix}
-\]
-so that $2 \in \sigma(\msfA)$ with $\bfe_2$ as eigenvector. However,
-\[
-  \bfy = \frac1{\sqrt{2}}\left( \bfe_1 + \bfe_3 \right)
-\]
-satisfies
-\[
-  R(\bfy) = 2.
-\]
-Consequently, this item should simply read: ``If $\bfx$ is an eigenvector associated to $\lambda_k$, then $R(\bfx) = \lambda_k$''.
+% A108
+	\item\label{review:A108}
+Page 203, proof of Theorem 8.4. In the first computation of the radius of disk $r$, both occurrences of $a_{i,j}$ should read $a_{r,j}$.
 
-	\item
-Page 209, statement of Theorem~8.19. The line
-	\[
-\lambda_r = \argmin_{j = 1}^n  |\lambda_j - \mu | , \quad \lambda_s = \argmin_{\substack{j = 1 \\ j\ne r}}^n |\lambda_j - \mu |
-	\]
-should be
-	\[
-r = \argmin_{j = 1}^n  |\lambda_j - \mu | , \quad s = \argmin_{\substack{j = 1 \\ j\ne r}}^n |\lambda_j - \mu |.
-	\]
-	
+% A109
+	\item\label{review:A109}
+Page 204, Corollaries 8.6 and 8.7. In Corollary 8.6 assume $\lambda\in\sigma(\mathsf A+\delta\mathsf A)$. In Corollary 8.7 assume $\lambda\in\sigma(\mathsf A+\delta\mathsf A)\cap\Real{}$.
+
+% A110
+	\item\label{review:A110}
+Pages 205 and 225, Proposition 8.12, part 3, and Problem 8.8. For $\bfx{}\ne\mathbf 0$, $\mathsf A\bfx{}=\lambda\bfx{}$ implies $R(\bfx{})=\lambda$. Require the converse only for the smallest and largest eigenvalues. For $\mathsf A=\operatorname{diag}(1,2,3)$ and $\bfx{}=(1,0,1)^\top$, $R(\bfx{})=2$ but $\mathsf A\bfx{}\ne2\bfx{}$.
+
+% A111
+	\item\label{review:A111}
+Page 206, Theorem 8.13. The estimate should read $|R(\bfx{})-\lambda_k|\le 2\rho(\mathsf A)\varepsilon^2$. Equality holds for $\mathsf A=0$.
+
+% E026
+	\item\label{review:E026}
+Page 209, Theorem 8.19. Assume $n\ge2$. Let $r$ be the unique index minimizing $|\lambda_j-\mu|$ over $1\le j\le n$ and choose $s\in\operatorname{argmin}_{j\ne r}|\lambda_j-\mu|$.
+
+% A114
+	\item\label{review:A114}
+Page 212, Theorem 8.22 and its proof. Assume $n\ge2$, with the empty product equal to $\mathsf I_2$ for $n=2$. When $\bfb{}=\mathbf 0$, take $\mathsf H_{n-1}=\mathsf I_{n-1}-2\mathbf e_1\mathbf e_1^H$ so that this step uses a Householder reflector.
+
+% A115
+	\item\label{review:A115}
+Pages 214 and 225, Proposition 8.25, part 3, and Problem 8.14. For the Hessenberg form $a_{i,j}=0$ when $i\ge j+2$, require a QR factorization by successive Givens rotations of adjacent rows, eliminating the subdiagonal entries from top to bottom and skipping those already zero. An arbitrary QR factorization of a singular matrix can destroy this form.
+
+% A116
+	\item\label{review:A116}
+Page 214, Proposition 8.25, part 4. The statement should read ``If $\mathsf A_{k-1}$ is Hermitian and tridiagonal, and the QR step uses adjacent Givens rotations to eliminate the subdiagonal from top to bottom, then $\mathsf A_k$ is Hermitian and tridiagonal.''
+
+% A117
+	\item\label{review:A117}
+Page 215, paragraph preceding Theorem 8.26. The conclusion concerns convergence of the diagonal and strictly lower triangular entries. For the upper triangular matrix with rows $(2,1)$ and $(0,-1)$, the $(1,2)$ entry alternates in sign when the triangular QR factors have positive diagonal entries.
+
+% A118
+	\item\label{review:A118}
+Pages 216 and 218, proof of Theorem 8.26. With $\mathcal Q_k=\mathsf Q_1\cdots\mathsf Q_k$, the similarity identity should read $\mathsf A_k=\mathsf Q_k^H\mathsf A_{k-1}\mathsf Q_k=\mathcal Q_k^H\mathsf A\mathcal Q_k$. In the second expansion step on page 216 use $\mathsf A_{k-2}$. In the corresponding expressions on page 218, $\mathsf A_{k+1}$ should read $\mathsf A_k$.
+
+% A119
+	\item\label{review:A119}
+Page 217, proof of Theorem 8.26. ``Every matrix has a unique QR factorization of the following form'' should read ``Every invertible square matrix has a unique QR factorization of the following form.''
+
 	\item
 Page 218, proof of Theorem~8.26. At the top of the page, the line
 	\[
@@ -511,41 +796,477 @@ should read
 \tilde{\msfQ}_{k} \to \msfI \qquad \tilde{\msfR}_{k}\to \msfI , \qquad k\to\infty.	
 	\]
 There is an errant comma.
-	
 
-\item Page 224, Problem~8.3a. The definition of the Cassini ovals must be
-\[
-  C_{i,j} = \left\{ z \in \Complex \ \middle| \ |z - a_{i,i}| |z - a_{j,j} | \leq R_i R_j \right\}.
-\]
-In other words, the inequality is not strict. In addition, notice that $C_{i,i} = D_i$, so the problem, as stated, is trivial. To make it meaningful, the display equation should read
-\[
-  \bigcup_{\substack{i,j=1 \\ i\neq j}}^n C_{i,j} \subseteq \bigcup_{i=1}^n D_i.
-\]
+% A120
+	\item\label{review:A120}
+Pages 219 and 225, Theorem 8.28 and Problem 8.15. Assume $n\ge2$ and $|\lambda_n|>0$. Set $\mathcal Q_k=\mathsf Q_1\cdots\mathsf Q_k$ and $\eta=\max_{1\le j<n}|\lambda_{j+1}/\lambda_j|$. The conclusion should read ``There are diagonal unitary matrices $\mathsf S_k$ such that $\|\mathcal Q_k\mathsf S_k-\mathsf Q\|_2+\|\mathsf A_k-\Lambda\|_2=O(\eta^k)$.''
 
-\item Page 224, Problem~8.3b. In light of the previous point, the display equation must read
-\[
-  \sigma(\msfA) \subseteq  \bigcup_{\substack{i,j=1 \\ i\neq j}}^n C_{i,j}.
-\]
-Notice that, in addition, we are mentioning that equality is possible; see the correction to Theorem 8.2.
+% A121
+	\item\label{review:A121}
+Page 219, Theorem 8.29. The limiting diagonal matrix should read $\mathsf D=\operatorname{diag}(\lambda_{\pi(1)},\ldots,\lambda_{\pi(n)})$ for some permutation $\pi$ of $\{1,\ldots,n\}$. For example, QR iteration leaves $\operatorname{diag}(1,2)$ unchanged.
 
-\item Page 225, Problem~8.10. It should read: ``Suppose that $\bfv_n$ is the eigenvector associated with the dominant \emph{eigenvalue} $\lambda_n$''.
+% A122
+	\item\label{review:A122}
+Pages 219--221, proof of Theorem 8.29. Choose the QR factors $\mathsf R_k$ with positive real diagonal entries before using uniqueness of the Cholesky factors. On page 220, use $\mathsf B_{k+1}=\mathsf Q_{k+1}^H\mathsf B_k\mathsf Q_{k+1}$ for $k\ge0$, which follows from $\mathsf B_k=\mathsf A_k^2$. On page 221, the conclusion should read ``$\mathsf B_\infty$ is diagonal. By continuity of the positive square root, $\mathsf A_k=\mathsf B_k^{1/2}\to\mathsf D=\mathsf B_\infty^{1/2}$.''
 
+% A123
+	\item\label{review:A123}
+Page 221, Section 8.7, steps 2--5. Order the orthonormal eigenvectors $\mathbf v_j$ of $\mathsf A^H\mathsf A$ by nonincreasing eigenvalue $\sigma_j^2$. For $\sigma_j>0$, set $\mathbf u_j=\mathsf A\mathbf v_j/\sigma_j$ and complete these vectors to an orthonormal basis of $\Complex{}^m$. This gives the factorization $\mathsf A\mathsf V=\mathsf U\Sigma$ with nonnegative diagonal entries in $\Sigma$.
+
+% E027
+	\item\label{review:E027}
+Page 224, Problem 8.3. Assume $n\ge2$ and define $C_{i,j}=\{z\in\Complex{}\mid |z-a_{i,i}|\,|z-a_{j,j}|\le R_i R_j\}$. Then $C_{i,i}=D_i$. In part (a) show that $\bigcup_{i\ne j} C_{i,j}\subseteq\bigcup_{i=1}^n D_i$. In part (b) show that $\sigma(\mathsf A)\subseteq\bigcup_{i\ne j} C_{i,j}$.
+
+% A124
+	\item\label{review:A124}
+Page 224, Problem 8.4. The problem should read ``Let $n\ge2$ and let $\mathsf A=[a_{i,j}]\in\Complex{}^{n\times n}$. For each $i=1,\ldots,n$, define 
+	\[
+R_i=\sum_{\substack{k=1\\ k\ne i}}^n |a_{i,k}|.
+	\]
+ Suppose that for every pair of distinct row indices $i,j$ with $1\le i<j\le n$, 
+	\[
+|a_{i,i}a_{j,j}|>R_iR_j.
+	\]
+ Show that $\mathsf A$ is nonsingular.''
+
+% A125
+	\item\label{review:A125}
+Page 224, Problem 8.5. ``For some $k$ and all $i$'' should read ``for some $k$ and all $i\ne k$.''
+
+% E028
+	\item\label{review:E028}
+Page 225, Problem 8.10. The last two sentences should read ``Let $\mathbf v_1,\ldots,\mathbf v_n$ be an eigenbasis, with $\mathbf v_n$ associated with the dominant eigenvalue $\lambda_n$. Suppose $\mathbf x_0=\sum_{j=1}^n\alpha_j\mathbf v_j$ with $\alpha_n\ne0$. Prove that $(|\lambda_n|/\lambda_n)^k\mathbf x_k\to(\alpha_n/|\alpha_n|)\mathbf v_n/\|\mathbf v_n\|_\infty$.''
+
+% A126
+	\item\label{review:A126}
+Pages 225--226, Listing 8.1, lines 19--34. Initialize {\small\ttfamily Q} before the nonsquare-input return. Set {\small\ttfamily x = M(k+1:n,k);} and skip the reflection when $\bfx{}=\mathbf 0$. Otherwise use $\bfv{}=\bfx{}+\eta\|\bfx{}\|_2\mathbf e_1$ before normalization, where $\eta=x_1/|x_1|$ if $x_1\ne0$ and $\eta=1$ if $x_1=0$.
+
+% A127
+	\item\label{review:A127}
+Pages 226--227, Listings 8.2 and 8.3. When the iterates approach triangular form, the accumulated unitary columns approximate Schur vectors. In Listing 8.3 use a QR routine that permits singular shifted matrices, such as Givens QR with zero subdiagonal entries skipped. An exact eigenvalue shift makes $\mathsf U-\mu\mathsf I$ singular. The corrected versions of \texttt{QRIter.m} and \texttt{QRIterShifts.m} both require \texttt{HessenbergQR.m}. All three files are in the \codefolder{Chapter08}{Chapter 8 folder}.
 
 	\end{enumerate}
 
-	
-	\setcounter{chapter}{14}
-	
-	\chapter{Solution of Nonlinear Equations}
-	
+    \chapter{Polynomial Interpolation}
+
 	\begin{enumerate}
-	
+
+% A129
+	\item\label{review:A129}
+Page 240, Theorem 9.17. Assume $n\ge1$ and number the nodes in increasing order in the proof. When $x=\zeta_i$, both sides of (9.12) vanish and any $\xi$ strictly between the extreme nodes will do. The quotient in the proof is used only for $x\ne\zeta_i$ for every $i$.
+
+% A131
+	\item\label{review:A131}
+Page 244, Definition 9.23. The simplicity condition should read $\gamma(t_1)\ne\gamma(t_2)$ for $a\le t_1<t_2\le b$, with the single exception $(t_1,t_2)=(a,b)$ for a closed path.
+
+% A132
+	\item\label{review:A132}
+Pages 244--245, Definitions 9.24--9.26. In the definition of piecewise smoothness require a finite partition on whose closed subintervals $\gamma$ is continuously differentiable, with one-sided derivatives at the endpoints. Apply the orientation test at regular points of the smooth arcs. In Definition 9.26 assume that $g(\gamma(t))\gamma^\prime(t)$ is integrable, as holds for $g$ continuous on $\Gamma$.
+
+% A134
+	\item\label{review:A134}
+Page 245, Definition 9.28. State the Laurent expansion for $0<|z-z_0|<r$, where the disk of radius $r$ centered at $z_0$ lies in $D$. Delete the restriction ``not all of which are zero'' on the $b_j$. They all vanish at a removable singularity.
+
+% A135
+	\item\label{review:A135}
+Page 246, Definition 9.30. The last sentence defining $\operatorname{Res}(g,z_0)=b_1$ applies to every isolated singularity, including the removable and essential singularities allowed in Theorem 9.31.
+
+% A136
+	\item\label{review:A136}
+Page 246, Proposition 9.32. The holomorphy assertion for $f=g/h$ should read ``is holomorphic in a punctured neighborhood of $z_0$.'' The hypotheses allow other zeros of $h$ in $D$.
+
+% A137
+	\item\label{review:A137}
+Page 247, Theorem 9.33. The final sentence should read ``If, in addition, $D$ is bounded and $g$ is continuous on $\overline D$, then $|g|$ attains its maximum on $\partial D$.''
+
+% A139
+	\item\label{review:A139}
+Page 248, Theorem 9.35. The error estimate should read 
+	\[
+|f(x)-p_n(x)|\le\frac{(b-a+\pi r)M}{\pi r}\left(\frac{b-a}{r}\right)^{n+1}.
+	\]
+ To apply (9.19) directly, assume that $f$ is holomorphic on an open neighborhood of $\overline{D_\varepsilon}$. The boundary condition should read $|f(z)|\le M$ for all $z\in C_\varepsilon$.
+
+% A141
+	\item\label{review:A141}
+Pages 260--261, Proposition 9.53. The strict inequalities for $\xi$ apply when at least two of the nodes differ. In that case the simplex average gives positive weight to every open subinterval of the node range, so continuity gives an interior point. If all the nodes coincide, take $\xi$ equal to their common value, including when this value is an endpoint.
+
+% A142
+	\item\label{review:A142}
+Page 261, proof of Proposition 9.56. In both limits use $z_{\ell,i_j}$ and $z_{\ell,j}$, respectively, in place of $z_{i_j,\ell}$ and $z_{j,\ell}$. The sequence index is first in the definition of $z_\ell$.
+
+% A143
+	\item\label{review:A143}
+Page 262, proof of Theorem 9.57. In the simplex integral, the argument of $f^{(n+1)}$ should read $\tau_0 x_0+\cdots+\tau_n x_n+\tau_{n+1}x_n$. The $z_j$ are undefined here.
+
+% A130
+	\item\label{review:A130}
+Page 264, Problem 9.9. Immediately below the first display, the phrase ``where $L_\ell$ is the Lagrange basis polynomial of order $\ell$, defined in (9.3),'' should read ``where $L_\ell$ is the Lagrange basis polynomial of degree $n$ associated with the node $x_\ell$, as defined in (9.3),'' with the following ``and'' retained.
+
+% A144
+	\item\label{review:A144}
+Page 265, Problem 9.20. The second sentence should read ``Show that $f\in\mathcal P_n$ if and only if for every nodal set $X=\{x_j\}_{j=0}^{n+1}\subset[a,b]$ we have 
+	\[
+f[x_0,\ldots,x_{n+1}]=0.\text{”}
+	\]
+
+% A145
+	\item\label{review:A145}
+Page 265, Problem 9.21. The first node in the divided difference of $h$ should be $x_j$ in place of $x_{j+1}$. The displayed equation should read 
+	\[
+f[x_0,\ldots,x_n]=\sum_{j=0}^n g[x_0,\ldots,x_j]h[x_j,\ldots,x_n].
+	\]
+
+	\end{enumerate}
+
+    \chapter{Minimax Polynomial Approximation}
+
+	\begin{enumerate}
+
+% A147
+	\item\label{review:A147}
+Pages 271--272, Definition 10.7. For defective equi-oscillation of degree $k$, the longest sequence of critical points with the stated alternating signs has $k+1$ points, indexed from $0$ to $k$. The restriction concerns alternating sequences and does not bound the total number of points where $|f-q|$ attains its maximum.
+
+% A148
+	\item\label{review:A148}
+Page 272, Remark 10.8. In the sentence about attainment of $\pm R(f,q)$, $f-p$ should read $f-q$.
+
+% A149
+	\item\label{review:A149}
+Pages 275--276, proof of Theorem 10.9. Include $a$ and $b$ in the corresponding outer intervals of $S_-$ and $S_+$. At each omitted separator $\xi_i$, $s(\xi_i)=0$ and the original error is strictly less than the maximum in magnitude.
+
+% A150
+	\item\label{review:A150}
+Page 277, proof of Corollary 10.10, first display. The middle expression should read 
+	\[
+\left|\tfrac12(f(x_i)-p_1(x_i))+\tfrac12(f(x_i)-p_2(x_i))\right|.
+	\]
+
+% A151
+	\item\label{review:A151}
+Page 281, proof of Proposition 10.15. The substitution should read $x=\cos\theta$, or $\theta=\arccos x$.
+
+% A152
+	\item\label{review:A152}
+Page 281, Theorem 10.17, part 5. With $x_k=\cos(k\pi/n)$, the formula should read $T_n(x_k)=(-1)^k$.
+
+% A154
+	\item\label{review:A154}
+Page 283, proof of Theorem 10.21. The affine map used here is invertible because its slope $(b-a)/2$ is nonzero. The assertion of invertibility for every affine map fails for constant maps.
+
+% A156
+	\item\label{review:A156}
+Pages 287 and 298, Example 10.7 and Problem 10.14. For $f(x)=x^2$ on $(0,1)$, the formula $2h-h^2$ holds for $0\le h\le1$. For $h\ge1$ the supremum is 1.
+
+% A157
+	\item\label{review:A157}
+Pages 288 and 298, Example 10.8 and Problem 10.15. Specify $h>0$ for the infinite modulus of $1/x$. At $h=0$ the modulus is zero.
+
+% A158
+	\item\label{review:A158}
+Page 288, proof of Lemma 10.23, part 3. The inequality before (10.15) should read $0<y-(x+h_1)\le h_2$. Equality is allowed when $y-x=h_1+h_2$.
+
+% A161
+	\item\label{review:A161}
+Page 290, proof of Lemma 10.23, part 6. The left limit should read $\omega_f(h-h_n)\uparrow\omega_f(h)$. Replace the subscript $f$ on $h$ by $n$.
+
+% A162
+	\item\label{review:A162}
+Pages 290--295, (10.19)--(10.21), Theorem 10.29, Corollaries 10.30--10.31 and Example 10.10. Require $n\ge1$ wherever the denominator contains $n$ or $\sqrt n$. The basis in (10.17) itself is defined for $n=0$.
+
+% A163
+	\item\label{review:A163}
+Page 291, Proposition 10.28. Restrict the nonprojection assertion to $n\ge2$. For $n=1$, $B_1[f](x)=(1-x)f(0)+xf(1)$ reproduces every affine function. For $n\ge2$, (10.20) gives a counterexample to reproduction with $f(x)=x^2$.
+
+% A164
+	\item\label{review:A164}
+Page 293, proof of Theorem 10.29. In the first display use nonstrict inequalities to cover constant functions. In the next display the transition from the sum over $J_{2,n}$ to the full binomial moment requires $\le$ in place of $=$. The omitted terms are nonnegative.
+
+% A165
+	\item\label{review:A165}
+Page 294, proof of Corollary 10.31. The moduli of the real and imaginary parts should read $\omega_g$ and $\omega_h$, respectively.
+
+% A166
+	\item\label{review:A166}
+Page 295, Example 10.9. The sum over $0\le j\le n/2$ in the symmetry argument must be multiplied by $2$. For even $n$ the full sum equals $\frac12\binom n{n/2}$. Replace the subsequent lower bounds with 
+	\[
+\|f-B_n[f]\|_\infty\ge B_n[f](1/2)-f(1/2)=2^{-n-1}\binom n{n/2}\sim\frac{1}{\sqrt{2\pi n}}.
+	\]
+ This still proves sharpness of the order along the even subsequence.
+
+% A167
+	\item\label{review:A167}
+Pages 296--297, Proposition 10.34. Require $k\ge2$ in parts 3 and 7, since Definition 10.33 starts at order one. In part 4 require $nh\le (b-a)/k$. In part 7 take $f\in C^1([a,b];\Complex)$ so the stated modulus is defined for $f^\prime$.
+
+% A168
+	\item\label{review:A168}
+Page 298, Problem 10.17. Require the log-Lipschitz estimate for $0<h\le1/2$, for example, and specify $0<\alpha<1$ in part (a). Set $f(0)=0$ in the hint. At $h=1$ the printed bound forces $\omega_f(1)=0$, so only constants qualify and part (b) fails.
+
+% A169
+	\item\label{review:A169}
+Pages 298--299, Problem 10.20. In part (c) require $n\ge1$ and set $\beta_{n-1,j}=0$ outside $0\le j\le n-1$. In part (j) require $n\ge2$ for the identity containing $n-1$ in the denominator.
+
+	\end{enumerate}
+
+    \chapter{Polynomial Least Squares Approximation}
+
+	\begin{enumerate}
+
+% A171
+	\item\label{review:A171}
+Pages 306--307, Theorem 11.11. For real data, the conclusion should read ``Let $r$ be any real representative of $f-p$. Outside any given set of weighted measure zero there are points $a<x_0<\cdots<x_{n+1}<b$ with $w(x_j)>0$ such that 
+	\[
+r(x_j)r(x_{j+1})<0,\qquad j=0,\ldots,n.\text{”}
+	\]
+ In the proof, consider the points outside the exceptional set where $rw\ne0$. If there were no such sequence, these points, in increasing order, would split into $k+1$ successive blocks of alternating sign with $k\le n$. Choose one root of $s_k$ between each pair of consecutive blocks, allowing a common endpoint and counting repeated roots with multiplicity. Then $rs_kw$ has one sign almost everywhere and is nonzero on a set of positive measure, contradicting orthogonality.
+
+% A172
+	\item\label{review:A172}
+Page 307, proof of Theorem 11.11. The factor $s_k(s)$ inside the integral should read $s_k(x)$, with $x$ the integration variable.
+
+% A174
+	\item\label{review:A174}
+Page 307, Theorem 11.13. The last limit should be taken as $j\to\infty$ in place of $j\to0$.
+
+% A176
+	\item\label{review:A176}
+Page 317, proof of Corollary 11.21. The equality of coefficients of $f-g$ and $f$ is guaranteed only for $n\ge4$, since $g$ can be cubic. Increase $C_1$ to include $9|c_3|$ to retain the bound at $n=3$. The projection argument for the error works from $n=3$ as written.
+
+% A177
+	\item\label{review:A177}
+Page 318, proof of Theorem 11.22. The second integration by parts should give 
+	\[
+\sqrt{\pi/2}\,c_j=\left[\frac{g'(\theta)\cos(j\theta)}{j^2}\right]_0^\pi-\frac1{j^2}\int_0^\pi g''(\theta)\cos(j\theta)\,d\theta.
+	\]
+ The boundary term vanishes, so the integral has a minus sign.
+
+% A178
+	\item\label{review:A178}
+Page 319, proof of Theorem 11.22. The numerical series $\sum 1/j^2$ starts at $j=1$. Include the constant term $c_0\psi_0$ in the series converging to $g$ so that its partial sums are $p_n$. To pass to the weighted integral, use $\|g-p_n\|_{L^2_w}\le\sqrt{\pi}\|g-p_n\|_\infty$ and uniqueness of the $L^2_w$ limit. The weight is unbounded at the endpoints.
+
+% A179
+	\item\label{review:A179}
+Page 319, Problem 11.6. The moments should read $\int_a^b x^j q(x)\,dx=c_j$, for $j=0,\ldots,n$. The differential is missing.
+
+	\end{enumerate}
+
+    \chapter{Fourier Series}
+
+	\begin{enumerate}
+
+% A180
+	\item\label{review:A180}
+Page 330, Definition 12.19. In the integral for $\widehat v_j$, $f(x)$ should read $v(x)$. The inverse Fourier series is understood as a limit of symmetric partial sums in $L^2$.
+
+% A181
+	\item\label{review:A181}
+Page 330, proof of Proposition 12.20. To prove surjectivity, start with any square-summable sequence. The symmetric partial sums are Cauchy in $L^2$ by orthonormality. By continuity of the inner product, their limit has the prescribed coefficients.
+
+% A182
+	\item\label{review:A182}
+Page 335, proof of Theorem 12.28. Integration by parts gives $\widehat f_j=\widehat {f'}_j/(2\pi i j)$ for $j\ne0$. Delete both minus signs before the fractions. In the sum of absolute values, $1/j$ should read $1/|j|$.
+
+% A183
+	\item\label{review:A183}
+Page 338, proof of Theorem 12.29. Reverse the signs of all three derivative-integral terms. The unshifted one has factor $+1/(2\pi i j)$. The shift by $1/(2j)$ contributes a minus sign. The later absolute-value estimate is unchanged.
+
+% A185
+	\item\label{review:A185}
+Page 343, proof of Theorem 12.34. Corollary 12.24 assumes continuity, which is still to be shown. Apply the Weierstrass M-test to get a continuous uniform limit $g$. By Theorem 12.17, $g=f$ almost everywhere. Choose this continuous representative before making pointwise assertions.
+
+	\end{enumerate}
+
+    \chapter[Trigonometric Interpolation and the FFT]{Trigonometric Interpolation and the Fast Fourier Transform}
+
+	\begin{enumerate}
+
+% A187
+	\item\label{review:A187}
+Page 350, proof of Proposition 13.10, case $k=mn$. The last exponential should read $e^{2\pi i m\ell}=1$. The imaginary unit is missing.
+
+% A190
+	\item\label{review:A190}
+Page 358, proof of Theorem 13.25. The denominators should be $|j+mn|^{2\alpha}$ and $|j/n+m|^{2\alpha}$. The bases can be negative and $2\alpha$ need not be an integer.
+
+% A191
+	\item\label{review:A191}
+Page 359, proof of Theorem 13.25, final estimate. Use $\le C' n^{-\alpha}|f|_{H^\alpha}$ in the last step. For odd $n\ge3$, $K=(n-1)/2\ge n/3$ gives a uniform bound after enlarging the constant.
+
+% A192
+	\item\label{review:A192}
+Page 360, proof of Theorem 13.26. The seminorm following the application of (13.13) should have order $r$. Here $\alpha=r$.
+
+% A193
+	\item\label{review:A193}
+Pages 361--362, proof of Theorem 13.28. Use the series argument for $r\ge2$, with $S_k[g]$ converging uniformly to $g$. For $r=1$, integrate $|g(x)-g(j/n)|\le\|g'\|_\infty(x-j/n)$ over each cell and sum. This bounds the error by $\|g'\|_\infty/(2n)$.
+
+% A194
+	\item\label{review:A194}
+Page 363, proof of Theorem 13.29. Replace $k^{2\alpha}$ by $|k|^{2\alpha}$ in the sum over nonzero integers. Change the last equality to $\le$ because the frequencies $kn$ comprise only a subset of the frequencies in the Sobolev seminorm.
+
+% A195
+	\item\label{review:A195}
+Page 366, addition count. The recursion at half size should read $A_{n/2}=2A_{n/4}+n/2$.
+
+% A196
+	\item\label{review:A196}
+Page 366, (13.20). The total should read $T_n=M_n+A_n=3rn+2n$, as in Table 13.1. The printed $3n+2n$ drops $r=\log_2 n$.
+
+% A197
+	\item\label{review:A197}
+Page 368, Example 13.4. The diagonals in (13.25)--(13.26) should use $\omega^j$ and $\omega^{-j}$ for $j=0,\ldots,n/2-1$. The displayed lists contain one extra entry.
+
+% A198
+	\item\label{review:A198}
+Pages 368--370, Theorem 13.32. In (13.28)--(13.31) minimize over the span of the modes $|j|<M$ and $\cos(2\pi Mx)$. For $M<K$ the last column of the least squares matrix should be the sampled cosine. It has squared norm $n/2$ and is orthogonal to the other columns. Thus its coefficient should read $c_M+c_{-M}$, with the other coefficients unchanged. For $M=K$ its squared norm is $n$ and its coefficient remains $c_K$. Uniqueness holds in the indicated span.
+
+% A200
+	\item\label{review:A200}
+Page 371, Problem 13.10. The coefficient should read $c_k=\sum_{j\in\mathbb Z}\widehat f_{k+j(2n+1)}$ by Lemma 13.24. There is just one residue class, and $j=0$ already supplies $\widehat f_k$. For $f=1$ the printed expression gives $c_0=3$.
+
+	\end{enumerate}
+
+    \chapter{Numerical Quadrature}
+
+	\begin{enumerate}
+
+% A201
+	\item\label{review:A201}
+Page 381, Lemma 14.15, part 2. The bound should read $0\le M_k(x,h)\le1/h$.
+
+% A202
+	\item\label{review:A202}
+Page 381, Proposition 14.16. Require $x\in[a,b]$ and $x+kt\in[a,b]$. The displayed kernel formula applies for $t>0$. For $t<0$ use $\Delta_t^k f(x)=(-1)^k\Delta_{-t}^k f(x+kt)$. For $t=0$ the difference vanishes.
+
+% A203
+	\item\label{review:A203}
+Page 382, Corollary 14.17. In accordance with Definition 10.33, take $0<h\le (b-a)/k$ for the first estimate and $m\ge1$, $0<h\le(b-a)/(k+m)$ for the second.
+
+% A204
+	\item\label{review:A204}
+Pages 384--385, proof of Theorem 14.18. All three inner sums over derivative order must start at $i=0$ as in (14.1), or the entire simple rule vanishes. Replace $\hat\omega$ by the previously defined $\hat w$.
+
+% A205
+	\item\label{review:A205}
+Page 384, Theorem 14.18. For a bound uniform in $h$, assume that the intrinsic weights satisfy 
+	\[
+\sum_{j=0}^n\sum_{i=0}^r|\widehat\beta_{i,j}|\le B
+	\]
+ independently of $h$, as they do for a fixed reference rule. Exactness on constants gives $\int_0^1\widehat w(\zeta)\,d\zeta=\sum_{j=0}^n\widehat\beta_{0,j}\le B$. Subtracting the Taylor polynomial of degree $m$ at $\zeta=0$ in the reference rule gives (14.13) with $C_0=2B$.
+
+% A206
+	\item\label{review:A206}
+Page 386, Table 14.1. The last weight in Boole's rule should read $7/90$ in place of $1/90$. The five weights are $7/90$, $32/90$, $12/90$, $32/90$ and $7/90$.
+
+% A208
+	\item\label{review:A208}
+Page 390, sentence after the proof of Theorem 14.23. For even $n$ the order of consistency is $n+1$ in the sense of Definition 14.2. The derivative in the error formula is of order $n+2$.
+
+% A209
+	\item\label{review:A209}
+Pages 390--391, proof of Theorem 14.24. Treat $n=1$ separately before applying the argument on the shortened interval. In this case $\omega_2(x)=(x-a)(x-b)$ has one sign on $[a,b]$ and the mean value argument applies on the full interval.
+
+% A210
+	\item\label{review:A210}
+Page 393, Theorem 14.25. ``Set $h=[a,b]$'' should read ``Set $h=b-a$.''
+
+% A211
+	\item\label{review:A211}
+Page 394, proof of Theorem 14.25. For $K_3$ as defined in the proof, the error is 
+	\[
+E_{Q_2}[f]=\int_a^b f^{(4)}(y)\frac{K_3(y)}{3!}\,dy.
+	\]
+ The left side of the piecewise formula with denominators $72$ should read $K_3(y)/3!$. In the second piece $3t$ should read $3y$. The last integral should read $\int_a^b K_3(y)/3!\,dy=-h^5/2880$.
+
+% A212
+	\item\label{review:A212}
+Page 396, Definition 14.28. Start the inner sum at $j=0$ in place of $j=1$. Otherwise each panel loses its left endpoint and the case $n=1$ fails even for a constant function.
+
+% A213
+	\item\label{review:A213}
+Page 398, Theorem 14.31. The length should read $L=d-c$ in place of $L=b-c$.
+
+% A214
+	\item\label{review:A214}
+Pages 400--401, Theorems 14.32 and 14.35. In the generating functions use $|z|<2\pi$ and the removable extension $g(0)=1$ for $g(z)=z/(e^z-1)$. The points $2k\pi i$, $k\in\mathbb Z\setminus\{0\}$, are simple poles.
+
+% A215
+	\item\label{review:A215}
+Pages 400--401, (14.21), the expansion of $g(-z)$ and (14.24). Use $n=0$ under the sums whose summands contain $B_n$, $n!$ and $z^n$.
+
+% A216
+	\item\label{review:A216}
+Page 400, Proposition 14.34, (14.22). The recurrence as printed requires $n\ge2$. At $n=1$ it says $B_0+B_1=B_1$. Equivalently write $\sum_{j=0}^{n-1}\binom nj B_j=0$ for $n\ge2$.
+
+% A218
+	\item\label{review:A218}
+Page 402, Proposition 14.37. Write $B_n(t)=B_n+n\int_0^t B_{n-1}(s)\,ds$ and $B_n'(t)=nB_{n-1}(t)$. The derivative is missing its index.
+
+% A219
+	\item\label{review:A219}
+Page 403, proof of Theorem 14.39. In the line replacing $B_3$ by $B'_4/4$, keep the minus sign in front of the integral. The subsequent expansion uses the correct sign.
+
+% A220
+	\item\label{review:A220}
+Pages 405--406, proof of Theorem 14.40. On $[\xi_{i-1},\xi_i]$ set $x=\xi_{i-1}+th$ and $g(t)=f(\xi_{i-1}+th)$. Use $(x-\xi_{i-1})/h$ in both local Bernoulli polynomials. The printed shift maps the unit interval onto the next cell.
+
+% A221
+	\item\label{review:A221}
+Page 406, proof of Lemma 14.41. Set $L=d-c$ and define $f_i=f(\xi_i)$ for $i=0,\ldots,2m$. The mesh width is $L/(2m)$ on the finer grid.
+
+% A222
+	\item\label{review:A222}
+Page 407, Example 14.7, (14.27). The corrected Simpson rule must use $f^{(3)}(d)-f^{(3)}(c)$ in place of $f'(d)-f'(c)$, as in the line above it.
+
+% A224
+	\item\label{review:A224}
+Page 412, proof of Theorem 14.48. After defining $A_\ell$ and $B_\ell$, the range should read $\ell=0,\ldots,n$. The index $j$ is summed out.
+
+% A225
+	\item\label{review:A225}
+Page 414, Problem 14.1. For the simple rule, the identity should read $\sum_{j=0}^n\beta_j=b-a$. For (14.1) use $\beta_{0,j}$, since derivatives of the constant 1 vanish.
+
+% A226
+	\item\label{review:A226}
+Page 415, Problem 14.22. The sequence begins at 1. In the conclusion $q_m\in\mathcal P_m$, change $m\in\mathbb N_0$ to $m\in\mathbb N$.
+
+% A227
+	\item\label{review:A227}
+Page 415, Problem 14.23. Equation (14.30) should read $E=\int_{-1}^1 q_1(x) f'(x)\,dx$.
+
+	\end{enumerate}
+
+    \chapter{Solution of Nonlinear Equations}
+
+	\begin{enumerate}
+
 	\item
 Style consistency warning for the chapter. In some locations $I_\delta$ is an open interval, in others, a closed interval. The reader should be careful. A consistent usage should be established.
 
-	\item
-Page 426, Theorem 15.15. The statement of the theorem should be modified. Assume in the statement that $f'(\xi) =\alpha >0$ from the beginning, for simplicity. Otherwise, one should choose $\lambda<0$. Also, in the proof, it is clear that one can take $h = \delta$.
-	
+% A229
+	\item\label{review:A229}
+Pages 421--422, Theorem 15.4 and the paragraph following its proof. The conclusion should read ``The bisection method either terminates at a root or converges at least linearly to a root $\xi$.'' The error bound is unchanged.
+
+% A230
+	\item\label{review:A230}
+Page 422, Definition 15.5. Add the assumption $f(a)f(b)<0$.
+
+% E029
+	\item\label{review:E029}
+Page 426, Theorem 15.15. For a positive relaxation parameter assume that $f'(\xi)=\alpha>0$. If $f'(\xi)<0$, choose $\lambda<0$. Choose $h$ strictly smaller than the original $\delta$ and small enough for the derivative bounds in the proof to hold on $[\xi-h,\xi+h]$.
+
+% A232
+	\item\label{review:A232}
+Page 427, Theorem 15.17 and Proposition 15.19. In Theorem 15.17 assume also that $x-f(x)(b-a)/(f(b)-f(a))\in[a,b]$ for every $x\in[a,b]$. In both results the convergence should be described as at least linear.
+
+% A233
+	\item\label{review:A233}
+Pages 428--429, Proposition 15.21. Assume that $\xi$ is an interior point of $I$. In the proof choose $\delta>0$ so that $I_\delta\subset I$ and $|g'(x)|<1$ on $I_\delta$. Take $A>0$ such that $\max_{x\in I_\delta}|f''(x)|\le\alpha A$.
+
+% A234
+	\item\label{review:A234}
+Pages 429 and 437, Theorems 15.22 and 15.31. In both conclusions allow the alternative that the iteration reaches $\xi$ in finitely many steps. The assertions of exact quadratic and cubic convergence, respectively, apply when $x_k\ne\xi$ for every $k$.
+
 	\item
 Page 430, proof of Theorem 15.22, top of the page, first estimate. The last equality in the estimate should be an inequality. Specifically
 	\[
@@ -556,20 +1277,37 @@ should be
 \frac{A}{2}\cdot h\cdot |\xi-x_k| \le  \frac{1}{2} |\xi-x_k|,
 	\]
 
+% E030
+	\item\label{review:E030}
+Page 432, Theorem 15.26. Replace the assumption that $m$ is a positive integer by $m\ge2$, $m\in\mathbb N$. Assume that $x_0\in I$ and that $0<|x_0-\xi|$ is sufficiently small.
+
 	\item
 Page 432, proof of Theorem 15.26. There is a format error 2/3 of the way down the page. The multiline equation should begin a new line with the second equals sign, and there is a missing comma. The separate line should read
 	\[
  = f^{(m)}(\zeta_k)\frac{(x_k-\xi)^{m-1}}{(m-1)!},
 	\]
-	
+
+% A235
+	\item\label{review:A235}
+Pages 433--434, Theorem 15.27 and proof. The conclusion should read ``converges at least linearly.'' If $x_k\ne\xi$ for every $k$, the limiting error ratio is $|1-f'(\xi)/f'(x_0)|$, which is positive if and only if $f'(x_0)\ne f'(\xi)$.
+
 	\item
 Page 434, proof of Theorem 4.27. Format error, similar to that above. In the multiline equation 1/2 down the page, the last equals sign should begin a new line. The separate line should read
 	\[
 = \frac{1}{2}|x_k-\xi|.	
 	\]
-	
-	\item
-Page 435, Theorem 15.26. Add to the assumptions of the theorem that $m\ge 2$. Otherwise, the rate of convergence is not exactly linear.
+
+% A236
+	\item\label{review:A236}
+Page 435, Definition 15.28. Stop if $f(x_k)=0$. For each step require $x_k\in I$, $x_k+f(x_k)\in I$ and $f(x_k+f(x_k))\ne f(x_k)$.
+
+% A237
+	\item\label{review:A237}
+Pages 435--436, Theorem 15.29. The conclusion should read ``Steffensen's method either reaches $\xi$ in finitely many steps or converges at least quadratically to $\xi$.'' For exact quadratic convergence in the latter case assume also that $f'(\xi)\ne-1$.
+
+% A238
+	\item\label{review:A238}
+Page 437, Definition 15.30. The conditions for the two-step Newton method to be well defined should read $x_k,y_k\in I$ and $f'(x_k)\ne0$ for all $k\ge0$.
 
 	\item
 Page 439, proof of Theorem 15.33. There is an error in the proof. \textbf{The Following lines} 
@@ -609,20 +1347,44 @@ If $|x_0-\xi| \le \delta$ and $|x_1-\xi| \le \delta$ then, by induction, we see 
 	\]
 
 	\medskip
-	
-	
+
+% A239
+	\item\label{review:A239}
+Page 439, Definition 15.32 and Theorems 15.33--15.34. Specify distinct starting values $x_0,x_1\in I$. Stop when a root is found. For every step performed require $f(x_k)\ne f(x_{k-1})$ and $x_{k+1}\in I$. The stated convergence rates apply when the iteration continues indefinitely.
+
 	\item
 Pages 440 -- 441. All references to the $i^{\rm th}$ component of the vector $\bff$ should be $f_i$, not $\bff_i$. Components of a vector function should be unbolded.
 
-	\item
-Page 443, proof of Theorem 15.37. Format error. In the  multiline equation/inequality 1/3 of the way down the page, the subsequent equals signs and less than equals signs should each begin a new line. 
+% A240
+	\item\label{review:A240}
+Pages 440--441, proof of Theorem 15.36. Let $A>0$ bound the absolute values of the second partial derivatives of all components of $\bff{}$ on $\overline B(\boldsymbol\xi,r)$. The restriction on the initial guess should read $\|\boldsymbol\xi-\mathbf x_0\|_2\le h$, where $h=\min\{r,1/(\beta A d^{3/2})\}$.
 
 	\item
-Page 446, problem 15.21, part (f). The limit is incorrect. It should be
-	\[
-\lim_{k\to\infty} \frac{|x_{k+1}-\xi|}{|x_k-\xi|^q} = \left| \frac{f''(\xi)}{2f'(\xi)} \right|^{1/q}.	
-	\]
-Specifically, the exponent on the right-hand-side should be $\frac{1}{q}$.
+Page 443, proof of Theorem 15.37. Format error. In the  multiline equation/inequality 1/3 of the way down the page, the subsequent equals signs and less than equals signs should each begin a new line.
+
+% A241
+	\item\label{review:A241}
+Page 445, Problem 15.12. The optimal relaxation parameter for the stated derivative bounds should read $\lambda=-2/(m+M)$.
+
+% A242
+	\item\label{review:A242}
+Page 445, Problem 15.14(c). The statement should read ``Assuming that a root $\xi$ exists, prove that Newton's method converges to $\xi$ for every $x_0\in\Real{}$ and that the convergence is quadratic if $x_0\ne\xi$.''
+
+% A244
+	\item\label{review:A244}
+Page 445, Problem 15.17. In part (a), replace $\eta^k$ by $\eta_k$ and assume that $x_k\in I$ and $f'(x_k)\ne0$ at each step. In part (b), take $0<|x_0-\xi|\le\delta$.
+
+% A246
+	\item\label{review:A246}
+Page 447, Problem 15.23. Assume in addition that $f$ is continuously differentiable in a neighborhood of $\xi$.
+
+% A247
+	\item\label{review:A247}
+Page 447, Problem 15.24(a)--(c). Assume that $g$ is twice continuously differentiable near $\xi$ and that $0<|x_0-\xi|$ is sufficiently small. In part (a) the estimate should read $|g(\xi-e_{k-1})-\xi+g'(\xi)e_{k-1}|\le C|e_{k-1}|^2$. In part (b) assume $0<|g'(\xi)|<1$.
+
+% A248
+	\item\label{review:A248}
+Pages 447--448, Problem 15.24(d)--(f). In part (d) replace the nonvanishing assumptions on $a_1,a_2$ by $a_1(x)+a_2(x)f(x)\ne0$. In parts (e) and (f) assume that $f$ is smooth near a simple root $\xi$. With $a_1=-1/f'$, show that $a_2=0$ gives Newton's method and that $a_2=-f''/(2(f')^3)$ gives convergence of at least cubic order for initial guesses sufficiently close to $\xi$. These choices are sufficient and need not be unique.
 
 	\item
 Page 448, problem 15.28. The problem steps are incorrect. They should read as follows:
@@ -647,12 +1409,16 @@ Page 448, problem 15.28. The problem steps are incorrect. They should read as fo
     \item Give sufficient conditions for the convergence of the scheme.
   \end{enumerate}
 
+% A249
+	\item\label{review:A249}
+Pages 449--450, Listing 15.1. On lines 27 and 32 the sign tests should read {\small\ttfamily p <= 0} and {\small\ttfamily q <= 0}, respectively. Require a positive initial guess for the positive root. On line 37 set {\small\ttfamily diff = Inf;}. On line 45 use {\small\ttfamily if \textasciitilde{}isfinite(diff) || diff > tol} so that convergence at the last permitted step is accepted.
 
 	\end{enumerate}
-	
-	\chapter{Convex Optimization}
-	
+
+    \chapter{Convex Optimization}
+
 	\begin{enumerate}
+
 	\item
 Page 452, Example 16.2. The definition of the inner product
 	\[
@@ -664,16 +1430,26 @@ is incorrect. The definition should read
 	\]
 In other words, the lower limit of the integral should be $-1$, not 0.
 
-	\item
- Page 462, proof of Theorem 16.27. About halfway through the proof, the line
- 	\[
- \alpha < y_n < \alpha+\frac{1}{n}	
- 	\]
- should instead read
- 	\[
- \alpha \le  y_n < \alpha+\frac{1}{n}.	
- 	\]
- 	
+% A250
+	\item\label{review:A250}
+Pages 454--455, Definitions 16.6--16.7. For the sequential definition of weak closedness in Definition 16.6, the weak closure of $K$ should be defined as the intersection of all weakly closed sets containing $K$. Taking all weak limits of sequences in $K$ once can fail to give a weakly closed set when $K$ is unbounded.
+
+% A251
+	\item\label{review:A251}
+Page 455, Definition 16.9. In both definitions of sequential compactness, ``every sequence $\{u_n\}_{n=1}^\infty$'' should read ``every sequence $\{u_n\}_{n=1}^\infty\subseteq K$.''
+
+% A252
+	\item\label{review:A252}
+Pages 459--460 and 486, Proposition 16.22 and Section 16.8.1. Assume also that $T$ maps $\mathcal H$ onto $\mathcal H$ in Proposition 16.22 and in the change of coordinates used in (16.35), Lemma 16.85 and Theorem 16.86. The lower bound alone gives a bounded inverse on the range of $T$.
+
+% E034
+	\item\label{review:E034}
+Page 461, Theorem 16.27 and proof. Assume $K\ne\varnothing$. First rule out $\alpha=-\infty$ by observing that a sequence with $E(u_n)\to-\infty$ would have a weakly convergent subsequence with limit in $K$, contradicting weak lower semicontinuity. The estimate for the minimizing sequence should read $\alpha\le y_n<\alpha+1/n$.
+
+% A253
+	\item\label{review:A253}
+Page 461, proof of Theorem 16.29. The sequence in the contradiction argument should satisfy $\{v_n\}_{n=1}^\infty\subset K_0$ in place of $\{v_n\}_{n=1}^\infty\subset K$.
+
  	\item
  Page 467, after the proof of Proposition 16.46. The line
  	
@@ -684,26 +1460,141 @@ In other words, the lower limit of the integral should be $-1$, not 0.
  \hspace{0.25in}``If $E$ is strongly convex and Lipschitz smooth, then ..."
  
  There is a superfluous ``the".
- 
+
+% A254
+	\item\label{review:A254}
+Pages 468 and 498, Lemma 16.50 and Problem 16.15. Assume that $W$ is a closed subspace of $\mathcal H$.
+
+% A255
+	\item\label{review:A255}
+Page 469, Lemma 16.51, part 1. The coercivity constant must satisfy $\mu_1>0$.
+
+% A256
+	\item\label{review:A256}
+Page 471, proof of Theorem 16.57. The sequence $\{d_k\}$ is nonincreasing and decreases strictly while $d_k>0$. For $k\ge K$, the inequality $d_k<d_K$ should read $d_k\le d_K$.
+
+% A257
+	\item\label{review:A257}
+Page 472, immediately before (16.19). ``We define $\alpha_k$'' should read ``We define $\beta_k$.''
+
+% A258
+	\item\label{review:A258}
+Pages 473 and 480, Definitions 16.59 and 16.72. If $r_k=0$, terminate with $u_k$ before computing the step size. The line minimization and the quotient in (16.30) require a nonzero search direction.
+
+% A259
+	\item\label{review:A259}
+Page 480, Theorem 16.74 and Lemma 16.75. In both statements assume that $E$ is $\mu$-strongly convex on $\mathcal H$ and $L$-Lipschitz smooth on $\mathcal E_0$. The constant $L$ in (16.30) must bound the Lipschitz constant of $E'$ on $\mathcal E_0$.
+
+% A261
+	\item\label{review:A261}
+Pages 484--488, Proposition 16.82 and the subsequent assumptions on $E''$. In part 1 require a single constant $\mu>0$ such that $E''[v](w,w)\ge\mu\|w\|_{\mathcal H}^2$ for all $v,w\in\mathcal H$. Part 2 gives boundedness of $E''$ on each bounded convex set $B$. The constant $L_B$ is a bound on the norm of $E''$ on $B$.
+
+% A262
+	\item\label{review:A262}
+Pages 484--485 and 499, (16.33), the following display and Problem 16.27. For each $z\in\mathcal H$ there exists a point $x=x(v,w,z)$ on the segment joining $v$ and $w$ such that $\langle E'[v]-E'[w],z\rangle=E''[x](v-w,z)$. Divide by $\|z\|_{\mathcal H}$ only for $z\ne0$.
+
+% A263
+	\item\label{review:A263}
+Page 486, Lemma 16.85. Assume that $E$ is twice Fréchet differentiable. The coercivity and boundedness estimates for the transformed Hessian apply to $E_T''$.
+
+% A264
+	\item\label{review:A264}
+Page 487, Theorem 16.87. Replace the condition on $r$ and $\lambda$ by $\gamma_r r\le\mu$. The local estimate is $\|u_{k+1}-u\|_{\mathcal H}\le\gamma_r\|u_k-u\|_{\mathcal H}^2/(2\mu)$.
+
+% A265
+	\item\label{review:A265}
+Pages 487--488, Definition 16.88 and Remark 16.89. For the backtracking algorithm in the remark, the description of $\alpha_k$ should read ``Choose $0<\beta<1$ and take $\alpha_k$ to be the largest member of $\{1,\beta,\beta^2,\ldots\}$ satisfying the displayed inequality.'' This can differ from the largest admissible step in $(0,1]$.
+
+% A266
+	\item\label{review:A266}
+Pages 488--489, Theorem 16.90. Allow finite termination at the minimizer. Otherwise the conclusion should state convergence of at least quadratic order.
+
+% A267
+	\item\label{review:A267}
+Page 489, first display. The factor $2\mu^2/L^2$ should read $2\mu^3/L^2$.
+
+% A268
+	\item\label{review:A268}
+Page 490, first display. Corollaries 16.70 and 16.78 give weaker bounds. To obtain the displayed rate without preconditioning, set $s_k=-\mathfrak R E^\prime[u_k]$. For PSD-ALS, (16.29) gives the step $1/L$ when $s_k\ne0$. Exact line search gives at least as much decrease. Thus, by the quadratic upper bound and (16.16), 
+	\[
+E(u_k)-E(u_{k+1})\ge\frac{\|E^\prime[u_k]\|_{\mathcal H^\prime}^2}{2L}\ge\frac{\mu}{L}\big(E(u_k)-E(u)\big).
+	\]
+
+% A269
+	\item\label{review:A269}
+Pages 490--491, Theorem 16.92. For the nontrivial lower bound proved here, take $\mathcal H$ to be the real space $\ell^2$ defined in the proof and require the minimizer $u$ to differ from $u_0$. For arbitrary $u_0$, use $E(v)=E_{\mu,L}(v-u_0)$.
+
+% A270
+	\item\label{review:A270}
+Page 491, coordinate form of the Euler equation, second line. The first $[u]_{i+1}$ should read $[u]_{i-1}$.
+
+% A271
+	\item\label{review:A271}
+Page 493, proof of Lemma 16.95, last display. The first equality should be $\le$. Add $\|w-v\|_{\mathcal H}^2$ to the right-hand side of the last inequality and then cancel this term from both sides.
+
+% A272
+	\item\label{review:A272}
+Pages 494--495, proof of Theorem 16.96. In the last display on page 494 and in (16.42), the last term should read $-\frac{\mu}{2\lambda}(1-\lambda^{-1})\|u_k-u\|_{\mathcal H}^2$. The last term in (16.43) should read 
+	\[
+\frac{\lambda^{-2}-\alpha\mu}{2\alpha\lambda^2}\big((\lambda-1)\|u_k-u\|_{\mathcal H}^2+\|z_k\|_{\mathcal H}^2\big)
+	.
+	\]
+ This term is nonpositive. In (16.44) retain only $\|\widehat z_k\|_{\mathcal H}^2$ among the squared norms on the right-hand side.
+
+% A273
+	\item\label{review:A273}
+Page 495, Remark 16.97. With $\lambda=\sqrt{2L/\mu}$, the geometric factor obtained from Theorem 16.96 should read $1-1/\sqrt{2\widehat\kappa(E)}$.
+
+% A275
+	\item\label{review:A275}
+Pages 496--497 and 502, Figures 16.4 and 16.5 and Listing 16.2. The comparison line uses $(1-1/\sqrt{\widehat\kappa})^{2k}$. The plots therefore do not establish the claimed agreement with the rate in Theorem 16.92. To plot the logarithm of the geometric factor in that theorem, line 90 should read
+\begin{verbatim}
+90    rate = 2.*log10((kappa-1)/(kappa+1)).*its;
+\end{verbatim}
+Here $\mathtt{kappa}=\sqrt{L/\mu}$ as in line 89.
+
+% A274
+	\item\label{review:A274}
+Page 499, Problem 16.30. Assume $0<\lambda\le\Lambda$. The energy is $\lambda$-strongly convex and the condition number satisfies $\kappa_2(A)\le\Lambda/\lambda$.
+
 	\end{enumerate}
-	
-\chapter{Initial Value Problems for Ordinary Differential Equations}
+
+    \chapter[Initial Value Problems for ODEs]{Initial Value Problems for Ordinary Differential Equations}
 
 	\begin{enumerate}
+
 	\item
 Page 510, Definition 17.4. The fragment ``for all $t\in I$ and for all $\bfv_1, \bfv_2\in \Omega$" should be replaced with  ``for all $t\in I$ and for all $\bfv_1, \bfv_2\in \overline{\Omega}.$" In other words, the $\Omega$ should be $\overline{\Omega}$.
 
-	\item
-Page 511, Theorem 17.5. The value of $\delta_1$ is incorrect. It should read
+% E035
+	\item\label{review:E035}
+Page 511, Theorem 17.5. The radius and interval should read 
 	\[
-\delta_1 = \max\left\{\delta_0, \frac{1}{2L} , \frac{\beta}{M} \right\}.
+\delta_1=\min\left\{\delta_0,\frac{1}{2L},\frac{\beta}{M}\right\},\qquad I_1=[t_0-\delta_1,t_0+\delta_1]\cap I.
 	\]
-	
+ In the proof take $J=[t_0-\delta,t_0+\delta]\cap I$, with $\delta=\min\{\delta_0,\beta/M\}$. Use the closed ball $\overline B(\bfu_0,\beta)$ throughout the conclusion and proof, as in the definition of $S_0$.
+
 	\item
 Page 512, proof of Theorem 17.5. The interval $I_1$ is incorrect. It should read
 	\[
 I_1 = \left[t_0 - \frac{1}{2L} , t_0 +\frac{1}{2L} \right]\cap J	.
 	\]
+
+% A278
+	\item\label{review:A278}
+Page 512, first line of the proof of Theorem 17.5. The Lipschitz assumption on $\bff{}$ holds on $S_0$. Replace $S$ by $S_0$.
+
+% A279
+	\item\label{review:A279}
+Page 512, Example 17.1. The interval of existence for the displayed solution should read $[0,1/u_0)$.
+
+% A280
+	\item\label{review:A280}
+Page 513, proof of Theorem 17.6, recurrence following the estimate $Mt$. The range of indices should read $k\ge2$.
+
+% A281
+	\item\label{review:A281}
+Pages 515--516, Lemma 17.7. For $K_1=0$, the estimates should read $\Phi(t)\le K_2t$ and $\Phi'(t)\le K_2$. The formula involving $K_2/K_1$ applies for $K_1>0$.
 
 	\item
 Page 517, Proposition 17.11. Add to the initial hypotheses the following: ``Suppose that $S = [0,T]\times \overline\Omega$, where $\Omega \subseteq\Real^d$ is open and convex."
@@ -712,7 +1603,7 @@ Page 517, Proposition 17.11. Add to the initial hypotheses the following: ``Supp
 Page 517, Proposition 17.11. To the end of the proposition statement add the following: ``Moreover, if $S = [0,T]\times \Real^d$, then $\bff$ is globally $\bfu$-Lipschitz.
 
 	\item
-Page 517, Remark 17.12. The sentence ``The assumption that $\bff\in F^1(S)$ is not often verified in practice." should be replaced by ``The assumption that $\bff\in F^1(S)$, when $S = [0,T] \times \Real^d$, is not often verified in practice. In fact, it often fails to be true. If $\bff\in F^1([0,T]\times \Real^d)$, then $\bff$ would be globally $\bfu$-Lipschitz. In many important, real-world problems the slope function is only locally Lipschitz." 
+Page 517, Remark 17.12. The sentence ``The assumption that $\bff\in F^1(S)$ is not often verified in practice." should be replaced by ``The assumption that $\bff\in F^1(S)$, when $S = [0,T] \times \Real^d$, is not often verified in practice. In fact, it often fails to be true. If $\bff\in F^1([0,T]\times \Real^d)$, then $\bff$ would be globally $\bfu$-Lipschitz. In many important, real-world problems the slope function is only locally Lipschitz."
 
 	\item
 Page 518, Theorem 17.13. The assumptions about the solution must be changed. Replace the sentence 
@@ -733,12 +1624,55 @@ with the following sentences:
 
 In other words, we should assume that $\bfu\in C^1(I,\Omega)$ not $\bfu \in  C^1(I,\Real^d)$ to conform to the general definition of $S$.
 
+% A282
+	\item\label{review:A282}
+Pages 518--519, Definition 17.14 through Theorem 17.16. To define the flow on $I\times\Omega\times I$, assume that for each $(s,\bfv{})\in I\times\Omega$ the solution with $\bfz{}(s)=\bfv{}$ exists and remains in $\Omega$ throughout $I$.
+
+% A283
+	\item\label{review:A283}
+Page 519, Theorem 17.16. The equation defining the flow map should read $\bfz{}'(t)=\bff{}(t,\bfz{}(t))$.
+
+% A284
+	\item\label{review:A284}
+Page 520, Example 17.2. For the Euclidean inner product replace the hypothesis on the eigenvalues of $A$ by the condition that $A+A^*$ is negative semidefinite. For an inner product induced by a Hermitian positive definite matrix $H$, require $HA+A^*H$ to be negative semidefinite.
+
+% A285
+	\item\label{review:A285}
+Page 521, Definition 17.20. The trajectory associated with $\mathbf u_0$ is the function $t\mapsto\bfU{}(0,\mathbf u_0,t)$. Under the hypotheses of Theorem 17.8, the Lipschitz mapping for fixed $t$ is $\mathbf u_0\mapsto\bfU{}(0,\mathbf u_0,t)$.
+
+% A286
+	\item\label{review:A286}
+Page 522, (17.13)--(17.14). Assume that $\bff{}$ is continuously differentiable in its second argument. In the stability test for (17.14) use $\bfv{}(0)=\bfq{}-\mathbf u_0$ and require the same $\delta(\varepsilon)$ to work for all $\bfq{}$ with $\|\bfq{}-\mathbf u_0\|_2<\delta(\varepsilon)$, since $A$ depends on $\bfq{}$.
+
+% A288
+	\item\label{review:A288}
+Page 523, immediately before (17.16). Replace the conclusion about stability by ``We now study the stability of the linear approximation. Stability of the linear approximation alone does not imply stability of the nonlinear system.'' For example, at zero the equation $u'=u^3/(1+u^2)$ has a stable linearization and an unstable equilibrium.
+
+% A289
+	\item\label{review:A289}
+Page 523, proof of Theorem 17.23. ``Let $\bfq{}$ be a corresponding eigenvalue'' should read ``Let $\bfq{}$ be a corresponding eigenvector.'' In the last paragraph suppose $\operatorname{Re}\lambda=0$ and choose $\bfw{},\bfq{}$ with $(A-\lambda I)\bfw{}=\bfq{}$, $(A-\lambda I)\bfq{}=0$ and $\bfq{}\ne0$. Then $e^{tA}\bfw{}=e^{\lambda t}(\bfw{}+t\bfq{})$ is unbounded. For a complex unbounded solution, at least one of its real and imaginary parts gives an unbounded real solution.
+
+% A290
+	\item\label{review:A290}
+Page 524, Problem 17.3. Add the assumption that $\Omega$ is an interval so that the derivative bound holds between the two solution values.
+
+% A291
+	\item\label{review:A291}
+Page 524, Problem 17.5. Specify that the two functions are to solve the IVP on $[2,T]$ for $T>2$. For $u=1-t$, the right-hand side is $|t-2|-t$, which equals $-2$ only for $t\ge2$.
 
 	\end{enumerate}
-	
-\chapter{Single-Step Methods}
+
+    \chapter{Single-Step Methods}
 
 	\begin{enumerate}
+
+	\item
+Page 526, Example 18.1. The function $\bfG_{FE}$ needs no direct dependence on $s$. Replace $\bfG_{FE}(t,s,\bfv_1)$ with $\bfG_{FE}(t,\bfv_1)$.
+
+% A294
+	\item\label{review:A294}
+Page 526, Definition 18.1. In the domain of $\bfG{}$ replace $[0,T]\times[0,T]$ by $\{(t,s):0\le t\le T,\ 0\le s\le T-t\}$ so that the evaluations at $t+s$ in Examples 18.2 and 18.3 lie in the time interval.
+
 	\item
 Page 527, before Definition 18.2, add the following remark:
 
@@ -751,21 +1685,39 @@ We will assume throughout this and the next few chapters that the slope function
 	\]
 which implies that $\bff$ is globally $\bfu$-Lipschitz continuous. This simplification guarantees the existence of a classical solution. More importantly, it allows us to apply the Lipschitz estimate, with a single constant $L$, with either the solution values or with the approximate solution values, without worrying about whether those values are in some bounded open set $\Omega$. This simplifying assumption can often be lifted by proving that the true approximate solutions lie in a certain bounded set.
 	\end{rem}
-	
-	\item
-Page 526, Example 18.1. The function $\bfG_{FE}$ needs no direct dependence on $s$. Replace $\bfG_{FE}(t,s,\bfv_1)$ with $\bfG_{FE}(t,\bfv_1)$.
+
+% A295
+	\item\label{review:A295}
+Pages 529 and 531, Corollary 18.5 and Theorem 18.10. To include the first time step in Definition 18.2, the ranges for $t$ should read $[\tau,T]$ and $[s,T]$, respectively. Both local truncation error estimates hold at the left endpoint.
 
 	\item
 Page 530, Corollary 18.8. The words ``for some $C_{TR}>0$ that is independent of $t$ and $s$." should be replaced by ``for some $C_{TR}>0$ that is independent of $t$ and $\tau$." Specifically, $s$ should be $\tau$.
 
 	\item
-Page 531, proof of Theorem 18.9. After the application of the Gr\"{o}nwall inequality, Lemma 18.3, the estimates should be for $\nrm{\bfe^k}_2$, not $\nrm{\bfe^{k+1}}_2$. Specifically, in the last two error estimates in the proof, $\nrm{\bfe^{k+1}}_2$ should be replaced by $\nrm{\bfe^k}_2$. 
-  
+Page 531, proof of Theorem 18.9. After the application of the Gr\"{o}nwall inequality, Lemma 18.3, the estimates should be for $\nrm{\bfe^k}_2$, not $\nrm{\bfe^{k+1}}_2$. Specifically, in the last two error estimates in the proof, $\nrm{\bfe^{k+1}}_2$ should be replaced by $\nrm{\bfe^k}_2$.
+
+% A296
+	\item\label{review:A296}
+Pages 532 and 535, proof of Theorem 18.11 and Problem 18.9. To obtain the asserted global Lipschitz estimate for $\mathbf G_{\rm TM}$, assume in addition that $\bff{}$ is bounded on $[0,T]\times\Real{}^d$. For example, $f(u)=u+\sin u$ satisfies the stated derivative bounds, but the derivative of $f'f$ is unbounded.
+
+% A297
+	\item\label{review:A297}
+Page 532, Theorem 18.11. The final factor $s^2$ in the global error estimate should read $\tau^2$. The second-derivative multi-indices satisfy $\alpha\in\mathbb N_0^{d+1}$, $|\alpha|=2$. In the proof use $0\le t\le T-s$ for $0<s\le T$.
+
+% A298
+	\item\label{review:A298}
+Pages 533--534, proof of Theorem 18.12. Replace the binomial argument through the end of the proof by the following uniform estimate. For $-1\le x\le0$ and every integer $k\ge1$, 
+	\[
+0\le e^{kx}-(1+x)^k=(e^x-1-x)\sum_{j=0}^{k-1}e^{(k-1-j)x}(1+x)^j\le\frac{kx^2}{2}.
+	\]
+ Choose $\tau$ so that $\tau|\lambda|\le1$ for every $\lambda\in\sigma(\mathsf A)$. For each $(k,\tau)$ for which a negative eigenvalue $\lambda_{\max}$ attains the maximum in the theorem, take $x=\tau\lambda_{\max}$. Since $k\tau\le T$, the bound is at most $T\tau\lambda_{\max}^2/2$, as required.
+
 	\end{enumerate}
-	
-\chapter{Runge-Kutta Methods}
+
+    \chapter{Runge-Kutta Methods}
 
 	\begin{enumerate}
+
 	\item
 Page 536. The first Taylor expansion,
 	\[
@@ -775,37 +1727,91 @@ is incorrect. It should read as follows:
 	\[
 \bfu(t+s) = \bfu(t) + s \bfu'(t) + \frac{s^2}{2} \bfu''(t) + \frac{s^3}6 \bfu'''(t) + \calO(|s|^4)
 	\] 
-In other words, the term $\frac{s^3}6 \bfu''(t)$ should be $\frac{s^3}6 \bfu'''(t)$.	
-	
-	\item
-Page 338, proof of Theorem~19.1. The last estimate on the page,
+In other words, the term $\frac{s^3}6 \bfu''(t)$ should be $\frac{s^3}6 \bfu'''(t)$.
+
+% A299
+	\item\label{review:A299}
+Page 536, paragraph following the formula for $\mathbf G_{\rm TM}$. The approximation is obtained by applying Taylor's theorem to $\bfu{}(t+s)$ and forming the difference quotient $(\bfu{}(t+s)-\bfu{}(t))/s$.
+
+% A300
+	\item\label{review:A300}
+Page 537, proof of Theorem 19.1. In the first line of the local truncation error calculation, the sign preceding $b_2$ inside the square brackets should be a plus sign.
+
+% E039
+	\item\label{review:E039}
+Page 538, proof of Theorem 19.1. To bound the amplification factor in the preceding recurrence, replace the final estimate by $(1+\tau L+\tau^2L^2/2)^m<e^{m\tau L}\le e^{K\tau L}=e^{TL}$ for $m=1,\ldots,K$.
+
+% A301
+	\item\label{review:A301}
+Page 540, Theorem 19.4, part 2. For the $j$th stage the necessary condition should read $(A\mathbf 1)_j=c_j$. For (19.5) require first-order accuracy of all stages.
+
+% E040
+	\item\label{review:E040}
+Page 541, Remark 19.8. The local truncation error should read 
 	\[
-(1+\tau L)^m < e^{m \tau L} \le e^{K\tau L}  = e^{TL},
+\boldsymbol{\mathcal E}[\bfu{}](t,s)=\frac{\bfu{}(t)-\bfu{}(t-s)}{s}-\sum_{i=1}^r b_i\bff{}(t-s+c_i s,\boldsymbol\xi_{e,i})
+	,
 	\]
-is incorrect. It should read as follows:
+ where $\boldsymbol\xi_{e,1}=\bfu{}(t-s)$ and 
 	\[
-\left(1+\tau L +\frac{\tau^2 L^2}{2}\right)^m < e^{m \tau L} \le e^{K\tau L}  = e^{TL} .
+\boldsymbol\xi_{e,i}=\bfu{}(t-s)+s\sum_{j=1}^{i-1}a_{i,j}\bff{}(t-s+c_js,\boldsymbol\xi_{e,j})
 	\]
-	
-	\item
-Page 541, Remark~19.8. The definition of the local truncation error,
-\[
-  \tau \bfcalE[\bfu](t,s) =  \bfu(t) - \bfu(t-s) - s\sum_{i=1}^r b_i \bff(t-\tau+c_i \tau,\bxi_{e,i}) ,
-\]
-is incorrect. It should read as follows:
-	\[
- \bfcalE[\bfu](t,s) =  \frac{\bfu(t) - \bfu(t-s)}{s} - \sum_{i=1}^r b_i \bff(t-s+c_i s,\bxi_{e,i}) .
-	\]
-	
-	\item
-Page 545, proof of Theorem~19.13, second sentence. The statement $\bfrho\in \left[ \polP_r\right]^d$ is incorrect.  It should read $\bfrho\in \left[ \polP_{r-1}\right]^d$. In other words, the $r$ should be $r-1$.
-	
+ for $i=2,\ldots,r$.
+
+% A302
+	\item\label{review:A302}
+Pages 542--543, proof of Theorem 19.9. Interchange the implication arrows. To prove necessity apply the method to $u'=1$, $u'=t$ and $u'=u$ with $u(0)=1$. The resulting conditions are $b_1+b_2=1$, $b_2c_2=1/2$ and $b_2a_{2,1}=1/2$, respectively. Hence $a_{2,1}=c_2$.
+
+% A303
+	\item\label{review:A303}
+Page 543, Theorem 19.10. Add the hypothesis $A\mathbf 1=\bfc{}$, i.e., $a_{2,1}=c_2$ and $a_{3,1}+a_{3,2}=c_3$.
+
+% A304
+	\item\label{review:A304}
+Page 545, Theorem 19.13. To conform to Definition 19.2 assume $0\le b_j\le1$ for each $j$. The conclusion should refer to ``an RK method, in general implicit.'' The single node $c_1=0$ gives the explicit Euler method.
+
+% A305
+	\item\label{review:A305}
+Page 547, proof of Theorem 19.14, display following ``Applying the quadrature rule.'' Insert the factor $\tau$ in front of the sum over $j$ when transforming the quadrature rule to $[t_k,t_{k+1}]$. The sum still vanishes.
+
+% A306
+	\item\label{review:A306}
+Page 548, proof of Corollary 19.16. The list of coefficients should begin with $\beta_{j,0}$, since the sum starts at $m=0$.
+
+% A307
+	\item\label{review:A307}
+Page 553, proof of Theorem 19.20. In the last squared norm of the first display, $w_{j,k}$ should read $q_{j,k}$.
+
+% A308
+	\item\label{review:A308}
+Page 554, Problem 19.8. The problem should read ``Show that no explicit Runge--Kutta method of order at least one is dissipative for every monotone slope function and every positive step size.''
+
 	\end{enumerate}
-	
-\chapter{Linear Multi-step Methods}
+
+    \chapter{Linear Multi-step Methods}
 
 	\begin{enumerate}
-	
+
+% A309
+	\item\label{review:A309}
+Pages 556--558, Definition 20.3 and Theorem 20.4. The order of a method is to be tested over all sufficiently smooth problems. In the proof, necessity follows by using the polynomial solutions $u(t)=t^m$ at $t=q\tau$, for which $\tau\mathcal E=m!C_m\tau^m$. The local truncation error may vanish for a particular solution even when $C_{p+1}\ne0$.
+
+% A310
+	\item\label{review:A310}
+Pages 559--560, Theorem 20.7 and proof. Use the branch of $\ln$ near $1$ with $\ln 1=0$. State the criterion first for $\widetilde\phi(\mu)=\psi(\mu)-\ln(\mu)\chi(\mu)$. The quotient defining $\phi$ has a removable singularity at $1$ only if $\psi(1)=0$. In the proof take $\tau$ sufficiently close to zero when using $\ln(e^\tau)=\tau$.
+
+% A311
+	\item\label{review:A311}
+Page 562, first paragraph of Section 20.2. There are $k+q$ approximations through index $k+q-1$. The endpoint values for the displayed integration interval should read $\bfw{}^{k+q-1}$ and $\bfw{}^{k+q}$. In Adams--Moulton include the slope at the new endpoint $t_{k+q}$.
+
+% A312
+	\item\label{review:A312}
+Page 562, Theorem 20.8. The left-hand side of the estimate should read $\|\boldsymbol{\mathcal E}^{k+4}[\bfu{}]\|_2$.
+
+% A313
+	\item\label{review:A313}
+Page 565, proof of Theorem 20.10. In the interpolation remainder for component $i$, evaluate the fifth derivative at $t=\xi_i$ where $\xi_i=\xi_i(t)$.
+
 	\item
 Page 569, Definition 20.16. The statement 
 
@@ -817,30 +1823,333 @@ is incorrect. It should read
 
 In other words, $\Real$ should be replaced by $\Complex$.
 
-	\item
-Page 570, Example 20.9. The equation   
+% E042
+	\item\label{review:E042}
+Page 570, Example 20.9. The approximation at $T=1$ should read $w^K=\zeta_K=(2^K-1)/K\to\infty$ as $K\to\infty$.
+
+% A314
+	\item\label{review:A314}
+Pages 572--573, proofs of Theorems 20.18 and 20.19. In $B\boldsymbol\alpha=0$, $\boldsymbol\alpha$ is the column vector with entries $\alpha_{j,m}$ in the order $j=1,\ldots,r$ and, for each $j$, $m=0,\ldots,m_j-1$. The list on page 573 should likewise begin with $\alpha_{1,0}$ and end with $\alpha_{r,m_r-1}$.
+
+% A315
+	\item\label{review:A315}
+Page 572, proof of Theorem 20.18, below (20.13). The conditions imply that $\eta$ vanishes to order at least $m_j$ at $\lambda_j$. Since $\lambda_j\ne0$ and $Q^m\eta(t)$ equals $t^m\eta^{(m)}(t)$ plus terms involving lower derivatives, $\prod_{j=1}^r(t-\lambda_j)^{m_j}$ divides $\eta$. Hence $\eta\equiv0$.
+
+% A316
+	\item\label{review:A316}
+Page 573, proof of Theorem 20.19. The converse should read ``Suppose that the root condition is satisfied. For $|\lambda_j|<1$ each sequence $k^m\lambda_j^k$ is bounded. For $|\lambda_j|=1$ the root is simple and only $m=0$ occurs. Thus every solution in (20.11) is bounded.''
+
+% A317
+	\item\label{review:A317}
+Pages 573--575, Theorems 20.19 and 20.20 and Remark 20.22. Both results extend to $a_0=0$, as needed in the proof of Theorem 20.24. Write $\psi(z)=z^\ell\widehat\psi(z)$ with $\widehat\psi(0)\ne0$. The homogeneous sequence starting at index $\ell$ satisfies the reduced recurrence and is identically zero from that index on if $\ell=q$. Removing the zero roots does not affect the root condition. Formula (20.16) follows by substitution also when $a_0=0$.
+
+% A318
+	\item\label{review:A318}
+Page 577, proof of Theorem 20.24. Both occurrences of $m=q,q+2,\ldots,K$ should read $m=q,q+1,\ldots,K$. The first term in the simplified bound should read $2C\tau^p$. Treat $m=q$ directly and apply Lemma 20.23 for $m\ge q+1$.
+
+% A319
+	\item\label{review:A319}
+Page 578, Theorem 20.26. Assume $\max_{0\le j<q}\|\bfw{}^j-\bfu{}(t_j)\|_2=O(\tau^p)$ as in Theorem 20.24. The equivalence of consistency and convergence of order at least $p$ is for the method applied to all sufficiently smooth problems with starting values of this accuracy.
+
+% A320
+	\item\label{review:A320}
+Page 579, Problem 20.14. The statement should read ``Show that a linear multi-step method has order at least $p$ if and only if it reproduces every polynomial solution of degree at most $p$ with exact starting values.'' For exact order $p$ require also that reproduction fails for some polynomial of degree $p+1$.
+
+% A321
+	\item\label{review:A321}
+Page 579, Problem 20.15. For $f\in C^4([a,b])$, the local error estimate for Simpson's rule used to determine the order should read 
 	\[
-w^K = \frac{2^K-1}{K} \to \infty.
+|E[f](a,b)|\le\frac{(b-a)^5}{2880}\max_{x\in[a,b]}|f^{(4)}(x)|.
 	\]
-should be replaced by
-	\[
-\zeta^K = \frac{2^K-1}{K} \to \infty.
-	\]
+
 	\end{enumerate}
-	
-	\chapter{Stiff Systems of Ordinary Differential Equations and Linear Stability}
-	
+
+    \chapter[Stiff Systems and Linear Stability]{Stiff Systems of Ordinary Differential Equations and Linear Stability}
+
 	\begin{enumerate}
+
+% A322
+	\item\label{review:A322}
+Page 581, first paragraph. The sentence about the sufficiency of studying linear equations should read ``We use linear equations as test problems and study the stability of the origin.'' Stability of a linearization alone does not imply stability of a nonlinear equilibrium.
+
+% A325
+	\item\label{review:A325}
+Page 586, Theorem 21.7. To ensure unique solvability of the stage equations, require $\det(\mathsf I-z\mathsf A)\ne0$ for every $z\in\Complex{}^-$ in addition to $|g(z)|<1$. The formula in Theorem 19.6 on page 541 assumes this invertibility at $z=\lambda\tau$. Cancellation of a common factor in $g$ can hide a singular stage matrix.
+
+% A326
+	\item\label{review:A326}
+Page 586, proof of Theorem 21.8. In the sufficiency argument, the bound on the imaginary axis implies that the numerator degree of $g$ is at most its denominator degree and $|g(\infty)|\le1$. Apply the maximum modulus principle on left half-disks of radius $R$. On the semicircular arc, $g$ converges uniformly to $g(\infty)$ as $R\to\infty$. Thus $|g|\le1$ in the open left half-plane, with strict inequality there since $g$ is nonconstant.
+
+% A328
+	\item\label{review:A328}
+Page 588, Theorems 21.12 and 21.14. Assume $\alpha+\beta>0$ in accordance with Definitions 21.9 and 21.11. In Theorem 21.14 the Padé approximation should read $g_{\alpha/\beta}=p_{\alpha/\beta}/q_{\alpha/\beta}$.
+
+% A329
+	\item\label{review:A329}
+Page 588, Remark 21.16. The last sentence should read ``Every consistent dissipative Runge--Kutta method defined throughout the open left half-plane is A-stable.'' Dissipation gives $|g(z)|\le1$ there. Since $g'(0)=1$, the maximum modulus principle gives strict inequality.
+
 	\item 
 Bottom of page 589, proof of Theorem 21.17. The fragment ``for some coefficients $\alpha_{j,i}\in\Complex$, $q$ a number, ..." is incorrect. It should read ``for some coefficients $\alpha_{j,i}\in\Complex$, $q$ in number, ...". In other words, the word ``a" should be replaced by the word ``in".
-	\end{enumerate}
-	
-	\setcounter{chapter}{23}
 
-\chapter{Finite Difference Methods for Elliptic Problems}
+% A330
+	\item\label{review:A330}
+Page 589, proof of Theorem 21.17. If $0$ is a root of multiplicity $\ell$, remove the factor $\mu^\ell$ from $\rho(z,\mu)$ and use the representation by polynomial multiples of powers for the shifted sequence $w^{k+\ell}$. If $\ell=q$, this sequence is identically zero.
+
+% A331
+	\item\label{review:A331}
+Page 590, Theorem 21.20. Assume that the method is consistent and that $\psi$ and $\chi$ have no common root on the unit circle. The range of indices in the boundary test should read $j=1,\ldots,n(it)$.
+
+% A332
+	\item\label{review:A332}
+Page 593, Problem 21.1(c). The last sentence should ask for the correct asymptotic behavior of the dissipative part of the solution, as in part (b).
+
+	\end{enumerate}
+
+    \chapter{Galerkin Methods for Initial Value Problems}
 
 	\begin{enumerate}
-	
+
+% A333
+	\item\label{review:A333}
+Pages 597--598, after (22.2) and in Remark 22.6. Retain existence and uniqueness as a separate assumption. Coercivity alone does not imply uniqueness, even in finite dimensions. In the finite-dimensional coercive case a sufficient additional hypothesis is local Lipschitz continuity of $A$.
+
+% A335
+	\item\label{review:A335}
+Pages 599 and 607, Proposition 22.10 and Problem 22.1. The decomposition in Proposition 22.10 should be the direct product 
+	\[
+S^{p,-1}(\boldsymbol\tau;\mathcal H)\cong\mathcal H\times\prod_{k=1}^K S^{p,\infty}(I_k;\mathcal H)
+	.
+	\]
+ The first factor accounts for the independent value at $t=0$ in (22.6).
+
+% A336
+	\item\label{review:A336}
+Page 602, Remark 22.15. In both displays replace the jump at $t_k$ by the jump at $t_{k-1}$, since $u^{k-1}_+=u^{k-1}+[u^{k-1}]$.
+
+% A337
+	\item\label{review:A337}
+Page 602, Proposition 22.16. Impose nodal interpolation for $k=0,\ldots,K$ and the moment conditions for $k=1,\ldots,K$ and $0\le m<p$. In the error bound set $\tau=\max_{1\le k\le K}(t_k-t_{k-1})$.
+
+% A338
+	\item\label{review:A338}
+Pages 602 and 607, Lemma 22.17 and Problem 22.4. The identity should read $\int_{I_k}(v-\widetilde v_{\boldsymbol\tau},\phi)_{\mathcal H}\,dt=0$ for every $\mathcal H$-valued polynomial $\phi$ of degree at most $p-1$. For $p=0$ take the test space to be $\{0\}$.
+
+% A340
+	\item\label{review:A340}
+Pages 603--604, Theorem 22.18 and its proof. Assume that $A$ is bounded, linear, self-adjoint and coercive. Allow the constant in the estimate to depend also on $A$, $p$ and $T$. In the proof use $0\le(A(\rho+\theta),\rho+\theta)_{\mathcal H}$. The first inequality on page 604 should begin with $-2\int_{I_k}(A\rho,\theta)_{\mathcal H}\,dt$. Sum the final estimate from $k=1$ to $n$ for each $n\le K$, with $\tau\sum_{k=1}^n1=n\tau\le T$.
+
+% A341
+	\item\label{review:A341}
+Page 604, interpolation estimate preceding Theorem 22.19 and statement of the theorem. Take derivatives separately on each $I_k$ and use suprema on the half-open intervals. Define $(\Pi_{\boldsymbol\tau}u)(0)=u(0)$ for the estimate on $[0,T]$.
+
+% A342
+	\item\label{review:A342}
+Page 606, Example 22.3. Assume explicitly that $Av=av$ with $a>0$ and take $E(v)=av^2/2$. To obtain the equation on $I_k$ in (22.12) set $v_\tau=\chi_{I_k}$.
+
+% A343
+	\item\label{review:A343}
+Page 607, continuation of Example 22.3. The midpoint approximation on $I_k$ should use $f(t_k-\tau/2)$.
+
+% A344
+	\item\label{review:A344}
+Page 607, Problem 22.5. For $z=\tau A$ the formula should read $u^k=g_{1/2}(-z)u^{k-1}=\frac{1-z/3}{1+2z/3+z^2/6}\,u^{k-1}$.
+
+	\end{enumerate}
+
+    \chapter[Boundary and Initial Boundary Value Problems]{Boundary and Initial Boundary Value Problems for Partial Differential Equations}
+
+	\begin{enumerate}
+
+% A345
+	\item\label{review:A345}
+Page 616, Dirichlet and Robin boundary conditions. The prescribed functions should read $\beta(x,t)$ and $\gamma(x,t)$, respectively.
+
+% A346
+	\item\label{review:A346}
+Page 618, immediately after (23.5). The formula $\phi(x,t)=q(x-\bfu{} t)$ applies for constant velocity when the backward characteristic reaches the initial plane before the inflow boundary. For a smooth variable velocity field, use $\phi(x,t)=q(X(0))$ under the same boundary restriction, where $X'(s)=\bfu{}(X(s))$ and $X(t)=x$.
+
+% A347
+	\item\label{review:A347}
+Page 618, beginning of Section 23.1.4. To obtain (23.6), assume $f(\cdot,t)\to f_\infty$, $\phi(\cdot,t)\to\phi_\infty$ and $\partial_t\phi(\cdot,t)\to0$, with convergence of the spatial derivatives needed in (23.6). Decay of the time derivatives alone does not ensure convergence to steady profiles.
+
+% A348
+	\item\label{review:A348}
+Page 619, (23.8). In the stationary diffusion term, $\nabla\phi(x,t)$ should read $\nabla\phi(x)$.
+
+% A350
+	\item\label{review:A350}
+Page 623, after (23.13). The wave speed should read $c=\sqrt{\tau_o/\rho_o}$.
+
+% A352
+	\item\label{review:A352}
+Page 626, Example 23.3. For $a\equiv1$ the matrix in (23.17) corresponding to the minus Laplacian should read $A\equiv-I_d$.
+
+% A353
+	\item\label{review:A353}
+Page 626, Example 23.5. Replace $d>3$ by $d>2$. For the wave equation (23.13), the spatial block in the matrix should read $-c^2 I_d$ and the operator should read $v_{tt}-c^2\Delta v$.
+
+% A354
+	\item\label{review:A354}
+Pages 627--629, Section 23.2.1 and proof of Theorem 23.2. A convex function on $[a,b]$ cannot exceed the larger endpoint value in the interior. On page 628 assume $c\equiv0$ before computing $L\phi$. On page 629 the contradiction argument should start by assuming $\max_{\bar\Omega}v>\max_{\partial\Omega}v$ so that the strict inequality persists for sufficiently small $\varepsilon>0$.
+
+% A355
+	\item\label{review:A355}
+Pages 629--630, Corollaries 23.4, 23.5 and 23.7. Assume $c\ge0$ in each corollary. In the proof of Corollary 23.4 the maximum principle gives $\max_{\bar\Omega}\widetilde v_\pm\le\max\{0,\max_{\partial\Omega}\widetilde v_\pm\}$. Use this upper bound also in the first display on page 630.
+
+% A356
+	\item\label{review:A356}
+Page 632, after (23.22). The functions and their first weak derivatives must belong to $L^2(\Omega)$. The approximation by smooth functions should be in the $H^1(\Omega)$ norm, including the first derivatives.
+
+% A357
+	\item\label{review:A357}
+Page 633, proof of Theorem 23.10. The arguments of $\mathcal A_{\rm sk}$ on the left-hand side should read $(v_1,v_2)$.
+
+% A359
+	\item\label{review:A359}
+Pages 635--636, Theorem 23.14. Add the assumption $c\ge0$ to ensure positivity of the Dirichlet eigenvalues. In part 3, since eigenvalues are repeated according to multiplicity, the ordering should read $0<\lambda_1\le\lambda_2\le\cdots$.
+
+% A360
+	\item\label{review:A360}
+Pages 637--638, Definition 23.15 and Theorem 23.17. Require $u\in C(\Real{}^d\times[0,T])$ and $u(x,\cdot)\in C^1((0,T])$ for every $x\in\Real{}^d$. The initial data in Theorem 23.17 need not yield a time derivative at $t=0$. For uniqueness and continuous dependence on pages 639--640 restrict attention to bounded classical solutions.
+
+% A361
+	\item\label{review:A361}
+Page 637, Proposition 23.16, part 4. With the normalization in (23.25), Plancherel's identity should read $\|v\|_{L^2(\Real{}^d)}=(2\pi)^{-d/2}\|\widehat v\|_{L^2(\Real{}^d)}$.
+
+% A362
+	\item\label{review:A362}
+Page 639, Example 23.9. If $u$ is given by (23.28), the solution to the backward diffusion equation is $v(x,t)=u(x,-t)$ for $0\le t<1/2$. As $t\uparrow1/2$, $v(\cdot,t)$ converges in distributions to $\sqrt{2\pi}\,\delta_0$.
+
+% A363
+	\item\label{review:A363}
+Page 641, (23.31) and the following representation formula. Use $0<t\le T$ in (23.31). The integrand of the forcing term should read $\Phi(x-y,t-s)f(y,s)$. In Definition 23.20 the domain and range should read $u:\bar\Omega\times[0,T]\to\Real{}$.
+
+% A364
+	\item\label{review:A364}
+Page 643, proof of (23.35). In the first two sums, over $k,m$ and then over $k$, both upper limits $2$ should read $\infty$.
+
+% A365
+	\item\label{review:A365}
+Page 644, Definition 23.23. The elements of $L^p(0,T;V)$ are equivalence classes, modulo equality almost everywhere, of strongly measurable functions $v:(0,T)\to V$. Require $\int_0^T\|v(t)\|_V^p\,dt<\infty$ for $1\le p<\infty$ and $\operatorname*{ess\,sup}_{0<t<T}\|v(t)\|_V<\infty$ for $p=\infty$.
+
+% A366
+	\item\label{review:A366}
+Page 645, Theorem 23.25. In both estimates ``for all $t>0$'' should read ``for $0<t\le T$.'' For $f\in L^2(0,T;H_0^1(\Omega)^\prime)$, interpret the integral in (23.37) by its eigenfunction expansion. Its $k$th coefficient is 
+	\[
+\int_0^t e^{-\lambda_k(t-s)}\langle f(\cdot,s),\varphi_k\rangle\,ds,
+	\]
+ where the brackets denote the duality pairing with $H_0^1(\Omega)$.
+
+% A367
+	\item\label{review:A367}
+Page 645, proof of Theorem 23.25. The first identity should read 
+	\[
+\frac12\int_0^t\frac{d}{ds}\|u(\cdot,s)\|_{L^2(\Omega)}^2\,ds+\int_0^t\|\nabla u(\cdot,s)\|_{L^2(\Omega;\Real{}^d)}^2\,ds=\int_0^t\langle f(\cdot,s),u(\cdot,s)\rangle\,ds
+	.
+	\]
+ Use $d/ds$ and $u(\cdot,s)$ in the next two displays. Add the limits $0,t$ to the integral of the product of norms.
+
+% A368
+	\item\label{review:A368}
+Page 646, Theorem 23.27. In the conclusion ``Then the function $u$'' should read ``Then the function $v$.''
+
+% A369
+	\item\label{review:A369}
+Page 648, proof of Theorem 23.30. For any classical solution the function $s\mapsto u(x+c(s-t),s)$ is constant, so (23.40) holds and the solution is unique. Translation invariance gives the norm identity for $1\le p\le\infty$. This replaces the argument using pointwise decay at infinity, which need not hold for $C^1\cap L^p$ data.
+
+% A370
+	\item\label{review:A370}
+Page 649, before (23.41). The chain rule along the characteristic should read $\frac{d}{ds}u(X(s),s)=u_t(X(s),s)+cu_x(X(s),s)=f(X(s),s)$.
+
+% A371
+	\item\label{review:A371}
+Pages 649--650, Definition 23.32. Require $u\in L^1_{\rm loc}(\Real{}\times[0,T))$ and take the test functions $\phi\in C_c^\infty(\Real{}\times[0,T))$. The tests must vanish at the final time to eliminate the terminal boundary term.
+
+% A373
+	\item\label{review:A373}
+Pages 651--652, Figure 23.3 and proof of Theorem 23.34. The points of $M_s$ are $(x_0\pm\sqrt a(t_0-s),s)$, with outward unit normals $(n_x,n_t)=(\pm1,\sqrt a)/\sqrt{1+a}$, respectively. Thus $n_t=\sqrt{a/(1+a)}$. Sum the two lateral fluxes using arc length $\sqrt{1+a}\,ds$ on each side. On page 652 the last line of the pointwise inequality should read $\ge -n_t(|u_t|^2+a|u_x|^2)$. The full flux is $n_t(u_t\mp\sqrt a\,u_x)^2\ge0$.
+
+% A374
+	\item\label{review:A374}
+Page 654, (23.45) and Definition 23.38. The boundary condition should specify $(x,t)\in\partial\Omega\times(0,T]$. Both initial limits in Definition 23.38 are taken as $t\downarrow0$.
+
+% A375
+	\item\label{review:A375}
+Page 655, Theorem 23.40. For a constant $C$ depending only on $T$, the first term inside the parentheses on the right should read $a\|\nabla u_0\|_{L^2(\Omega;\Real{}^d)}^2$. In both expansions for $u_0$ and $v_0$ in the proof, $\phi(x)$ should read $\phi_k(x)$.
+
+% A376
+	\item\label{review:A376}
+Page 656, Theorem 23.41. Retain the hypotheses of Theorem 23.40. With the additional regularity required here, the assumptions on the data should read 
+	\[
+u_0\in H^2(\Omega)\cap H_0^1(\Omega),\quad v_0\in H_0^1(\Omega),\quad f\in H^1(0,T;L^2(\Omega)).
+	\]
+
+% A377
+	\item\label{review:A377}
+Page 656, Definition 23.42. For strict hyperbolicity require distinct eigenvalues for every $y\in\Real{}^d\setminus\{0\}$. The eigenvectors in both indexed families should read $\mathbf q_j(y)$, $j=1,\ldots,m$.
+
+% A379
+	\item\label{review:A379}
+Page 659, last two displays before Proposition 23.43. The initial value should read $\widehat{\bfu{}}(\xi,0)=\widehat{\bfu{}}_0(\xi)$. The forcing in the integral should read $\widehat{\bff{}}(\xi,s)$.
+
+% A380
+	\item\label{review:A380}
+Page 660, proof of Proposition 23.43. Since $\Phi$ can be negative, replace the appeal to Lemma 17.7 by ``With $K_1=1$, we have $(e^{-t}\Phi(t))^\prime\le K_2 e^{-t}$. Integration and $\Phi(0)=0$ give $\Phi(t)\le K_2(e^t-1)$.''
+
+% A381
+	\item\label{review:A381}
+Page 660, Problem 23.4(c). The conclusion should read ``Show that at some point of the segment joining $x$ and $y$ the principal matrix is singular.'' For example, $\operatorname{diag}(1,x_1,x_1^2)$ changes from elliptic to hyperbolic through a point where the zero eigenvalue has multiplicity two.
+
+% A382
+	\item\label{review:A382}
+Page 661, Problem 23.8. The spectral bounds on $A(x)$ should be imposed for $x\in\bar\Omega$.
+
+% A383
+	\item\label{review:A383}
+Page 661, Problem 23.9. For the first implication assume also that $u\in H_0^1(\Omega)$ and $f\in L^2(\Omega)$. The stated interior smoothness and continuous zero boundary values alone do not guarantee $u\in H_0^1(\Omega)$.
+
+% A384
+	\item\label{review:A384}
+Page 661, Problem 23.12. The boundary condition should read $u_i=0$ on $\partial\Omega$ for $i=1,2$.
+
+% A385
+	\item\label{review:A385}
+Page 662, Problem 23.19. In both inequalities $\|v\|_{L^2(\Omega)}^2$ should read $\|u_0\|_{L^2(\Omega)}^2$.
+
+	\end{enumerate}
+
+    \chapter{Finite Difference Methods for Elliptic Problems}
+
+	\begin{enumerate}
+
+% A386
+	\item\label{review:A386}
+Page 666, Figure 24.1. The isomorphism in the caption should read $\mathcal V(\Omega_h)\longleftrightarrow\Real{}^{16}$. The numbering is for the 16 interior points.
+
+% A388
+	\item\label{review:A388}
+Page 669, Example 24.8. In the numerator of the discrete mixed derivative, the last term $+v_{i-1,j-1}$ should read $-v_{i-1,j+1}$.
+
+% A389
+	\item\label{review:A389}
+Page 670, Definition 24.10. In the definition of the interior grid points, the condition $x+s\in G_h$ should read $x+hs\in G_h$ for all $s\in S$.
+
+% A390
+	\item\label{review:A390}
+Page 672, Example 24.15. In the estimate for the interior indices, apply Hölder's inequality. The factor $h^{1-p-p/p'}$ should read $h^{1-p+p/p'}=1$.
+
+% A391
+	\item\label{review:A391}
+Page 673, Remark 24.12. In both references to the vector norms on the full grid, $\Real{}^N$ should read $\Real{}^{N+2}$. The grid includes the two endpoints.
+
+% A392
+	\item\label{review:A392}
+Page 674, Proposition 24.14. In the display following (24.1), the two expressions for $(-\Delta_h v_1,v_2)_{L_h^2}$ should read $h\sum_{i=1}^{N+1}(\bar\delta_h v_1)_i(\bar\delta_h v_2)_i$ and $h\sum_{i=0}^{N}(\delta_h v_1)_i(\delta_h v_2)_i$, respectively. Each sum includes all $N+1$ edges.
+
+% A393
+	\item\label{review:A393}
+Page 675, Definition 24.17. The order estimate should read as follows. For each admissible $v$ there is a constant $C=C(v)>0$, independent of $h$, such that $\|E_h[L,v]\|_h\le Ch^p$ for all $0<h\le h_1$.
+
 	\item
 Page 676, Proposition 24.20. The BDF operator notation introduced in
   \[
@@ -851,7 +2160,14 @@ is incorrect and  should be changed to
 (\BDF_2 w )_i = \frac1{2h}\left( 3w_i - 4w_{i-1} + w_{i-2} \right),
   \]
 
-	
+% A396
+	\item\label{review:A396}
+Page 679, Proposition 24.24. In the first sentence, $u\in C^4(\Omega)$ should read $u\in C^4(\bar\Omega)$, as in Theorem 24.28.
+
+% A397
+	\item\label{review:A397}
+Page 681, Remark 24.27. The differential equation should read $-\tilde\varphi_k''(x)=\mu_k\tilde\varphi_k(x)$. In the last two displays $h^{-2}\lambda_k^2$ should read $h^{-2}\lambda_k$. For fixed $k$ the correct formula is $h^{-2}\lambda_k=4(N+1)^2\sin^2(k\pi/(2(N+1)))=\mu_k+O(h^2)$.
+
 	\item
 Page 683, proof of Theorem 24.30, last estimate of the proof. There are two errors. The estimate
 	\[
@@ -874,6 +2190,33 @@ should be replaced by
 	\]
 In other words, ``$\pm \psi$" should be ``$\psi_\pm$".
 
+% A398
+	\item\label{review:A398}
+Pages 686--687, Theorem 24.35. For the assertion of second-order convergence assume, for example, $a\in C^3([0,1])$ and $u\in C^4([0,1])$. The stability estimate holds under the original hypotheses.
+
+% A399
+	\item\label{review:A399}
+Page 686, Equation (24.14). Both occurrences of $c_iw_i$ should read $c_iv_i$.
+
+% A400
+	\item\label{review:A400}
+Page 687, proof of Theorem 24.35. In the Abel transformation the sum should read $h\sum_{i=1}^{N+1}\hat a_i|\bar\delta_h w_i|^2$. In the sentence following the display, $a_i=a(x_i-h/2)$ should read $\hat a_i=a(x_i-h/2)$.
+
+% A401
+	\item\label{review:A401}
+Page 687, first display of Section 24.4.2. The differential operator should read $Lu=-au''+bu'+cu$.
+
+% A402
+	\item\label{review:A402}
+Page 688, following (24.16). The order of consistency should read ``at least one.'' For $b\equiv0$ the operator is second-order accurate on smooth functions.
+
+% A403
+	\item\label{review:A403}
+Pages 689--690, proof of Theorem 24.40. The comparison function should satisfy $\phi\in\mathcal V(\bar\Omega_h)$, since $\phi_0=1$. On page 690, $h^2\Delta\phi_i$ should read $h^2\Delta_h\phi_i$.
+
+% A404
+	\item\label{review:A404}
+Page 690, proof of Theorem 24.41. In the equation for $\mathring w$, $\Delta$ should read $\Delta_h$. The equation for the comparison function should read $L_h\phi_i=c_i\|\mathring w\|_{L_h^\infty}\ge0$.
 
 	\item
 Page 695, proof of Theorem 24.50. The estimate
@@ -886,62 +2229,46 @@ v(k h,\ell h) = \max_{(ih,jh)\in \Omega_h} v(ih,jh) > \max_{(ih,jh)\in \partial\
 	\]
 In other words, ``$v(k j,\ell h)$" should be ``$v(k h,\ell h)$".
 
+% E043
+	\item\label{review:E043}
+Page 695, proof of Theorem 24.50. In the definition of $\tilde\Omega_h$, the last ordered pair $(N,N)$ should read $(Nh,Nh)$.
 
-	\item
-Page 695, proof of Theorem 24.50. In the definition of $\tilde{\Omega}_h$ near the end of the proof, the equation
+% E044
+	\item\label{review:E044}
+Pages 695--696, proof of Theorem 24.51. Set $\phi_{i,j}=\Phi(ih,jh)$, so that $-\Delta_h\phi_{i,j}=-4$. Define $\psi_\pm=\pm w+\|f\|_{L_h^\infty}\phi/4$. The last equation on page 695 should read $-\Delta_h\psi_\pm=\pm f-\|f\|_{L_h^\infty}\le0$. On page 696 the estimate should read 
 	\[
-\tilde{\Omega}_h = \Omega_h\setminus \{(h,h),(h,Nh), (Nh,h), N,N) \}	
+\pm w_{i,j}\le(\psi_\pm)_{i,j}\le\max_{\partial\Omega_h}\psi_\pm\le\max_{\partial\Omega_h}|w|+\|f\|_{L_h^\infty}/8
+	.
 	\]
-should be replaced by 
-	\[
-\tilde{\Omega}_h = \Omega_h\setminus \{(h,h),(h,Nh), (Nh,h), Nh,Nh) \}	.
-	\]
-In other words, ``$(N,N)$" should be ``$(Nh,Nh)$".
-	
-	\item
-	
-	
-Page 695 proof of Theorem 24.51. The statement ``Define the grid function $\phi_{i,j} = \Phi(ih,jh)$" should be ``Define the grid function $\Phi_{i,j} = \Phi(ih,jh)$." In other words, $\phi_{i,j}$ should be $\Phi_{i,j}$.
-	
-	
-	
-	\item
-Pages 695 and 696, proof of Theorem 24.51. Consistency error. Should use lower case $\psi$ as in the 1D proof from section 24.3.
 
-	\item
-Page 695, proof of Theorem 24.51. The last equation on the page 
-	\[
--\Delta_h \Psi = \pm f - \nrm{f}_{L_h^\infty} \le 0	
-	\]
-should read
-	\[
--\Delta_h \Psi_{\pm} = \pm f - \nrm{f}_{L_h^\infty} \le 0.	
-	\]
-In other words, the subscript $\pm$ is missing.
-	
-	\item
-Page 696, proof of Theorem 24.51. The estimate 
-	\[
-\pm w_{i,j} \le \Psi_{i,j} \le \max_{\partial\Omega_h} \Psi \le \max_{\partial\Omega_h} w + \frac{\nrm{f}_{L_h^\infty}}{8}
-	\]
-should read
-	\[
-\pm w_{i,j} \le {\Psi_{\pm}}_{i,j} \le \max_{\partial\Omega_h} \Psi_{\pm} \le \max_{\partial\Omega_h} w + \frac{\nrm{f}_{L_h^\infty}}{8}.
-	\]
-In other words, two $\pm$ subscripts are missing.
- 
+% A405
+	\item\label{review:A405}
+Page 695, proof of Theorem 24.50. Immediately after the inequality at the maximum, $\Delta_hw_{k,\ell}=0$ should read $\Delta_hv_{k,\ell}=0$.
+
+% A406
+	\item\label{review:A406}
+Page 697, Problems 24.12 and 24.13. In both problems use $Lu=-au''+bu'+cu$ with $c\ge0$ as in Section 24.4.2, and write $\Delta_h$ for the second difference. In Problem 24.13 the first derivative is approximated by a centered difference. To satisfy (24.15), the sufficient conditions should read $h\|b\|_\infty/\lambda<1$ and $h\|b\|_\infty/(2\lambda)<1$, respectively.
+
+% A407
+	\item\label{review:A407}
+Page 697, Problem 24.18. Throughout the problem, $\mathcal V_{\bar N}(\mathbb Z_h)$ should read $\mathcal V(\mathbb Z_h)$ as in Definition 24.7. Part (a) should read ``Use Taylor expansions to determine the five coefficients by requiring $\mathcal D_h$ to give the exact second derivative on polynomials of degree at most four.''
+
+% A408
+	\item\label{review:A408}
+Pages 698--699, Problems 24.19(b)(ii) and 24.21. Assume that $u_L=u_R=0$ in (24.4). In Problem 24.21 also assume that $u\in C^4(\bar\Omega)$ as in Theorem 24.28.
+
 	\item
 Page 699, Problem 22. The dimension of space should be 1, in particular, $\Omega = (0,1)$.
 
 	\end{enumerate}
-	
-\chapter{Finite Element Methods for Elliptic Problems}
+
+    \chapter{Finite Element Methods for Elliptic Problems}
 
 	\begin{enumerate}
-	
+
 	\item
 Page 701, just before Equation (25.1). The phase ``$\calA\colon\calH \times \calH \to \Real$ is bounded and of coercive bilinear form" has obvious grammatical errors. It should read ``$\calA\colon\calH \times \calH \to \Real$ is a bounded and coercive bilinear form".
-	
+
 	\item
 Page 702, top of the page. The expression $v_n = \sum_{i=1}^n v_i \phi_i$ may cause some confusion, and it will be corrected in the next edition. In particular, the object $v_n$ on the left is in the Hilbert space $\calH$, whereas the object $v_n$ on the right is a real number, the $n^{\rm th}$ coordinate in the basis expansion.
 
@@ -967,16 +2294,14 @@ It should read
 \]
 In particular, the symbol $u_h$ should be $u_n$.
 
-	\item
-Page 704, proof of Theorem 25.6.  The last equality 
+% E047
+	\item\label{review:E047}
+Page 704, proof of Theorem 25.6. The last estimate should read 
 	\[
-\nrm{u-u_h}_{\calH} = \frac{M}{\alpha}\min_{v\in \calH_n} \nrm{u-v}_{\calH}
+\|u-u_n\|_{\mathcal H}\le\frac{M}{\alpha}\min_{v_n\in\mathcal H_n}\|u-v_n\|_{\mathcal H}
+	.
 	\]
-is incorrect. It should read
-	\[
-\nrm{u-u_h}_{\calH} \le \frac{M}{\alpha}\min_{v\in \calH_n} \nrm{u-v}_{\calH} .
-	\]
-In other words, the equality should be replaced by ``$\le$". Also, the infimum is achieved, but not necessarily at $u_n$.
+ The infimum is attained, but the minimizer may differ from $u_n$.
 
 	\item
 Page 704, Remark 25.7. There is a typo in the statement of the best approximation property
@@ -988,13 +2313,24 @@ It should read
   \nrm{u-u_n}_E = \min_{v\in \calH_n}\nrm{u-v}_E.
 \]
 In particular, $u_h$ should be $u_n$ and $\calH$ should be $\calH_n$.
-	
+
+% A410
+	\item\label{review:A410}
+Page 705, Remark 25.12. The assertion about supports should read ``The intersection of the supports of $\phi_i$ and $\phi_j$ has positive length if and only if $|i-j|\le1$.'' For $|i-j|=2$ the two closed supports have a common endpoint.
+
 	\item
 Page 707, Theorem 25.15. In the second estimate, the norm $\nrm{v'-\Pi_h v'}_{L^2(I_j)}$ should be replaced by $\nrm{\left(v-\Pi_h v \right)'}_{L^2(I_j)}$
-	
+
 	\item
 Page 707, Theorem 25.15. Use the simpler proof from the prelim packet. Students have struggled to understand the logic of the current proof.
-	
+
+% A411
+	\item\label{review:A411}
+Page 708, proof of Theorem 25.15. Replace ``Taking square roots proves the first result'' by ``Combining the estimates on page 707 with the Cauchy--Schwarz inequality gives 
+	\[
+\|v-\Pi_hv\|_{L^2(I)}\le 2h^{1/2}\|v-Q_1v\|_{L^\infty(I)}\le 2h^2\|v^{\prime\prime}\|_{L^2(I)}.\text{”}
+	\]
+
 	\item
 Page 709. Proof of Corollary 25.17. There is a typo in the first estimate of the proof, 
 	\[
@@ -1004,20 +2340,58 @@ It should read
 \[
   \| u - u_h \|_{H^1_0(0,1)} \leq C \inf_{v_h \in \Space^{1,0}_0(\Triang_h)} \| u - v_h \|_{H^1_0(0,1)} \leq C \| u - \Pi_hu \|_{H^1_0(0,1)}.
 \]
-In particular, the symbol $\Space^1_0(\Triang_h)$ should be $\Space^{1,0}_0(\Triang_h)$.	
-	
+In particular, the symbol $\Space^1_0(\Triang_h)$ should be $\Space^{1,0}_0(\Triang_h)$.
+
 	\item
 Page 709. The spacing is inadequate in Equation~(25.5). The line should read
 	\[
 \mathcal{A}(v,z_g) = \int_0^1 g(x) v(x)\, \diff x, \quad \forall \, v\in H_0^1(0,1).
 	\]
+
+% A412
+	\item\label{review:A412}
+Page 710, Remark 25.20. In the last sentence concerning refinement on $I_j$, the polynomial degree $p_j$ should read $p_{j+1}$.
+
+% A414
+	\item\label{review:A414}
+Page 715, Figure 25.6. ``There are exactly 81 nodes in the mesh'' should read ``There are exactly 81 interior nodes in the mesh.''
+
+% A415
+	\item\label{review:A415}
+Pages 716--717, Definition 25.30 and Theorem 25.33. In the last display of Definition 25.30 require $v|_{\partial\Omega}=0$. In Theorem 25.33 the hypothesis on $v$ should read $v\in H^{p+1}(\Omega)\cap H_0^1(\Omega)$.
+
+% A416
+	\item\label{review:A416}
+Page 717, Theorem 25.33. The estimate in the global $H^m(\Omega)$ norm holds for $m=0,1$. For integers $2\le m\le p$ the left-hand side should read $\big(\sum_{K\in\mathcal T_h}\|v-\Pi_hv\|_{H^m(K)}^2\big)^{1/2}$.
+
+% A417
+	\item\label{review:A417}
+Page 718, proof of Theorem 25.35. The choice $v_h=\Pi_hz$ should read $v_h=\Pi_hz_e$.
+
+% A418
+	\item\label{review:A418}
+Page 719, Problem 25.8. The problem should read ``Show that on a uniform mesh of size $h$ the stiffness matrix for the piecewise linear finite element approximation of (25.9), multiplied by $h$, is the finite difference stiffness matrix in (24.7).''
+
 	\end{enumerate}
-	
-\chapter{Spectral and Pseudo-Spectral Methods for Periodic Elliptic Equations}
+
+    \chapter[Spectral and Pseudo-Spectral Methods]{Spectral and Pseudo-Spectral Methods for Periodic Elliptic Equations}
 
 	\begin{enumerate}
+
+% A420
+	\item\label{review:A420}
+Page 723, proof of Proposition 26.9. In the definition of the periodic extension, $i\in\{1,\ldots,N+1\}$ should read $i\in\{1,\ldots,M\}$.
+
+% A421
+	\item\label{review:A421}
+Page 724, Equation (26.4). For all $M\ge1$, the matrix is $\mathsf A=2\mathsf I-\mathsf S-\mathsf S^{-1}$, where $\mathsf S$ is the cyclic shift on $M$ points. For $M=2$ the two neighbors coincide, so both off-diagonal entries are $-2$. For $M=1$ the matrix is zero.
+
 	\item
-Page 726, proof of Corollary 26.13. The phrase ``symmetric positive denite" should be ``symmetric positive definite."  
+Page 726, proof of Corollary 26.13. The phrase ``symmetric positive denite" should be ``symmetric positive definite."
+
+% A422
+	\item\label{review:A422}
+Page 726, Theorem 26.14. For $c=0$, problem (26.2) has a unique mean-zero solution if and only if $f_h$ has mean zero. In the proof, replace the last equivalence in the uniqueness argument by $w_1-w_2\in\ker(A)\iff w_1-w_2\in\operatorname{span}\{\mathbf 1\}$. Subtracting the mean of any solution gives a mean-zero solution. Two mean-zero solutions differ by a constant of mean zero and hence agree.
 
 	\item
 Page 729, Example 26.1. The following line has an error: ``The previous computations show that $\{\lambda_k,\phi_k\}_{k < 0} \cup \{0,\phi_0\} \cup \{\lambda_k,\psi_k\}_{k>0}$ are indeed eigenvalues and eigenfunctions of this operator."
@@ -1025,6 +2399,10 @@ Page 729, Example 26.1. The following line has an error: ``The previous computat
 It should be corrected to read as follows: ``The previous computations show that $\{\lambda_k,\phi_k\}_{k > 0} \cup \{0,\phi_0\} \cup \{\lambda_k,\psi_k\}_{k>0}$ are indeed eigenvalues and eigenfunctions of this operator."
 
 In particular, $\{\lambda_k,\phi_k\}_{k < 0}$ should be $\{\lambda_k,\phi_k\}_{k > 0}$. The direction of the inequality is wrong.
+
+% A423
+	\item\label{review:A423}
+Page 729, proof of Theorem 26.17. The functional in the first display should read $G(v)=-\int_0^1 f(x)\overline{v'(x)}\,dx$. This gives $\mathcal A(u',w)=G(w)$ after integration by parts.
 
 	\item
 Page 732, Theorem 26.21. The estimate
@@ -1036,14 +2414,133 @@ uses constants that are not defined, namely, $\gamma$ and $\alpha$. These can be
   \nrm{u-u_N}_{H^1_{\mathrm{p}}(0,1;\Complex)} \le  \frac{C}{N^r} \left| u \right|_{H^{r+1}_{\mathrm{p}}(0,1;\Complex)}.
 \end{equation*}
 
+% A425
+	\item\label{review:A425}
+Page 732, Definition 26.22. For $M=2K$ the formula for the second derivative should read $D_h^2v_j=-\sum_{k=-K}^{K}\hat v_k\omega_k(2\pi k)^2e^{2\pi i jkh}$.
+
+% A427
+	\item\label{review:A427}
+Page 733, Definition 26.25. The space specified for $f_M$ should read $\mathring{\mathcal V}_{M,p}(\Complex{})$.
+
+% A428
+	\item\label{review:A428}
+Page 734, Example 26.3. The left-hand side of the inverse discrete Fourier transform in the last display should read $w_j$.
+
+% A429
+	\item\label{review:A429}
+Page 735, Example 26.4. The right-hand side of the differential equation should read $f=-u''=q^2\exp(\sin(qx))[\sin(qx)-\cos^2(qx)]$.
+
+% A431
+	\item\label{review:A431}
+Pages 739--740, Listing 26.1. The wave-number array on line 40 requires an even number of grid points. For both even and odd $N$, line 40 should read {\small\ttfamily k = [0:floor(N/2), -ceil(N/2)+1:-1];}.
+
 	\end{enumerate}
-	
-	
-	\setcounter{chapter}{27}
-	
-\chapter{Finite Difference Methods for Parabolic Problems}
-	
+
+    \chapter{Collocation Methods for Elliptic Equations}
+
 	\begin{enumerate}
+
+% A432
+	\item\label{review:A432}
+Page 742, Equation (27.2). The matrix entry should read $[A]_{k,j}=-L_j''(x_k)+c\delta_{j,k}$, where $1\le j,k\le N-1$.
+
+% A433
+	\item\label{review:A433}
+Page 745, proof of Theorem 27.6. In the last display, take absolute values throughout the equalities preceding the first inequality. In particular, the bound needed on page 746 is 
+	\[
+|u(x)|=\left|\int_{-1}^x u^\prime(y)\,dy\right|\le\left(\int_{-1}^1\alpha^{-1}(y)\,dy\right)^{1/2}\left(\int_{-1}^1\alpha(y)|u^\prime(y)|^2\,dy\right)^{1/2}.
+	\]
+
+% A434
+	\item\label{review:A434}
+Pages 748 and 769, Theorem 27.13 and proof of Theorem 27.54. In both estimates, $\gamma C_{\alpha,P}^2$ should read $cC_{\alpha,P}^2$, where $c$ is the coefficient in (27.1).
+
+% A435
+	\item\label{review:A435}
+Page 748, Definition 27.14 and Theorem 27.16. The mapping in the definition should read $u\mapsto P_{\alpha,0}^{N,1}[u]$. In the theorem the space for $u_N$ should be $S_{N,0}(-1,1)$, as in (27.5).
+
+% A436
+	\item\label{review:A436}
+Page 750, Remark 27.19. Both occurrences of $\mathcal P_{\alpha,N}[f]$ should read $\mathcal P_{\alpha,N}[u]$.
+
+% A437
+	\item\label{review:A437}
+Page 750, Theorem 27.20. The estimate should be restricted to $\ell=0$. For $\ell=1$, take $m=2$, $N\ge3$ and a polynomial $u$ with $u''=T_{N-1}$. Then $u-\mathcal P_{\alpha,N}[u]=T_{N+1}/(4N(N+1))$. Its derivative has $L^2_\alpha$-norm $\sqrt{\pi(N+1)}/(4N)$, whereas $|u|_{H^2_\alpha}=\sqrt{\pi/2}$. This contradicts the stated bound for $\ell=1$.
+
+% A438
+	\item\label{review:A438}
+Page 750, first equality in the expansion of $\|f\|_{L^2_\alpha(-1,1;\Complex{})}^2$. The square of the bracketed coefficient should read $\left|\frac{2\beta_k^\star}{\pi}(f,T_k)_{L^2_\alpha(-1,1;\Complex{})}\right|^2$.
+
+% A439
+	\item\label{review:A439}
+Page 751, following Definition 27.22. For the usual $\ell^2$ norm, ``isometric isomorphism'' should read ``bounded isomorphism with bounded inverse.'' The squared sequence norm that gives an isometry is $\pi|c_0|^2+(\pi/2)\sum_{j=1}^\infty|c_j|^2$.
+
+% A440
+	\item\label{review:A440}
+Page 751, Definition 27.23. For the given ordering of the nodes, $T_N(\zeta_{N,k})=(-1)^{N+k}$ should read $T_N(\zeta_{N,k})=(-1)^k$.
+
+% A441
+	\item\label{review:A441}
+Page 752, Proposition 27.26. The Chebyshev nodes in the statement and quadrature rule should be denoted by $z_{N,k}$ and $z_{N,j}$, respectively. These are the zeros of $T_{N+1}$.
+
+% A442
+	\item\label{review:A442}
+Page 753, proof of Theorem 27.27. The inner product $(C_{N+1},T_{N-1})_{L^2_\alpha(-1,1)}$ should read $N\pi/4$ for $N\ge2$ and $\pi/2$ for $N=1$.
+
+% A443
+	\item\label{review:A443}
+Page 754, proof of Proposition 27.29. In the sum over $j$, the argument $-\cos(k\pi/N)$ of $T_N$ should read $\cos(j\pi/N)$.
+
+% A444
+	\item\label{review:A444}
+Page 759, Definitions 27.39 and 27.41. In each definition, the factor multiplying the lumped inner product should read $2\beta^\star_{N,k}/\pi$. The quadrature weights already contain the factor $\pi/N$.
+
+% A445
+	\item\label{review:A445}
+Page 760, first display. Both occurrences of $T_k(k)$ in the integrands should read $T_k(x)$.
+
+% A446
+	\item\label{review:A446}
+Pages 760 and 762, Equations (27.14) and (27.17) and the formula for $c_N$. The index $2\ell N+1$ in (27.14) should read $(2\ell+1)N$. The index $2kN+1$ in both series for the top coefficient should read $(2k+1)N$.
+
+% A447
+	\item\label{review:A447}
+Page 763, Definitions 27.47 and 27.48. The second argument of the inner product defining $a_{\alpha,N}$ should read $\alpha^{-1}(\alpha v_N)'$. At the endpoints use its polynomial extension $v_N'-xr$, where $v_N=(x^2-1)r$. The right-hand side of (27.22) should read $\langle f_N,v_N\rangle_{\alpha,N}$.
+
+% A448
+	\item\label{review:A448}
+Page 764, proof of Theorem 27.50. For $v_N(x)=r(x)(x-1)(x+1)$ the next identity should read $xv_N(x)/(1-x^2)=-xr(x)$.
+
+% A449
+	\item\label{review:A449}
+Pages 765--766, proof of Theorem 27.52. The reaction term in the first continuity estimate should read $c\langle u_N,v_N\rangle_{\alpha,N}$. The functional should read $F_{\alpha,N}(v_N)=\langle f_N,v_N\rangle_{\alpha,N}$. To obtain the asserted dual estimate, use $\|v_N\|_{H^1_{\alpha,0}(-1,1)}$ in the last line of the Poincaré estimate.
+
+% A451
+	\item\label{review:A451}
+Pages 767--769, Theorem 27.54. The condition $N+1>m$ should read $N>m$ for the proof using the projections of degree $N-1$. In the final estimate of the proof, $u-u_N$ should read $u-w_N$.
+
+% A452
+	\item\label{review:A452}
+Page 770, Example 27.1. The Chebyshev collocation calculations in Figures 27.2--27.4 use the nodal values $f(\zeta_{N,k})$ as on page 742. In (27.21) of Definition 27.46, the corresponding values are $f_N(\zeta_{N,k})$, where $f_N=\mathcal P_{\alpha,N}[f]$ is the orthogonal projection.
+
+	\end{enumerate}
+
+    \chapter{Finite Difference Methods for Parabolic Problems}
+
+	\begin{enumerate}
+
+% A453
+	\item\label{review:A453}
+Page 774, Rothe's method. The displayed equation should read $w(x,t_{k+1})-\tau\partial_{xx}w(x,t_{k+1})=w(x,t_k)+\tau f(x,t_{k+1})$.
+
+% A454
+	\item\label{review:A454}
+Pages 776--777, Section 28.2 and Definition 28.7. Assume $f\in C(\bar\Omega\times[0,T])$ and $u_0(0)=u_0(1)=0$. The sampled forcing $f_h$ in Definition 28.7 should be defined on $\Omega_h\times[0,T]_\tau$ so that both $f_h^0$ and $f_h^K$ are available.
+
+% A455
+	\item\label{review:A455}
+Page 776, Definition 28.3. For $1\le q<\infty$ the displayed expression defines a norm on the time slices $k=1,\ldots,K$ and a seminorm on the full time grid, since it omits $v^0$.
+
 	\item
 Page 779, proof of Corollary 28.10. The equation 
 	\[
@@ -1053,17 +2550,22 @@ has a sign error. It should read
 	\[
 (I-\tau\Delta_h) w^{k+1} = \tau f_h^{k+1} + w^k = \tilde{f}_h^{k+1}.
 	\]
-	
-	\item
-Page 779, proof of Corollary 28.10. The estimate
-	\[
-\pm w^{k+1} \le \psi_{\pm}^{k+1} \le \max_{\partial_p \mathcal{C}_h^\tau} \psi \le \nrm{u_{0,h}}_{L_h^\infty} + C\nrm{f}_{L_\tau^\infty(L_h^\infty)}
-	\]	
-is incorrect. It should read 
-	\[
-\pm w \le \psi_{\pm} \le \max_{\partial_p \mathcal{C}_h^\tau} \psi \le \nrm{u_{0,h}}_{L_h^\infty} + C\nrm{f}_{L_\tau^\infty(L_h^\infty)}.
-	\]	
-In other words, the superscripts ${k+1}$ are unnecessary.
+
+% A456
+	\item\label{review:A456}
+Page 779, proof of Theorem 28.9. In the opening sentence, ``is a convex combination'' should read ``is bounded above by a convex combination,'' as in (28.6).
+
+% A457
+	\item\label{review:A457}
+Page 779, proof of Corollary 28.10. The comparison functions should satisfy $\phi\in\mathcal V(\bar\Omega_h)$ and $\psi_\pm\in\mathcal V(\bar{\mathcal C}_h^\tau)$. In fact, $\phi_0=\phi_{N+1}=1/4$.
+
+% A459
+	\item\label{review:A459}
+Pages 781--782, Theorem 28.14, part 1, and its proof. In both matrix equations the forcing term $\tau\bff{}^{k+1}$ should read $\frac{\tau}{2}(\bff{}^{k+1}+\bff{}^k)$, as in (28.5).
+
+% A460
+	\item\label{review:A460}
+Pages 782--783, proof of Theorem 28.14. In the component form of $B_2\bfw{}^{k+1}=\bfz{}^k$, the right neighbor should read $w_{i+1}^{k+1}$. In the first display on page 783 the corresponding term should read $w_{i_0+1}^{k+1}$ in both places. Since $\mu=1$ is allowed, the coefficient bounds should read $\mu/2,1-\mu\in[0,1]$.
 
 	\item
 Page 783, Remark 28.15. The first line of the estimate 
@@ -1076,6 +2578,13 @@ is incorrect. It should read
 	\]
 In other words, the equal sign should be ``$\le$" after application of the triangle inequality.
 
+% A461
+	\item\label{review:A461}
+Page 785, Theorem 28.17, part 1. The forward Euler update should read $\bfw{}^{k+1}=A\bfw{}^k+\tau\bff{}^k$. In the stability estimate the forcing term on the right should read $\sqrt T\big(\tau\sum_{k=0}^{K-1}\|f_h^k\|_{L_h^2}^2\big)^{1/2}$.
+
+% A462
+	\item\label{review:A462}
+Page 786, proof of Theorem 28.18. In the formula for the eigenvectors of $B_2$ and $A_1$, $\sin(k\pi ih)$ should read $\sin(n\pi ih)$.
 
 	\item
 Page 787, proof of Theorem 28.18, bottom third of the page. The estimate beginning with 
@@ -1088,30 +2597,100 @@ is incorrect. It should read
 	\]
 In other words, the superscript $n$ should be changed to $k$.
 
-	\item
-Page 791, proof of Corollary 28.23, first line. The equation
-	\[
-\delta_\tau e^{k+1} + b \mathring\delta_h e^k - \Delta_h e^k = \calE_h^\tau[u]^k, \quad k = 1, \ldots, K,
-	\]
-in incorrect. It should be
-	\[
-\overline{\delta}_\tau e^{k+1} + b \mathring\delta_h e^k - \Delta_h e^k = \calE_h^\tau[u]^k, \quad k = 1, \ldots, K,
-	\]
-In other words, the term $\delta_\tau e^{k+1}$ should be either $\overline\delta_\tau e^{k+1}$ or $\delta_\tau e^k$.
+% A463
+	\item\label{review:A463}
+Pages 788--790, Theorems 28.19 and 28.20. In both stability estimates the initial term on the right should read $2\|w^0\|_{L_h^2}^2$. Sum the one-step inequality up to a time attaining the maximum and separately up to time $K$. Add the bounds for the maximum and the accumulated $H_h^1$ term.
 
-  \item
-Page 794, statement of Theorem 28.29. The first display equation should read
-\[
-  \| \mathcal{Z}[v] \|_{L^2(-\pi,\pi;\Complex)}^2 = 2 \pi h^2 \| v \|_{L^2_h}^2, \quad \forall v \in L^2_h(\polZ_h;\Complex).
-\]
-In other words, the factor $h$ must be squared.
+% A464
+	\item\label{review:A464}
+Pages 789--790, Theorem 28.20 and proof. In both energy estimates $f_h^{k+1}$ should read $f_h^k$. In the theorem use the forcing term $C\tau\sum_{k=0}^{K-1}\|f_h^k\|_{L_h^2}^2$. Sum products of backward differences over $i=1,\ldots,N+1$. Squaring the inequality of Problem 24.23 gives the factor $2C_I^2\tau h^{-2}$ in the last line of page 789. The sufficient stability condition in the theorem and proof should read $\mu\le1/(2C_I^2)$.
+
+% A465
+	\item\label{review:A465}
+Pages 790 and 792, Equations (28.8) and (28.9). In both equations the range of the time index should read $k=0,\ldots,K-1$.
+
+% E050
+	\item\label{review:E050}
+Page 791, proof of Corollary 28.23. The first equation should read 
+	\[
+\bar\delta_\tau e^{k+1}+b\mathring\delta_he^k-\Delta_he^k=\mathcal E_h^\tau[u]^k
+	\]
+ for $k=0,\ldots,K-1$. Equivalently, the time difference is $\delta_\tau e^k$.
+
+% A469
+	\item\label{review:A469}
+Page 793, Section 28.7.1. The expression $\|v\|_{L^\infty_h}=\sup_{j\in\mathbb Z}|v_j|$ defines a norm on the subspace of bounded grid functions. On the full space $\mathcal V(\mathbb Z_h)$ this supremum can be infinite.
+
+% A470
+	\item\label{review:A470}
+Page 794, proof of Theorem 28.29. In the first integral the conjugated sum should read $\overline{\sum_{m\in\mathbb Z}v_m e^{-im\xi}}$. First prove the identity for finitely supported sequences and then pass to the $L^2$ limit.
+
+% A471
+	\item\label{review:A471}
+Pages 796--798, Theorems 28.33 and 28.34. For the necessity of (28.15) require a stability bound uniform over all $k\ge0$ at fixed $h$ and $\tau$. For $k\tau\le T$ alone, the update $w^{k+1}=(1+\tau)w^k$ has amplification factor $1+\tau$ and satisfies $\|w^k\|\le e^T\|w^0\|$.
+
+% A472
+	\item\label{review:A472}
+Page 797, proof of Theorem 28.34. In the first display, the formula for the transform at time level $k$ should read $\widehat w^k(\xi)=(\widetilde E_h^\tau(\xi))^k\widehat u_{0,h}(\xi)$.
+
+% A473
+	\item\label{review:A473}
+Pages 798 and 806, proof of Theorem 28.34 and Problem 28.24. For $k=0$ the grid function in each sine quotient should be defined by the limiting value $\delta/(\pi h)$. In Problem 28.24 assume $0<\delta<\min\{\pi-\xi_0,\xi_0+\pi\}$.
+
+% A474
+	\item\label{review:A474}
+Page 799, sentence following (28.16). The factor relating $\mathcal F[V_h](\xi)$ to $\mathcal Z[v](h\xi)$ depends on $\xi$. It is $2\sin(h\xi/2)/(h\xi)$ for $\xi\ne0$ and $1$ at $\xi=0$.
+
+% A475
+	\item\label{review:A475}
+Pages 800--801, expression for the error after one time step. In the second term, $\mathcal F[u_0-W_h^0](h\xi)$ should read $\mathcal F[u_0-W_h^0](\xi)$ in both occurrences.
+
+% A476
+	\item\label{review:A476}
+Pages 801--802, proof of Theorem 28.37. With the Fourier transform in (23.25), Plancherel's identity reads $\|v\|_{L^2(\Real{})}=(2\pi)^{-1/2}\|\widehat v\|_{L^2(\Real{})}$. Include this factor when passing to Fourier norms and its reciprocal on returning to physical space.
+
+% A477
+	\item\label{review:A477}
+Page 802, proof of Theorem 28.37, following (28.17). In both sums the exponent $n-1-j$ should read $k-1-j$. To extend the estimate to $|\zeta|>C_2$ use the bound $2\le 2C_2^{-(p+2)}k|\zeta|^{p+2}$ for $k\ge1$ on the absolute difference of the two powers.
+
+% A478
+	\item\label{review:A478}
+Page 803, Problem 28.9. In part (a) the range should read $k=0,\ldots,K-1$. In (28.19) the denominator on the left should read $\tau(\sigma T_w^{k+1}+(1-\sigma)T_w^k)$. Use the undivided equations where a denominator vanishes. In parts (c) and (e) assume $1+\sigma\tau\lambda\ne0$ for each eigenvalue used. In both expansions in part (e), $X_w$ should read $X_{w,n}$.
+
+% A479
+	\item\label{review:A479}
+Page 803, Problem 28.9(f). For fixed $N$ the equivalence should read $\max_{1\le n\le N}|q_n|\le1\iff\sigma\ge1/2-1/(\tau\lambda_N)$. The condition $\sigma\ge1/2-h^2/(4\tau)$ is sufficient since $\lambda_N<4/h^2$.
+
+% A480
+	\item\label{review:A480}
+Page 803, Problem 28.10. The second term on the left should read $\frac{\tau}{2}\|w^{k+1}+w^k\|_{H_h^1}^2$ so that all $N+1$ edges are included.
+
+% A481
+	\item\label{review:A481}
+Page 804, Problem 28.14. Add the initial condition $w^0=\pi_hu_0$ to the Crank--Nicolson-like method.
+
+% A482
+	\item\label{review:A482}
+Page 805, Problem 28.16. The compatibility condition on the initial datum should read $u_0(0)=u_0(1)=0$. In (24.14) take $c=0$.
+
+% A483
+	\item\label{review:A483}
+Page 806, Problem 28.27(b). In the skew stencil the factor $1/(w\tau)$ should read $1/(2\tau)$.
+
+% A486
+	\item\label{review:A486}
+Page 807, Problem 28.32. In the definition of $W_h^0$ take $w^0=\pi_hu_0$, where $\pi_h$ is the sampling operator.
+
+% A484
+	\item\label{review:A484}
+Page 808, Listing 28.1. On line 18, $N$ is the number of spatial subintervals. For the supplied tridiagonal solver require $N\ge3$. On line 28 replace {\small\ttfamily N > 0} by {\small\ttfamily N >= 3} and on line 31 require an integer at least 3.
+
 	\end{enumerate}
-	
-	
-	\chapter{Finite difference methods for hyperbolic problems}
-	
+
+    \chapter[Finite Difference Methods for Hyperbolic Problems]{Finite difference methods for hyperbolic problems}
+
 	\begin{enumerate}
-	
+
 	\item
 Page 811, Example 29.1.  The equation
 	\[
@@ -1122,7 +2701,6 @@ is incorrect. It should be
 \overline{\delta}_\tau w^{k+1} + \delta_h w^k = 0.
   \]
 In other words, $\delta_\tau w^{k+1}$ should be $\overline{\delta}_\tau w^{k+1}$.
-
 
 	\item
 Page 812, Definition 29.1. Equation (29.1),
@@ -1139,7 +2717,7 @@ is incorrect. It should read
       w^0 = u_{0,h};
     \end{dcases}
   \end{equation*}
-  
+
   	\item
 Page 812, Definition 29.1. Equation (29.2),
   \begin{equation*}
@@ -1155,7 +2733,11 @@ is incorrect. It should read
       w^0 = u_{0,h};
     \end{dcases}
   \end{equation*}
-  
+
+% A487
+	\item\label{review:A487}
+Page 812, Example 29.1. The symbol should read $\widetilde E_h^\tau(\xi)=(1+\mu)-\mu e^{i\xi}$. The strict inequality for its squared modulus holds for $\xi\notin2\pi\mathbb Z$.
+
 	\item
 Page 813, Definition 29.1. Equation (29.4),
   \begin{equation*}
@@ -1171,23 +2753,18 @@ is incorrect. It should read
       w^0 = u_{0,h};     
     \end{dcases}
   \end{equation*}
-  
-  \item
-Page 813, Definition 29.1. Equation (29.5),
-    \begin{equation*}
-    \begin{dcases}
-      \delta_\tau w^{k+1} + c \BDF_h w^k - \frac{c^2 \tau}2 \Delta_h w^k = 0, & k = 0, \ldots, K-1, \\
-      w^0 = u_{0,h},   
-    \end{dcases}    
-  \end{equation*}
-is incorrect. It should read
-    \begin{equation*}
-    \begin{dcases}
-\overline\delta_\tau w^{k+1} + c \BDF_2 w^k - \frac{c^2 \tau}2 \Delta_h w^k = 0, & k = 0, \ldots, K-1, \\
-      w^0 = u_{0,h}.
-    \end{dcases}    
-  \end{equation*}
-In other words, $\delta_\tau w^{k+1}$ should be $\overline\delta_\tau w^{k+1}$ and $\BDF_h w^k$ should be $\BDF_2 w^k$.
+
+% E052
+	\item\label{review:E052}
+Page 813, Definition 29.1. For $c>0$ the Beam--Warming method (29.5) should read 
+	\[
+\begin{dcases}\overline\delta_\tau w_j^{k+1}+c(\mathrm{BDF}_2 w^k)_j-\frac{c^2\tau}{2}\Delta_h w_{j-1}^k=0, & k=0,\ldots,K-1,\\w^0=u_{0,h}.\end{dcases}
+	\]
+ Here 
+	\[
+(\mathrm{BDF}_2 w^k)_j=\frac{3w_j^k-4w_{j-1}^k+w_{j-2}^k}{2h},\quad \Delta_h w_{j-1}^k=\frac{w_j^k-2w_{j-1}^k+w_{j-2}^k}{h^2}.
+	\]
+ In the sentence following (29.5), $\mathrm{BDF}_h$ should read $\mathrm{BDF}_2$.
 
 	\item
 Page 813, Definition 29.1. Equation (29.6),
@@ -1204,60 +2781,251 @@ is incorrect. It should read
       w^0 = u_{0,h}.      
     \end{dcases}    
   \end{equation*}
-	
-	\item
-Page 815, Remark~29.7. The equation
-\[
-  \delta_\tau w^{k+1} + c \mathring{\delta_h} w^k - \frac{ch}2 \Delta_h w^k  =0.
-\]
-is incorrect. It should read
-\[
-\overline\delta_\tau w^{k+1} + c \mathring{\delta_h} w^k - \frac{ch}2 \Delta_h w^k  =0.
-\]
-In other words, $\delta_\tau w^{k+1}$ should be $\overline\delta_\tau w^{k+1}$.
-	
-	
-	\item
-Page 820, proof of Theorem 29.14, first line. The equation 
-\[
-  \delta_\tau w^{k+1} + c \mathring{\delta_h} w^k - \frac{ch}2 \Delta_h w^k  =0
-\]
-is incorrect. It should read 
-\[
-\overline \delta_\tau w^{k+1} + c \mathring{\delta_h} w^k - \frac{ch}2 \Delta_h w^k  =0.
-\]
-In other words, $\delta_\tau w^{k+1}$ should be $\overline\delta_\tau w^{k+1}$.
-	
+
+% A488
+	\item\label{review:A488}
+Pages 813--816 and 827, Theorems 29.3, 29.5, 29.6 and 29.8 and Proposition 29.19. In the consistency estimates, the index $k$ of the residual for the step from $t_k$ to $t_{k+1}$ should run from $0$ to $K-1$.
+
+% A490
+	\item\label{review:A490}
+Page 814, Theorem 29.4. For $c>0$, the statement should read ``For every fixed $\mu=\tau/h>0$, the centered difference method (29.2) is unstable in the $L^\infty_\tau(L_h^2)$ norm under mesh refinement.'' For a fixed time horizon $T$, the amplification over $K$ steps with $K\tau\le T$ is bounded by $\exp(c^2T\tau/(2h^2))$, which stays bounded if $\tau=O(h^2)$.
+
+% E053
+	\item\label{review:E053}
+Page 815, Remark 29.7. In both difference equations, for the upwind method preceding (29.7) and for the Lax--Friedrichs method preceding (29.8), $\delta_\tau w^{k+1}$ should read $\bar\delta_\tau w^{k+1}$.
+
+% A491
+	\item\label{review:A491}
+Page 815, Remark 29.7. In the mesh Péclet number the numerator $ha$ should read $hc$. The resulting ratio is $hc/(ch/2)=2$.
+
+% A492
+	\item\label{review:A492}
+Page 815, Remark 29.7, following (29.8). The condition $\tau=\alpha h$ with $\alpha>0$ fixed is sufficient for first-order consistency of the Lax--Friedrichs method. In general the consistency error is $O(\tau+h^2/\tau)$, so consistency holds whenever $\tau\to0$ and $h^2/\tau\to0$.
+
+% A494
+	\item\label{review:A494}
+Page 817, proof of Theorem 29.9. The coefficients $1-c\mu$ and $c\mu$ are nonnegative. The first coefficient is zero at $c\mu=1$.
+
+% A495
+	\item\label{review:A495}
+Pages 817--818, Theorem 29.12 and proof. Assume that $\mu=\tau/h>0$ is fixed and the stencil weights are independent of $h$ at fixed $\mu$, with at least two positive weights. For sufficiently small $h$, the estimate should read $|\widetilde E_h^\tau(h)|^2\le1-Ch^2$ for some $C>0$. The absolute one-step defect satisfies $|e^{-ic\mu h}-\widetilde E_h^\tau(h)|\ge C'h^2$. Divide the defect by $\tau$ to obtain the lower bound of order $h$ for the consistency error.
+
+% A496
+	\item\label{review:A496}
+Page 819, proof of Theorem 29.13. In the error equation, $\delta_\tau e^{k+1}$ should read $\bar\delta_\tau e^{k+1}$.
+
+% A497
+	\item\label{review:A497}
+Page 819, proof of Theorem 29.13. The Fourier vectors $\mathbf v_m$ belong to $\Complex{}^{N+1}$.
+
+% E054
+	\item\label{review:E054}
+Page 820, proof of Theorem 29.14. In the first equation and in the final displayed norm on this page, $\delta_\tau w^{k+1}$ should read $\bar\delta_\tau w^{k+1}$.
+
+% A498
+	\item\label{review:A498}
+Page 821, last part of the proof of Theorem 29.14. The CFL condition $\mu\le1$ should read $c\mu\le1$.
+
+% A500
+	\item\label{review:A500}
+Page 822, Section 29.4. For a physical frequency $\xi$ the grid frequency is $h\xi$. The symbol to be compared with $e^{-ic\xi\tau}$ is $\widetilde E_h^\tau(h\xi)$. For $\xi\ne0$ and $\widetilde E_h^\tau(h\xi)\ne0$, fix a branch of the phase and define the phase speed by $\widetilde E_h^\tau(h\xi)=|\widetilde E_h^\tau(h\xi)|e^{-i\omega(\xi)\xi\tau}$. In the comparisons with $\hat u(\xi,t_k)$ use $\widehat w^k(h\xi)$.
+
+% A501
+	\item\label{review:A501}
+Pages 824, 825 and 832, Equations (29.13) and (29.21) and proof of Theorem 29.16. The time indices for both three-level recurrences and the identity $E^{k+1}=E^k$ should read $k=1,\ldots,K-1$.
+
+% A502
+	\item\label{review:A502}
+Pages 825--826, Theorem 29.16 and Corollary 29.17. In all products of spatial backward differences, including squared norms, use the edge sum $h\sum_{i=1}^{N+1}(\bar\delta_h v)_i(\bar\delta_h z)_i$. The last edge is required for summation by parts.
+
+% A503
+	\item\label{review:A503}
+Page 826, Corollary 29.17. The energy estimate should read $\sqrt{E^k}\le\sqrt{E^1}+\tau\sum_{m=1}^{k-1}\|f_h^m\|_{B_h^{-1}}$ for $k=1,\ldots,K$.
+
+% A504
+	\item\label{review:A504}
+Page 826, proof of Corollary 29.17. The inverse inequality gives $(B_hv,v)_{L_h^2}\ge(1-a\tau^2C_I^2/(4h^2))\|v\|_{L_h^2}^2$. In the penultimate line, $\|\bar\delta_\tau w^k\|_{L_h^2}$ should read $\|\bar\delta_\tau w^k\|_{B_h}$.
+
+% A505
+	\item\label{review:A505}
+Page 827, Proposition 29.19. For the estimate $C(\tau+h)$ for the Friedrichs method, assume $\tau=\alpha h$ with $\alpha>0$ fixed. For independent mesh sizes the bound should read $C(\tau+h^2/\tau)$.
+
+% A506
+	\item\label{review:A506}
+Pages 828--830, Definitions 29.20 and 29.21 and Lemma 29.23. The domain and codomain of the difference operator in (29.18) should both be $\mathcal V(\mathbb Z_h;\Real{}^m)$. Use $r$ for the stencil index throughout, with $B_r\in\Real{}^{m\times m}$ and $(B_hv)_j=\sum_{r\in S_B}B_r(h,\tau)v_{j-r}$.
+
+% A507
+	\item\label{review:A507}
+Page 828, Example 29.4. The first sentence should refer to the symbol of the Lax--Wendroff method (29.17).
+
+% A508
+	\item\label{review:A508}
+Pages 828--829, Theorem 29.22 and (29.20). For necessity assume stability uniformly over all $k\ge0$ at fixed $h$ and $\tau$. The spectral inclusion should read $\sigma(\widetilde E_h^\tau(\xi))\subseteq\{z\in\Complex{}:|z|\le1\}$ for all $\xi\in\Real{}$.
+
+% A509
+	\item\label{review:A509}
+Page 831, Problem 29.8(b). In the hint set $\alpha=\|w^k\|_{L_h^\infty}$ and use $0\le w_j^k\le\alpha$ for all $j\in\mathbb Z$. A bounded grid function on the infinite grid need not attain its supremum.
+
+% A510
+	\item\label{review:A510}
+Page 831, Problem 29.8(d). For $u_0(x)=e^{ix}$ on the infinite grid, ask for the error in the $L_h^\infty$ norm. Every nonzero scalar multiple of the sampled wave has infinite $L_h^2$ norm.
+
+% A511
+	\item\label{review:A511}
+Page 831, Problem 29.10. The problem should read ``Show that for $0<c\mu<1$ the Lax--Wendroff method fails to preserve positivity.'' At $c\mu=1$ the method is a one-cell shift.
+
+% A513
+	\item\label{review:A513}
+Page 832, Problem 29.15(b). For a sufficiently smooth solution, a sufficient choice for the stated order of consistency is $\sigma=\sigma_0-h^2/(12a\tau^2)$ with $\sigma_0$ fixed. Keep the displayed formula for $f_h$. This choice makes the coefficient $h^2/12+a\sigma\tau^2$ of the leading mixed derivative term of order $\tau^2$.
+
+% A514
+	\item\label{review:A514}
+Page 832, Problem 29.17. The sufficient condition obtained from the inverse inequality in Problem 24.23 should read $\sigma\ge1/4-h^2/(aC_I^2\tau^2)$. The constant in that inequality must be squared.
+
 	\end{enumerate}
-	
-	\appendix
-	
-\chapter{Linear Algebra Review}
+
+    \appendix
+
+    \chapter{Linear Algebra Review}
 
 	\begin{enumerate}
-	\item
-Page 852, Listing A.1. Lines 16 and 17 are incorrect. The lines should be changed from
-	\begin{verbatim}
-16    m = size(W)(1);
-17    n = size(W)(2);	
-	\end{verbatim}
-to 
-	\begin{verbatim}
-16    m = size(W,1);
-17    n = size(W,2);	
-	\end{verbatim}
-A similar change correction applies to Listing 5.1. The code has been updated in the GitHub repo.
- 
+
+% A518
+	\item\label{review:A518}
+Page 849, Proposition A.34, also Problem A.16 on page 852. Require $\mathbf 0\notin S$. The set $\{\mathbf 0\}$ satisfies Definition A.33 and is linearly dependent.
+
+% A519
+	\item\label{review:A519}
+Page 849, Section A.5, first sentence. For the Gram--Schmidt algorithm of Definition A.37 to run to completion, the starting collection must be linearly independent. For an arbitrary finite collection, first select a basis of its span.
+
+% E055
+	\item\label{review:E055}
+Page 852, Listing A.1. For MATLAB compatibility, lines 16 and 17 should be changed from
+\begin{verbatim}
+16    n = size(W)(1);
+17    k = size(W)(2);
+\end{verbatim}
+to
+\begin{verbatim}
+16    n = size(W,1);
+17    k = size(W,2);
+\end{verbatim}
+A similar change applies to Listing 5.1, with the variable names used there.
+
 	\end{enumerate}
-	
-\chapter{Basic Analysis Review}
+
+    \chapter{Basic Analysis Review}
 
 	\begin{enumerate}
+
+% A521
+	\item\label{review:A521}
+Page 856, Theorems B.8 and B.9. The membership condition should read $\bfx_n\in\Complex^d$ for every $n\in\mathbb N$.
+
 	\item
 Page 858, Definition B.16. $\bfx\in\Complex$ should be  $\bfx\in\Complex^d$. The proper dimension $d$ is missing.
 
+% A523
+	\item\label{review:A523}
+Page 858, Definition B.18, uniform continuity. ``For every $\varepsilon$'' should read ``for every $\varepsilon>0$.'' For $\varepsilon=0$ the strict inequality fails even at $x_1=x_2$.
+
 	\item
-Page 865, Definition B.42. The opening sentence ``Let $[a,b]\subset \Real$ be a compact integral." Should be ``Let $[a,b]\subset \Real$ be a compact interval.". In other words ``integral" should be changed to ``interval." 
+Page 865, Definition B.42. The opening sentence ``Let $[a,b]\subset \Real$ be a compact integral." Should be ``Let $[a,b]\subset \Real$ be a compact interval.". In other words ``integral" should be changed to ``interval."
+
+% A525
+	\item\label{review:A525}
+Page 866, immediately before Theorem B.47. The intermediate value property holds for a continuous real-valued function on a connected set. The theorem imposes convexity, which suffices.
+
+% A526
+	\item\label{review:A526}
+Page 866, Theorem B.47. Require $\Omega$ to be nonempty as well as compact, since the extrema are asserted to occur at points of $\Omega$.
+
+% A527
+	\item\label{review:A527}
+Page 867, Definition B.49. For the definition by ordinary partial derivatives assume that $\Omega$ is open. On an arbitrary subset, even a singleton, the given values need not determine partial derivatives.
+
 	\end{enumerate}
 
-	\end{document}
+    \chapter{Banach Fixed Point Theorem}
+
+	\begin{enumerate}
+
+% A530
+	\item\label{review:A530}
+Page 876, proof of Theorem C.4, derivation of (C.4). The equality should read $\|x_n-\bar x\|_X=\|T(x_{n-1})-T(\bar x)\|_X$ by the iteration (C.1).
+
+% A532
+	\item\label{review:A532}
+Page 877, Example C.3, also Problem C.5 on page 879. The intrinsic distance on the unit circle should read 
+	\[
+d_S(z_1,z_2)=\min\{|\theta_1-\theta_2|,2\pi-|\theta_1-\theta_2|\}.
+	\]
+
+% A533
+	\item\label{review:A533}
+Page 878, Theorem C.11. Assume that $X$ is nonempty. The empty space satisfies the conditions of Definition C.5 and is complete, but its unique self-map has no fixed point.
+
+	\end{enumerate}
+
+    \chapter{A (Petting) Zoo of Function Spaces}
+
+	\begin{enumerate}
+
+% A536
+	\item\label{review:A536}
+Page 880, Definition D.2. Require Hölder continuity of the derivatives of order $k$ only for $0<\alpha\le1$. For $\alpha=0$ require only continuity of these derivatives, so that $C^{k,0}=C^k$.
+
+% A538
+	\item\label{review:A538}
+Page 882, Definition D.7. Allow a weight to be defined on $(a,b)$ with a finite improper integral at the endpoints. This includes the unbounded Chebyshev weight $w(x)=(1-x^2)^{-1/2}$ on $(-1,1)$.
+
+% A539
+	\item\label{review:A539}
+Page 882, Definition D.8, definition of the weighted inner product. The domain should be $C([a,b];\Complex{})\times C([a,b];\Complex{})$, with $(f,g)\mapsto\int_a^b w(x)f(x)\overline{g(x)}\,dx$.
+
+% A540
+	\item\label{review:A540}
+Page 884, Definition D.11. Insert $f$ in ``for all $f\in C^{k,\alpha}(\overline\Omega;\Complex{})$.''
+
+% A541
+	\item\label{review:A541}
+Page 884, Definition D.11, norm for $\alpha=0$. Omit the second maximum at $\alpha=0$ to obtain the equality stated below the display. With $k=0$ and $f(x)=2x-1$ on $[0,1]$, the supremum norm is 1 and the printed oscillation term is 2.
+
+% A542
+	\item\label{review:A542}
+Page 884, final paragraph. Start with $f\in C([0,1];\Complex{})$ and extend its restriction to $[0,1)$ periodically. Continuity at the joins requires $f(0)=f(1)$. Endpoint values were undefined on the printed open interval.
+
+% A543
+	\item\label{review:A543}
+Pages 887--888, Definition D.22. For $H_0^1(\Omega)$ require that for every $k$ there exists a compact $K_k\subset\Omega$ with $\operatorname{supp}\phi_k\subset K_k$. The compact set may depend on $k$. A common compact set would exclude $v(x)=x(1-x)$ on $(0,1)$.
+
+% A544
+	\item\label{review:A544}
+Page 888, paragraph after Definition D.22. Theorem 16.10 provides a weakly convergent subsequence of the partial derivatives in $L^2(\Omega)$. The subsequent limit is understood in this weak sense.
+
+% A545
+	\item\label{review:A545}
+Page 888, Example D.2. The squared error and its limit should read 
+	\[
+\|v-\phi_k\|_{L^2(-1,1)}^2=\int_{-1/k}^{1/k}\left(|x|-\frac{k}{2}x^2-\frac{1}{2k}\right)^2\,dx=\frac{1}{10k^3}\longrightarrow0.
+	\]
+
+% A546
+	\item\label{review:A546}
+Page 890, Definition D.28. Write $\phi\in C_0^\infty(\Omega)$ in place of $\phi\in C_0^\infty(a,b)$. Require $\phi$ to be smooth with compact support in $\Omega$.
+
+% A547
+	\item\label{review:A547}
+Page 891, Example D.4. The function $f(x)=|x|$ fails to be differentiable at the origin. Its weak derivative is $\operatorname{sgn}(x)$, which equals $-1$ for $x<0$ and $1$ for $x>0$.
+
+% A548
+	\item\label{review:A548}
+Page 894, Theorem D.36, text after (D.4). ``Sobolev seminorm of $f$ or order $m$'' should read ``square of the Sobolev seminorm of $f$ of order $m$.'' The left side is $|f|_{H^m}^2$.
+
+% A549
+	\item\label{review:A549}
+Page 895, Problem D.5. Replace $(0,1)$ by $(-1,1)$ in $H^1_0$. The function $1-|x|$ has trace 1 at zero on the printed interval. It vanishes at both endpoints of $(-1,1)$.
+
+	\end{enumerate}
+
+    \end{document}

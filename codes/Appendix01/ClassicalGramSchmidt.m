@@ -8,7 +8,7 @@ function [Q, err] = ClassicalGramSchmidt( W )
 % Output
 %   Q(1:n,1:k) : a collection of k orthonormal vectors of 
 %                dimension n
-%   err : = 0, if the columns of W are linearly independent
+%   err : = 0, if the columns of W are numerically independent
 %         = 1, if an error has occurred
 %
 % WARNING: DO NOT USE THIS CODE!!
@@ -21,24 +21,17 @@ function [Q, err] = ClassicalGramSchmidt( W )
     err = 1;
     return;
   end
-  norm_q = norm( W(:,1) );
-  if norm_q > eps( norm_q )
-    Q(:,1) = W(:,1)/norm_q;
-  else
-    err = 1;
-    return;
-  end
-  for m=2:k
+  for m=1:k
     r = W(:,m);
     for j = 1:m-1
-      r = r - (W(:,m)'*Q(:,j)).*Q(:,j);
+      r = r - (Q(:,j)'*W(:,m))*Q(:,j);
     end
-    norm_q = norm( r );
-    if norm_q > eps( norm_q )
-       Q(:,m) = r/norm_q;
-    else
-       err = 1;
-       return;
+    norm_q = norm(r);
+    % Test dependence relative to the original column, not its residual.
+    if norm_q <= n*eps(norm(W(:,m)))
+      err = 1;
+      return;
     end
+    Q(:,m) = r/norm_q;
   end
 end

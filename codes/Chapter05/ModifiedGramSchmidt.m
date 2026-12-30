@@ -6,11 +6,11 @@ function [Q, R, err] = ModifiedGramSchmidt( A )
 %                vectors of dimension m
 %
 % Output
-%   Q(1:m,1:n) : a collection of k orthonormal vectors of 
-%                dimension n
+%   Q(1:m,1:n) : a collection of n orthonormal vectors of
+%                dimension m
 %   R(1:n,1:n) : an upper triangular square matrix such that 
 %                A = QR
-%   err : = 0, if the columns of A are linearly independent
+%   err : = 0, if the columns of A are numerically independent
 %         = 1, if an error has occurred
   m = size(A,1);
   n = size(A,2);
@@ -24,14 +24,14 @@ function [Q, R, err] = ModifiedGramSchmidt( A )
   V = A;
   for i=1:n
     R(i,i) = norm( V(:,i) );
-    if R(i,i) > eps( R(i,i) );
-      Q(:,i) = (1./R(i,i)) * V(:,i);
-    else 
+    % Test dependence relative to the original column.
+    if R(i,i) <= m*eps(norm(A(:,i)))
       err = 1;
       return;
     end
+    Q(:,i) = V(:,i)/R(i,i);
     for j = i+1:n
-      R(i,j) = V(:,j)'*Q(:,i);
+      R(i,j) = Q(:,i)'*V(:,j);
       V(:,j) = V(:,j) - R(i,j)*Q(:,i);
     end
   end

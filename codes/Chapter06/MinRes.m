@@ -10,27 +10,30 @@ function [x, its, err] = MinRes( A, x0, f, maxit, tol )
 %   x0(1:n) : the initial guess 
 %   f(1:n) : the right hand side vector
 %   maxit : the maximal number of iterations
-%   tol : the tolerance
+%   tol : absolute tolerance on norm(A*r), where r = f - A*x
 %
 % Output
 %   x(1:n) : the approximate solution to the linear system of 
 %            equations
-%   its : the number of iterations
-%   err : = 0, if the tolerance is reached in less than maxit 
-%         iterations
-%         = 1, if the tolerance is not reached
-  err = 0;
+%   its : the number of completed updates
+%   err : = 0, if the tolerance is reached within maxit updates
+%         = 1, otherwise
+  err = 1;
   x = x0;
- 
-  for its=1:maxit
-     r = f-A*x;
+
+  % Test the initial guess and every iterate, including the last.
+  for its=0:maxit
+     r = f - A*x;
      p = A*r;
      p_norm = norm( p );
-     if p_norm < tol 
+     if p_norm < tol || p_norm == 0
+       err = 0;
        return;
      end
-     alpha = r'*p/(p_norm*p_norm);
+     if its == maxit
+       return;
+     end
+     alpha = real(r'*p)/(p_norm*p_norm);
      x = x + alpha*r;
   end
-  err = 1;
 end

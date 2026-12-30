@@ -6,7 +6,7 @@ function [error] = DiffusionCrankNic(finalT, N, K, numPlots)
 % u_t - u_xx = f(x,t)
 %
 % using the Crank-Nicolson (CN) method on the domain [0,1]. The 
-% forcing function, f, and the intial conditions are constructed 
+% forcing function, f, and the initial conditions are constructed
 % so that the true solution is
 %
 % u(x,t) = cos(2*pi*t)*(exp(sin(2*pi*x))-1.0).
@@ -15,20 +15,20 @@ function [error] = DiffusionCrankNic(finalT, N, K, numPlots)
 %
 % Input
 %   finalT : the final time
-%   N : the number of spatial grid points in [0,1]
+%   N : the number of spatial subintervals in [0,1] (at least 3)
 %   K : the number of time steps in the interval [0,finalT]
 %   numPlots : the number of output frames in the time interval 
 %              [0,finalT]. numPlots must be a divisor of K.
 %
-% Output
+% Output (NaN on failure)
 %   error: the max norm error of the CN scheme at t = finalT
 %
-  error = 0.0;
+  error = NaN;  % No error estimate until the solve succeeds.
 
-  if N > 0 && N-floor(N) == 0
+  if N >= 3 && N-floor(N) == 0
     h = 1.0/N;
   else
-    display('Error: N must be a positive integer.')
+    display('Error: N must be an integer at least 3.')
     return
   end
 
@@ -45,10 +45,10 @@ function [error] = DiffusionCrankNic(finalT, N, K, numPlots)
   x = 0:h:1.0;
   uoCN(1:N+1) = uExact(N,0.0);
 
-  if mod(K,numPlots) == 0
+  if numPlots > 0 && floor(numPlots) == numPlots && mod(K,numPlots) == 0
     stepsPerPlot = K/numPlots;
   else
-    display('Error: numPlots is not a divisor of K.')
+    disp('Error: numPlots must be a positive integer divisor of K.')
     return
   end 
 %
@@ -73,7 +73,12 @@ function [error] = DiffusionCrankNic(finalT, N, K, numPlots)
         rhs(ell) = f(ell)+uoCN(ell+1)+mu*(uoCN(ell) ...
           -2.0*uoCN(ell+1)+uoCN(ell+2));
       end
-      [uCN(2:N),err] = TriDiagonal(a, b, c, rhs);
+      [interior,err] = TriDiagonal(a, b, c, rhs);
+      if err ~= 0
+        disp('Error: tridiagonal solve failed.');
+        return
+      end
+      uCN(2:N) = interior;
       uCN(  1) = 0.0;
       uCN(N+1) = 0.0;
       uoCN = uCN;
@@ -105,7 +110,7 @@ function frc = fForcing(N,t)
 %
 % Input
 %   N : to compute the mesh size
-%   t : the current time at the time interval midpoint
+%   t : the evaluation time
 %
 % Output
 %   f(1:N-1) : the array of values of the forcing function

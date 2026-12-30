@@ -10,8 +10,7 @@ function [ePSpec,eFDiff] = PoissonPer(L, N)
 % Input
 %
 %   L : the size of the domain
-%   N : the number of points in the periodic grid. Generally 
-%       this should be a positive, even number.
+%   N : the number of points in the periodic grid (positive integer).
 %
 % Output
 %
@@ -37,7 +36,7 @@ function [ePSpec,eFDiff] = PoissonPer(L, N)
 % essentially making k periodic. Note that our array index
 % starts at 1, as usual in MATLAB, but the value of k starts
 % at 0:
-  k = [0:N/2-1 N/2 -N/2+1:-1];
+  k = [0:floor(N/2), -ceil(N/2)+1:-1];
 %
 % Right-Hand-Side function, f, forced to be discrete mean-zero:
   f = q*q*(cos(q*x).*cos(q*x)-sin(q*x)).*exp(sin(q*x));
@@ -76,7 +75,7 @@ function [ePSpec,eFDiff] = PoissonPer(L, N)
   uExact = exp(sin(q*xf));
   uExact = uExact-uExactMass;
   
-  hf = figure(1)
+  hf = figure(1);
 
   subplot(2,1,1);
   plot(x,uPSpec,'s',x,uFDiff,'o',xf,uExact,'k-')

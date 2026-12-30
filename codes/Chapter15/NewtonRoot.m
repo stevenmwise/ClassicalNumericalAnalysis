@@ -8,9 +8,9 @@ function [root,count,err] = NewtonRoot(xin, p, q, tol, maxits)
 % positive integer and q is a positive real number
 %
 % Input:
-%   xin : initial guess
+%   xin : positive initial guess
 %   p : the positive integer degree of the root
-%   q : the positive number whose pth root is to estimated
+%   q : the positive number whose pth root is to be estimated
 %   tol : stopping tolerance
 %   maxits : the maximal number of iterations
 %
@@ -24,25 +24,46 @@ function [root,count,err] = NewtonRoot(xin, p, q, tol, maxits)
   root = NaN;
   count = 0;
   err = 0;
-  if int32(p) ~= p || p < 0
+  if ~isscalar(p) || ~isreal(p) || ~isfinite(p) || p <= 0 || fix(p) ~= p
     disp('Error: p must be a positive integer'); 
     err = 1;
-  return
+    return
   end
-  if q < 0
+  if ~isscalar(q) || ~isreal(q) || ~isfinite(q) || q <= 0
     disp('Error: q must be positive');
     err = 1;
-  return
+    return
   end
-  diff = 1.0;
+  if ~isscalar(xin) || ~isreal(xin) || ~isfinite(xin) || xin <= 0
+    disp('Error: xin must be positive');
+    err = 1;
+    return
+  end
+  if ~isscalar(tol) || ~isreal(tol) || ~isfinite(tol) || tol < 0 || ...
+     ~isscalar(maxits) || ~isreal(maxits) || ~isfinite(maxits) || ...
+     maxits < 0 || fix(maxits) ~= maxits
+    disp('Error: use a nonnegative tolerance and iteration limit');
+    err = 1;
+    return
+  end
+  diff = Inf;
   x = xin;
   while diff > tol && count < maxits
     xo = x;
-    x = xo - fn(xo,p,q)/dfn(xo,p,q);
+    slope = dfn(xo,p,q);
+    if slope == 0 || ~isfinite(slope)
+      err = 1;
+      return
+    end
+    x = xo - fn(xo,p,q)/slope;
+    if ~isfinite(x) || x <= 0
+      err = 1;
+      return
+    end
     diff = abs(x-xo);
     count = count+1;
   end
-  if count >= maxits
+  if ~isfinite(diff) || diff > tol
     err = 1;
   end
   root = x;

@@ -6,25 +6,22 @@ function [U, EigVecs, err] = QRIterShifts( A, maxits )
 %   maxits : the maximal number of iterations
 %
 % Output
-%  U(1:n,1:n) : an approximation to an upper triangular matrix 
-%               that is similar to A
+%  U(1:n,1:n) : a matrix unitarily similar to A
+%  EigVecs(1:n,1:n) : unitary matrix with U = EigVecs'*A*EigVecs.
+%                     Its columns approximate Schur vectors as U
+%                     approaches triangular form.
 %  err : = 0, if no error was encountered
 %        = 1, if there was an error
-  err = 0;
   [U, EigVecs, err] = Hessenberg(A);
-  if err == 1
+  if err == 1 || isempty(U)
     return;
   end
   n = size(A,1);
   id = eye(n,n);
   for i=1:maxits
     mu = U(n,n);
-    [Q, R, err] = QRFact( U - mu*id, 1 );
-    if err == 1
-      return;
-    end
+    [Q, R] = HessenbergQR( U - mu*id );
     U = R*Q + mu*id;
-    
     EigVecs = EigVecs*Q;
   end
 end

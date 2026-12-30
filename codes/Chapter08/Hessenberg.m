@@ -8,32 +8,35 @@ function [M, Q, err] = Hessenberg(A)
 %   A(1:n,1:n) : a square matrix
 %
 % Output
-%  M(1:n,1:n) : a lower Hessenberg matrix that is similar to A
+%  M(1:n,1:n) : an upper Hessenberg matrix that is similar to A
 %  Q(1:n,1:n) : the unitary matrix that realizes the 
 %               transformation
 %  err : = 0, if no error was encountered
 %        = 1, if there was an error
   [m,n] = size(A);
   M = A;
+  Q = eye(n);
   err = 0;
   if m ~= n
     err = 1;
     return;
   end
-  Q = eye(n);
   for k=1:n-2
-    nn = norm( M(k+1:n,k) );
-    e = zeros(n-k,1);
-    e(1) = 1;
-    v = nn*e + M(k+1:n,k);
-    norm_v = norm(v);
-    if norm_v < eps( norm_v )
-      err = 1;
-      return;
+    x = M(k+1:n,k);
+    nn = norm(x);
+    if nn == 0
+      continue;
     end
-    v = (1.0/norm_v)*v;
-    M(k+1:n,k:n) = M(k+1:n,k:n) - 2.0*(v*v')*M(k+1:n,k:n);
-    M(1:n,k+1:n) = M(1:n,k+1:n) - 2.0*M(1:n,k+1:n)*(v*v');
-    Q(1:n,k+1:n) = Q(1:n,k+1:n) - 2.0*Q(1:n,k+1:n)*(v*v');
+    eta = 1;
+    if x(1) ~= 0
+      eta = x(1)/abs(x(1));
+    end
+    v = x;
+    v(1) = x(1) + eta*nn;
+    v = v/norm(v);
+    M(k+1:n,k:n) = M(k+1:n,k:n) - 2*v*(v'*M(k+1:n,k:n));
+    M(k+2:n,k) = 0;
+    M(:,k+1:n) = M(:,k+1:n) - 2*(M(:,k+1:n)*v)*v';
+    Q(:,k+1:n) = Q(:,k+1:n) - 2*(Q(:,k+1:n)*v)*v';
   end
 end

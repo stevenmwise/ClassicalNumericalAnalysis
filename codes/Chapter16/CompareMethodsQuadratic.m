@@ -46,18 +46,18 @@ AAEuler = sparse( ii, jj, vvEuler );
 e1 = zeros(dim,1);
 e1(1,1) = 1;
 
-% We define two anonymous function handles to describe the 
-% objective and its derivative:
-E = @(u) Objective( u, mu, L, AA, e1 );
-Ep = @(u) ObjectivePrime( u, mu, L, AA, e1 );
-
 % The minimum of the objective can be found by solving the 
 % Euler equations. Since the objective is quadratic these turn 
 % out to be a linear system of equations:
 uexact = AA*e1;
 uexact = AAEuler\uexact;
 uexact = 0.25*( L - mu )*uexact;
-Eexact = E( uexact );
+
+% Measure the objective error directly. For a quadratic with Hessian
+% AAEuler, E(u)-E(uexact) = (u-uexact)'*AAEuler*(u-uexact)/2.
+% Subtracting two objective values loses accuracy near the minimum.
+gap = @(u) ObjectiveGap( u, uexact, AAEuler );
+Ep = @(u) ObjectivePrime( u, mu, L, AA, e1 );
 
 % We now can start with the optimization schemes. Maximum 
 % number of iterations and initial guess:
@@ -65,10 +65,8 @@ MaxIts = 1000; % Maximum number of iterations
 uinit = zeros( dim, 1 ); % Initial guess
 
 % We run the methods
-[energyPSD, energyAGD, upsd, uagd] = RunMethods( E, Ep, mu, ...
+[energyPSD, energyAGD, upsd, uagd] = RunMethods( gap, Ep, mu, ...
   L, MaxIts, uinit );
-energyPSD = energyPSD - Eexact;
-energyAGD = energyAGD - Eexact;
 
 % We plot to compare
 its = 0:MaxIts;
@@ -82,38 +80,26 @@ title('Comparison of PSD and AGD for a quadratic objective');
 legend('PSD', 'AGD');
 exportgraphics( gca, 'ComparisonQuadratic.pdf');
 
-% We now compare the rate of convergence of AGD with the 
-% theoretically optimal one:
+% Compare the decay of the AGD error to the geometric factor
+% in the lower bound of Theorem 16.92, omitting its prefactor.
 hff = figure(2);
 clf;
 kappa = sqrt( L/mu );
-rate =  2.*log10( 1 - 1/kappa )*its;
+rate = 2.*log10((kappa-1)/(kappa+1)).*its;
 
 plot( its, log10( energyAGD ), its, rate );
 grid on;
 xlabel('k');
 ylabel('log_{10}( E(u_k) - E(u) )');
-legend('AGD','optimal rate')
-title('Error of AGD vs. Optimal rate');
+legend('AGD','Geometric factor in Theorem 16.92')
+title('AGD error and lower-bound rate');
 exportgraphics( gca,'ComparisonAGDandOptimal.pdf');
 
 %%%%%%%%%%%%%%%%%%%%%%%
 
-function E = Objective( u, mu, L, AA, e1 )
-% This function defines a quadratic objective
-%
-% Input
-%   u : the argument of the Objective function
-%   mu : the strong convexity constant of the objective
-%   L : the Lipschitz smoothness constnat of the objective
-%   AA : an SPD matrix used to define the objective
-%   e1 : A fixed vector to define the objective
-%
-% Output
-%   E : the value of the objective function
-%
-  E = 0.125*( L - mu )*( ( u - e1 )'*AA*( u - e1 ) ) ...
-    + 0.5*mu*( norm(u)^2 );
+function gap = ObjectiveGap( u, uexact, AAEuler )
+  e = u - uexact;
+  gap = 0.5*( e'*(AAEuler*e) );
 end
 
 function Ep = ObjectivePrime( u, mu, L, AA, e1 )
@@ -122,7 +108,7 @@ function Ep = ObjectivePrime( u, mu, L, AA, e1 )
 % Input
 %   u : the argument of the Objective function
 %   mu : the strong convexity constant of the objective
-%   L : the Lipschitz smoothness constnat of the objective
+%   L : the Lipschitz smoothness constant of the objective
 %   AA : an SPD matrix used to define the objective
 %   e1 : A fixed vector to define the objective
 %

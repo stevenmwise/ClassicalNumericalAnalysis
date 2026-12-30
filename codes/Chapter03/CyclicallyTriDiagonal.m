@@ -16,7 +16,12 @@ function [x, err] = CyclicallyTriDiagonal( a, b, c, f )
 %   err : = 0, if division by zero does not occur
 %         = 1, if division by zero occurs
   n = length(f);
-  err = 0;
+  x = [];
+  % Contributions from coincident cyclic neighbors must be added.
+  if n == 1
+    [x, err] = TriDiagonal(0, a(1)+b(1)+c(1), 0, f);
+    return;
+  end
   newa = a(2:n);
   newa(1) = 0;
   newb = b(2:n);
@@ -29,14 +34,14 @@ function [x, err] = CyclicallyTriDiagonal( a, b, c, f )
   end
   newf = zeros(n-1, 1);
   newf(1) = - a(2);
-  newf(n-1) = -c(n);
+  newf(n-1) = newf(n-1) - c(n);  % Both entries coincide for n = 2.
   [v, err] = TriDiagonal( newa, newb, newc, newf );
   if err == 1
     return;
   end
-  x = zeros(n,1);
   denominator = b(1) + c(1)*v(1) + a(1)*v(n-1);
-  if abs(denominator) > eps( denominator )
+  if abs(denominator) > eps( abs(denominator) )
+    x = zeros(n,1);
     x(1) =  ( f(1) - c(1)*u(1) - a(1)*u(n-1) )/denominator;
   else
     err = 1;

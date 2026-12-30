@@ -1,4 +1,4 @@
-function [] = quad() 
+function SimpsonTrapezoid()
 
 close all
 clear all

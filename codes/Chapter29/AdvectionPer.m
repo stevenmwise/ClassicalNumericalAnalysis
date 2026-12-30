@@ -7,11 +7,11 @@ function [errorUW, errorLW, errorLF] = AdvectionPer(finalT, ...
 %
 % using the upwind (UW), Lax-Wendroff (LW), and Lax-Friedrichs 
 % (LF) methods on the periodic domain [0,1]. The initial data is 
-% constructed from either a square or a triangular wave.
+% a periodic Gaussian-shaped profile, a triangular wave, or a square wave.
 %
 % Input
 %   finalT : the final time
-%   N : the number of spatial grid points in [0,1]
+%   N : the number of distinct periodic grid points in [0,1)
 %   K : the number of time steps in the interval [0,finalT]
 %   numPlots : the number of output frames in the time interval 
 %              [0,finalT]. Must be a divisor of K.
@@ -20,14 +20,14 @@ function [errorUW, errorLW, errorLF] = AdvectionPer(finalT, ...
 %              = 2 for the triangular wave 
 %              = 3 for the square wave.
 %
-% Output
+% Output (NaN on failure)
 %   errorUW: the max norm error of the UW scheme at t = finalT
 %   errorLW: the max norm error of the LW scheme at t = finalT
 %   errorLF: the max norm error of the LF scheme at t = finalT
 %
-  errorUW = 1.0;
-  errorLW = 1.0;
-  errorLF = 1.0;
+  errorUW = NaN;
+  errorLW = NaN;
+  errorLF = NaN;
 
   if N > 0 && N-floor(N) == 0
     h = 1.0/N;
@@ -68,10 +68,10 @@ function [errorUW, errorLW, errorLF] = AdvectionPer(finalT, ...
   uoLW = uo; uoLW(N+2) = uo(2);
   uoLF = uo; uoLF(N+2) = uo(2);
 
-  if mod(K,numPlots) == 0
+  if numPlots > 0 && floor(numPlots) == numPlots && mod(K,numPlots) == 0
     stepsPerPlot = K/numPlots;
   else
-    display('Error: numPlots is not a divisor of K.')
+    disp('Error: numPlots must be a positive integer divisor of K.')
     return
   end 
 

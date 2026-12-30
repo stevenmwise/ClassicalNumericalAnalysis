@@ -1,5 +1,5 @@
 function [R, err] = CholeskyDecomposition( A )
-% Choleksy factorization of the HPD matrix A:
+% Cholesky factorization of the HPD matrix A:
 %   A = R'*R
 %
 % Input:
@@ -12,23 +12,21 @@ function [R, err] = CholeskyDecomposition( A )
   err = 0;
   n = size(A,1);
   R = zeros(n,n);
-  R(1,1) = sqrt( A(1,1) );
-  for i=2:n
+  for i=1:n
     for j=1:i-1
-      sum = A(i,j);
+      sum = A(j,i);
       for k=1:j-1
         sum = sum - R(k,i)* conj( R(k,j) );
       end
-      if abs( R(j,j) ) > eps( R(j,j) )
-        R(j,i) = sum/R(j,j);
-      else
-        err = 1;
-        return;
-      end
+      R(j,i) = sum/R(j,j);
     end
-    sum = A(i,i);
+    sum = real(A(i,i));
     for k=1:i-1
-      sum = sum - R(k,i)*conj( R(k,i) );
+      sum = sum - abs(R(k,i))^2;
+    end
+    if sum <= 0
+      err = 1;
+      return;
     end
     R(i,i) = sqrt( sum );
   end

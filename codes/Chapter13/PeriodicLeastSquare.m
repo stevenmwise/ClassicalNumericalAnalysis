@@ -48,7 +48,13 @@ nls = 8;
 mls = nls/2;
 als0 = real(z(1)); 
 alsk(1:mls-1) = 2*real(z(2:mls));
-alsk(mls) = real(z(mls+1));
+% The highest cosine combines the two Fourier modes +/-mls.
+% At the Nyquist frequency those modes coincide on this grid.
+if mls < m
+    alsk(mls) = 2*real(z(mls+1));
+else
+    alsk(mls) = real(z(mls+1));
+end
 blsk(1:mls-1) = -2*imag(z(2:mls));
 kls = 1:length(alsk)-1;
 pyls = als0 + alsk(1:mls-1)*cos(2*pi*kls'*xf)...

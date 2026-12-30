@@ -16,11 +16,12 @@ function [x, err] = TriDiagonal( a, b, c, f )
 %            no division by zero occurs
 %   err : = 0, if no division by zero occurs
 %         = 1, if division by zero is encountered
+  x = [];
   n = length(f);
   alpha = zeros(n,1);
   beta = zeros(n,1);
   err = 0;
-  if abs(b(1)) > eps( b(1) )
+  if abs(b(1)) > eps( abs(b(1)) )
     alpha(1) = -c(1)/b(1);
     beta(1) = f(1)/b(1);
   else
@@ -29,7 +30,7 @@ function [x, err] = TriDiagonal( a, b, c, f )
   end
   for k=2:n
     denominator = a(k)*alpha(k-1) + b(k);
-    if abs(denominator) > eps( denominator )
+    if abs(denominator) > eps( abs(denominator) )
       alpha(k) = - c(k)/denominator;
       beta(k) = ( f(k) - a(k)*beta(k-1) )/denominator;
     else
@@ -37,12 +38,8 @@ function [x, err] = TriDiagonal( a, b, c, f )
       return;
     end
   end
-  if abs(a(n)*alpha(n-1) + b(n)) > eps( b(n) )
-     x(n) = ( f(n) - a(n)*beta(n-1) )/( a(n)*alpha(n-1) + b(n) );
-  else
-    err = 1;
-    return;
-  end
+  x = zeros(size(f));
+  x(n) = beta(n);
   for k=n-1:-1:1
     x(k) = alpha(k)*x(k+1) + beta(k);
   end
